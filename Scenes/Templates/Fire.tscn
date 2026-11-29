@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://nydaysl5cteu"]
+
+[ext_resource type="Script" uid="uid://cn3toao5yhgko" path="res://Scripts/Fire.gd" id="1_gce21"]
+[ext_resource type="SpriteFrames" uid="uid://d16ua4q7iklch" path="res://Stuff/SpriteFrames/FireSF.tres" id="2_sw8q8"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ns6mf"]
+height = 0.099999964
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ns6mf"]
+radius = 1.2
+
+[node name="Fire" type="Node3D" unique_id=727525449 node_paths=PackedStringArray("Area", "CShape", "Sprite", "GrowTimer", "RBody", "DebugLabel")]
+script = ExtResource("1_gce21")
+Area = NodePath("Fire/Area3D")
+CShape = NodePath("Fire/Area3D/CollisionShape3D")
+Sprite = NodePath("Fire/Area3D/AnimatedSprite3D")
+GrowTimer = NodePath("Fire/Timer")
+RBody = NodePath("Fire")
+DebugLabel = NodePath("Fire/Label3D")
+metadata/_custom_type_script = "uid://cn3toao5yhgko"
+
+[node name="Fire" type="RigidBody3D" parent="." unique_id=1868062546]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fire" unique_id=1466008873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1500001, 0)
+shape = SubResource("CylinderShape3D_ns6mf")
+
+[node name="Area3D" type="Area3D" parent="Fire" unique_id=997122459]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fire/Area3D" unique_id=2021228490]
+shape = SubResource("SphereShape3D_ns6mf")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Fire/Area3D" unique_id=1473797242]
+transform = Transform3D(0.25, 0, 0, 0, 0.24499997, 0, 0, 0, 1, 0, 0, 0)
+sprite_frames = ExtResource("2_sw8q8")
+
+[node name="Timer" type="Timer" parent="Fire" unique_id=1753148252]
+wait_time = 10.0
+
+[node name="Label3D" type="Label3D" parent="Fire" unique_id=1755960237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+billboard = 1

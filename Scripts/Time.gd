@@ -5,14 +5,19 @@ extends Node
 signal TimeAdvance(H: int, M: int)
 signal TimeChange(H: int, M: int)
 signal CycleChange(NewCycle: Cycles)
-signal WeatherChange(NewWeather: Weather)
+signal WeatherChange(NewWeather: int)
 
 enum Cycles {Morning = 0, Day = 1, Evening = 2, Night = 3}
 var CurrentCycle: Cycles = 0 as Cycles
-enum Weather {None = 0, Fog = 1, Rain = 2, Downpour = 3}
-var CurrentWeather: Weather = 0 as Weather
-var Minutes: int = 59
-var Hours: int = 5
+var Weather: Array[String] = ["None", "Fog", "Rain", "Downpour"]
+var CurrentWeather: String = Weather[0]
+var Minutes: int = 0
+var Hours: int = 0
+
+
+
+func _ready() -> void:
+	TimeChange.connect(UpdateCheck)
 
 
 
@@ -28,7 +33,7 @@ func AddTime(H: int = 0 , M: int = 1):
 		Hours = 0
 	TimeAdvance.emit(H,M)
 	TimeChange.emit(Hours, Minutes)
-	#print(Hours,":",Minutes)
+	print(Hours,":",Minutes)
 
 
 
@@ -49,10 +54,10 @@ func UpdateCheck(H,M):
 			ChangeCycle.rpc(Cycles.Day)
 		18:
 			ChangeCycle.rpc(Cycles.Evening)
-		24:
+		23:
 			ChangeCycle.rpc(Cycles.Night)
 	
-	print("Updated!!!")
+	#print("Updated!!!")
 
 
 
@@ -62,9 +67,11 @@ func ChangeCycle(DesiredCycle: Cycles):
 	CycleChange.emit(CurrentCycle)
 	#if CurrentCycle == Cycles.Morning:
 	print(CurrentCycle," ",Cycles.Morning)
+	ChangeWeather(Weather.pick_random())
 
 
 @rpc("any_peer","call_local")
-func ChangeWeather(DesiredWeather: Weather):
+func ChangeWeather(DesiredWeather: String):
 	CurrentWeather = DesiredWeather
 	WeatherChange.emit(CurrentWeather)
+	print("It is now ", CurrentWeather)

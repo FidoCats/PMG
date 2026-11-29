@@ -12,7 +12,9 @@ func _process(_delta: float) -> void:
 	
 	if not is_multiplayer_authority():
 		visible = false
+		$"../Blood".visible = false
 	else:
 		visible = true
+		$"../Blood".visible = true
 	
 	

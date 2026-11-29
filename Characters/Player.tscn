@@ -576,6 +576,9 @@ colors = PackedColorArray(1, 0.42745098, 0, 1, 1, 0.89411765, 0, 1)
 gradient = SubResource("Gradient_u0thl")
 width = 25
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uigg4"]
+load_path = "res://.godot/imported/bloodb.png-958ac31f074211fcdd18a8c3ae391b38.ctex"
+
 [node name="Player" type="CharacterBody3D" unique_id=1029041594 node_paths=PackedStringArray("nickname", "UI", "FPCamera", "CamOffset", "LookAtRay", "Holding", "UnderRay", "AboveRay", "InfrontRay", "LeftRay", "RightRay", "TPCamera", "SpringArm", "BaseCollisionShape", "CrouchCollisionShape", "MainMesh", "ParryArea", "ParryMesh", "DeathScreen", "RespawnAudioStream", "MovementAudioPlayer", "FootstepPlayer") groups=["Alive", "Player"]]
 collision_mask = 3
 script = ExtResource("1_x35ji")
@@ -1286,6 +1289,13 @@ fill_mode = 1
 nine_patch_stretch = true
 texture_under = SubResource("CurveTexture_r0712")
 texture_progress = SubResource("GradientTexture1D_g4v7s")
+
+[node name="Blood" type="Sprite2D" parent="UI/HUD" unique_id=128547069]
+modulate = Color(1, 1, 1, 0)
+z_index = -1
+position = Vector2(-330, -190.99998)
+scale = Vector2(0.8657408, 0.8657407)
+texture = SubResource("CompressedTexture2D_uigg4")
 
 [node name="Label" type="Label" parent="UI" unique_id=1125765481]
 layout_mode = 0

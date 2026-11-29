@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://v42r4dvek5rq" path="res://Scenes/Templates/item_giver.tscn" id="27_js5gh"]
 [ext_resource type="PackedScene" uid="uid://dbhc0xc8qiy7n" path="res://Scenes/Templates/base_npc.tscn" id="29_4n42c"]
 [ext_resource type="PackedScene" uid="uid://bvlc5d51w5ex" path="res://Scenes/Spawnables/vent.tscn" id="29_yisvs"]
+[ext_resource type="PackedScene" uid="uid://nydaysl5cteu" path="res://Scenes/Templates/Fire.tscn" id="33_btbly"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ibmi3"]
 
@@ -106,20 +107,24 @@ EnviromentNode = NodePath("WorldEnvironment")
 LightNode = NodePath("DirectionalLight3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment/Skybox" unique_id=408711900]
-environment = ExtResource("3_xvtyr")
+environment = ExtResource("6_qta6b")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment/Skybox" unique_id=1108329675]
-light_color = Color(1, 0.6934745, 0.534205, 1)
-light_energy = 1.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 0)
 shadow_enabled = true
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment/Skybox/DirectionalLight3D" unique_id=1536648713]
-transform = Transform3D(1, 0, 0, 0, 0.5, -0.8660254, 0, 0.8660254, 0.5, 0, 0, 0)
-light_color = Color(0.5019608, 0.52156866, 0.8627451, 1)
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Enviroment/Skybox/DirectionalLight3D" unique_id=1536648713]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071067, 0, 0.7071067, 0.7071068, 0, 0, 0)
+visibility_parent = NodePath("../../../NavigationRegion3D/BasePlatform/MeshInstance3D")
+light_color = Color(0.70376915, 0.72738135, 0.93783796, 1)
+light_energy = 0.5
+light_indirect_energy = 0.769
+light_volumetric_fog_energy = 5.0
 shadow_enabled = true
+shadow_blur = 0.0
 
 [node name="Clock" type="Timer" parent="Enviroment/Skybox" unique_id=96683131]
-wait_time = 0.001
+wait_time = 0.5
 autostart = true
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Enviroment/Skybox" unique_id=547535273]
@@ -384,6 +389,15 @@ transform = Transform3D(0.999969, -9.528818e-06, 0.007875934, 9.536277e-06, 1, -
 sleeping = true
 linear_velocity = Vector3(-1.8136629e-05, 1.5281408e-05, 4.4374756e-05)
 angular_velocity = Vector3(5.7374415e-05, 5.6268625e-05, -1.0586089e-05)
+
+[node name="Box5" parent="Objects" unique_id=648598193 instance=ExtResource("19_lac6x")]
+transform = Transform3D(2.999907, -2.8586453e-05, 0.023627803, 2.8608829e-05, 3, -2.7283938e-06, -0.023627803, 2.9536304e-06, 2.999907, -20, 2.238, -8.998)
+sleeping = true
+linear_velocity = Vector3(-1.8136629e-05, 1.5281408e-05, 4.4374756e-05)
+angular_velocity = Vector3(5.7374415e-05, 5.6268625e-05, -1.0586089e-05)
+
+[node name="Fire" parent="Objects" unique_id=509490662 instance=ExtResource("33_btbly")]
+transform = Transform3D(1, 3.0153657e-13, 9.313226e-10, 2.9798386e-13, 0.9999999, -7.3896445e-13, -9.313226e-10, 3.9790393e-13, 1, -20.300001, 5.999999, -9.500001)
 
 [node name="Box4" parent="Objects" unique_id=1406084355 instance=ExtResource("20_hpjjw")]
 transform = Transform3D(0.9999661, -1.7126989e-06, 0.008241723, 1.7303286e-06, 1, -2.1319363e-06, -0.008241723, 2.1461246e-06, 0.9999661, 0.28878707, 1.488313, 12.999361)

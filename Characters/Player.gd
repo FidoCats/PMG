@@ -121,6 +121,7 @@ var CanCling: bool = true
 var IsWallRunning: bool = true
 var CanWallJump: bool = true
 var CanParry: bool = true
+var IsFlying: bool = false
 
 
 
@@ -150,8 +151,8 @@ var SpringArmBaseLength: float
 #var ObjectDistance: float = 2.5
 
 var RespawnPos = Vector3(0, 7.5, 0)
-var Gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var DesiredGravity: float = Gravity
+var Gravity: Vector3#ProjectSettings.get_setting("physics/3d/default_gravity")
+var DesiredGravity: Vector3 = Gravity
 var GravityMultiplier: float = 1.0
 
 var InputBlocked: bool = false
@@ -200,8 +201,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				if CameraPos == 0 or Input.is_action_pressed("RMB") and CameraPos > 0:
 					if not IsSliding and not IsDiving: 
 						rotation_degrees.y -= event.screen_relative.x * 0.25 * Global.Sensitivity
-						FPCamera.rotation_degrees.x -= event.screen_relative.y * 0.25 * Global.Sensitivity
-						FPCamera.rotation_degrees.x = clamp(FPCamera.rotation_degrees.x,-90,90)
+						if not IsFlying:
+							FPCamera.rotation_degrees.x -= event.screen_relative.y * 0.25 * Global.Sensitivity
+							FPCamera.rotation_degrees.x = clamp(FPCamera.rotation_degrees.x,-90,90)
+						else:
+							rotation_degrees.x -= event.screen_relative.y
 					if IsSliding or IsDiving: 
 						FPCamera.rotation_degrees.y -= event.screen_relative.x * 0.25 * Global.Sensitivity
 						#$FPCamera.rotation_degrees.y = clamp($FPCamera.rotation_degrees.y, -110, 110)
@@ -217,6 +221,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _ready():
 	Parent = get_parent()
+	Gravity = Vector3(0,9.8,0) * GravityMultiplier
+	DesiredGravity = Gravity
 	
 	RespawnPos = global_position + Vector3(randf_range(0.0,Network.SpawnRadius),RespawnPos.y,randf_range(0.0,Network.SpawnRadius))
 	
@@ -330,7 +336,9 @@ func _process(_delta):
 	
 	Noticability = CurrentNoise + CurrentVisibility
 	
-	
+	#if $UI/HUD/Blood.modulate != Color(1,1,1,0):
+		#$UI/HUD/Blood.modulate = lerp(Color(1,1,1,1),Color(1,1,1,0.0),0.25)
+		#print($UI/HUD/Blood.modulate)
 	
 	if CurrentFov != Fov:
 		CurrentFov = lerp(CurrentFov, Fov * SpeedMultiplier / SpeedDivider, 0.1)
@@ -434,8 +442,9 @@ func _process(_delta):
 			SpringArm.rotation_degrees = Vector3(0.0,0.0,0.0)
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
-		
-		
+		if Input.is_action_just_pressed("Fly"):
+			Fly()
+	
 	
 	if IsDead and Input.is_action_just_pressed("LMB"):
 		#ResetCharacter()
@@ -534,7 +543,7 @@ func _physics_process(delta):
 			IsWallRunning = false
 
 	if not is_on_floor():
-		velocity.y -= DesiredGravity * delta
+		velocity.y -= DesiredGravity.y * delta
 	
 	#if not is_on_floor() and not is_on_wall():
 		#if CurrentSpeed < DiveEndSpeed and CurrentSpeed >= BaseSpeed:
@@ -747,7 +756,7 @@ func Slide():
 	floor_stop_on_slope = false
 	CurrentNoise = SlideNoise
 	if is_on_wall():
-		DesiredGravity = 1.0
+		DesiredGravity = Vector3(0,1.0,0)
 	Speed = SlideStartSpeed
 	CurrentSpeed = SlideStartSpeed
 	var Stream = preload("res://Stuff/Sounds/freesound_community-magazine-slide-100131.mp3")
@@ -785,7 +794,7 @@ func Dive():
 func WallRun():
 	if not Input.is_action_pressed("Jump"):
 		$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","WallRunning")
-		DesiredGravity = 2.5
+		DesiredGravity = Vector3(0,5.5,0)
 		Speed = WallRunSpeed
 		CurrentNoise = RunNoise
 		IsWallRunning = true
@@ -793,7 +802,7 @@ func WallRun():
 		DesiredGravity = Gravity
 		CurrentSpeed = WallRunSpeed
 		CanMove = true
-		velocity.y = 3.25
+		velocity.y = 2.25
 		WallJumps -= 1
 		Jumps = 1
 		
@@ -802,10 +811,10 @@ func WallRun():
 		
 		#var Force: Force3D = Force3D.new()
 		#add_child(Force)
-		var PlayerVelocity = velocity * transform.basis
+		var PlayerVelocity = transform.basis * velocity
 		if RightRay.get_collider() != null:
 			PlayerVelocity.x += 5.0
-		if LeftRay.get_collider() != null:
+		elif LeftRay.get_collider() != null:
 			PlayerVelocity.x -= 5.0
 		#Force.Velocity.x = -PlayerVelocity.x
 		#print(-PlayerVelocity)
@@ -823,7 +832,7 @@ func WallRun():
 func QuickFall():
 	if not is_on_floor():
 		IsQuickFalling = true
-		DesiredGravity += 25
+		DesiredGravity += Vector3(0,25,0)
 		JumpCharge += 0.075
 		FPCamera.position.y = lerp(FPCamera.position.y, -0.5, 0.25)
 	else:
@@ -939,6 +948,9 @@ func Stop():
 @rpc("any_peer","call_local")
 func TakeDamage(Damage: float):
 	Health -= Damage
+	$UI/HUD/Blood.modulate = Color(1,1,1,1)
+	await get_tree().create_timer(0.5).timeout
+	$UI/HUD/Blood.modulate = Color(1,1,1,0)
 
 
 
@@ -986,16 +998,17 @@ func ResetValues():
 	velocity = Vector3.ZERO
 	rotation = Vector3(0,0,0)
 	FPCamera.rotation = Vector3(0,deg_to_rad(180),0)
-	
 	InputBlocked = false
 	global_position = RespawnPos
 	#await RespawnAudioStream.finished
-	RespawnAudioStream.stream = RespawnSound
-	RespawnAudioStream.play()
 	DesiredGravity = Gravity
 	IsRagdolled = false
 	IsWalking = true
 	CanMove = true
+	RespawnAudioStream.stream = RespawnSound
+	RespawnAudioStream.play()
+
+	$UI/HUD/Blood.modulate = Color(1,1,1,0)
 	DeathScreen.visible = false
 	set_process(true)
 	set_physics_process(true)
@@ -1029,6 +1042,17 @@ func Teleport(Who: Node3D, Where: Vector3):
 		Who.global_position = Where
 	else:
 		print("Need Who and Where variables to not be nil")
+
+
+
+func Fly():
+	if IsFlying == false:
+		IsFlying = true
+		DesiredGravity = Vector3.ZERO
+	else:
+		IsFlying = false
+		DesiredGravity = Gravity
+		rotation_degrees.x = 0.0
 
 
 

@@ -5,7 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://dn7mmmq2bmntw" path="res://Scenes/Items/Throwables/grenade.tscn" id="3_mympl"]
 [ext_resource type="PackedScene" uid="uid://ys34y4sbos0o" path="res://Scenes/Items/Weapons/Firearms/Ammunition/Pellets/45ACPPellet.tscn" id="4_1tl11"]
 [ext_resource type="PackedScene" uid="uid://bvufdefva0abq" path="res://Scenes/Items/Weapons/Firearms/Ammunition/Clipazines/45ACPMag.tscn" id="5_hp8mp"]
-
+[ext_resource type="PackedScene" uid="uid://bvlc5d51w5ex" path="res://Scenes/Spawnables/vent.tscn" id="6_agjld"]
+[ext_resource type="PackedScene" uid="uid://87rsterqfrcb" path="res://Scenes/Spawnables/Seaweed.tscn" id="7_576wl"]
+[ext_resource type="PackedScene" uid="uid://bspwj55wsuo0v" path="res://Scenes/Templates/bounce_pad.tscn" id="8_wk446"]
+[ext_resource type="PackedScene" uid="uid://dsnsb3sojmqq" path="res://Scenes/Items/Weapons/Firearms/hk_usp_match_attempt.tscn" id="9_mympl"]
+[ext_resource type="PackedScene" uid="uid://cf8nsu24de0oi" path="res://Scenes/Items/Weapons/Firearms/Ammunition/Pellets/BuckshotPellet.tscn" id="10_1tl11"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.1, 0.1, 0.25)
@@ -57,7 +61,7 @@ collision_mask = 2
 mass = 50.0
 freeze = true
 script = ExtResource("1_406oj")
-SceneTable = Array[PackedScene]([ExtResource("2_wk446"), ExtResource("3_mympl"), ExtResource("4_1tl11"), ExtResource("5_hp8mp")])
+SceneTable = Array[PackedScene]([ExtResource("2_wk446"), ExtResource("3_mympl"), ExtResource("4_1tl11"), ExtResource("5_hp8mp"), ExtResource("6_agjld"), ExtResource("7_576wl"), ExtResource("8_wk446"), ExtResource("9_mympl"), ExtResource("10_1tl11")])
 Spawner = NodePath("Spawner")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=257049623]

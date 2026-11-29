@@ -126,9 +126,10 @@ func _ready() -> void:
 	
 	Wander(get_process_delta_time())
 	
-	if Holding.get_child(0) != null:
-		if Holding.get_child(0).has_method("Reload"):
-			Holding.get_child(0).Reload()
+	if Holding.get_child_count() > 0:
+		if Holding.get_child(0) != null:
+			if Holding.get_child(0).has_method("Reload"):
+				Holding.get_child(0).Reload()
 
 
 
@@ -165,7 +166,7 @@ func _physics_process(_delta: float) -> void:
 						#Pursue(_delta, PursuedPerson)
 					elif PursuedPerson.is_in_group("Noticable"):
 						Pursue(_delta, PursuedPerson)
-						print("IsPursuing == true, Pursuing: ", PursuedPerson)
+						#print("IsPursuing == true, Pursuing: ", PursuedPerson)
 		
 		if IsWandering and PursuedPerson == null:
 			WanderPos = Vector3(randf_range(global_position.x - WanderDistance, global_position.x + WanderDistance), global_position.y, randf_range(global_position.z - WanderDistance,global_position.z + WanderDistance))
@@ -260,7 +261,7 @@ func AttemptHear(_body):
 						PursuedPerson = _body
 						IsPursuing = true
 						Pursue(get_process_delta_time(), PursuedPerson)
-						print("I heard you!!!!! Oh youre nothing")
+						#print("I heard you!!!!! Oh youre nothing")
 
 
 
@@ -299,7 +300,7 @@ func AttemptTouch(_body: Node3D):
 					IsBored = false
 					IsPursuing = true
 					PursuedPerson = _body
-					print("WUHH!?!?!")
+					#print("WUHH!?!?!")
 
 
 
@@ -535,7 +536,7 @@ func PickupWeapon(Weapon: RigidBody3D = Holding.get_child(0)):
 		if Weapon.has_method("Enable"):
 			Weapon.freeze = true
 			Weapon.Enable(true)
-			print(Weapon.name,".Enabled: ",Weapon.Enabled)
+			#print(Weapon.name,".Enabled: ",Weapon.Enabled)
 			#Weapon.Enabled = true
 			Weapon.position = Vector3.ZERO
 			Weapon.rotation = Vector3.ZERO

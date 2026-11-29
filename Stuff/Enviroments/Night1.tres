@@ -1,11 +1,15 @@
 [gd_resource type="Environment" format=3 uid="uid://bp1cgb6gpdrm0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
-sky_top_color = Color(0.015154899, 0.0303099, 0.13837999, 1)
-sky_horizon_color = Color(0.038765434, 0.05520171, 0.2876527, 1)
-sky_energy_multiplier = 1.05
+sky_top_color = Color(0.026112027, 0.05117049, 0.18271622, 1)
+sky_horizon_color = Color(0.050454326, 0.06799215, 0.3269646, 1)
+sky_cover_modulate = Color(0, 0, 0, 1)
 ground_bottom_color = Color(0.059203885, 0.0058910386, 0.1058223, 1)
 ground_horizon_color = Color(0.02776864, 0.13482225, 0.3037285, 1)
+ground_curve = 0.009012523
+ground_energy_multiplier = 0.0
+sun_angle_max = 0.0
+sun_curve = 1e-05
 energy_multiplier = 0.0
 
 [sub_resource type="Sky" id="Sky_yf5fn"]
@@ -13,8 +17,20 @@ sky_material = SubResource("ProceduralSkyMaterial_57qmd")
 
 [resource]
 background_mode = 2
+background_energy_multiplier = 0.0
 sky = SubResource("Sky_yf5fn")
+ambient_light_source = 1
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.0
+reflected_light_source = 1
+tonemap_mode = 4
+tonemap_exposure = 0.68
+tonemap_agx_white = 10.02
+glow_enabled = true
+glow_strength = 0.59
+glow_bloom = 0.14
 fog_light_energy = 0.1
-volumetric_fog_density = 0.1094
-volumetric_fog_albedo = Color(0.32024395, 0.3202442, 0.32024413, 1)
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0538
+volumetric_fog_albedo = Color(0.11415807, 0.11415809, 0.1141581, 1)
 volumetric_fog_emission = Color(0.04755766, 0.047557645, 0.047557645, 1)
