@@ -1,6 +1,7 @@
 extends Marker3D
 
 @export var PlayerNode: Player
+@export var UsableMarker: Marker3D
 
 var CurrentPlayerInventory: PlayerInventory
 var CurrentSlot: int = -1
@@ -159,6 +160,8 @@ func _process(_delta: float) -> void:
 						#UsableSlotFull = false
 			#else:
 				#UsableSlotFull = false
+		if Input.is_action_just_pressed("Throwable"):
+			UseUsable()
 		
 		
 		
@@ -199,6 +202,43 @@ func Equip(Slot: int = 1):
 	
 	print("Slot ", Slot, " equipped: ", HandsFull)
 	print("MP Auth: ", get_multiplayer_authority())
+
+
+
+func UseUsable():
+	if get_child_count() > 0:
+		remove_child(get_child(0))
+	
+	if UsableSlotFull:
+		var SlotToId = ItemDatabase.get_item(UsableSlot.item_id)
+		if UsableSlot.item_id != "":
+			var SlotItemScene: PackedScene = SlotToId.scene
+			if UsableSlot != null and SlotItemScene != null and SlotToId != null:
+				var Usable: Node3D = SlotItemScene.instantiate()
+				
+				#var UsableItem = ItemDatabase.get_item(UsableSlot.item_id)
+				UsableSlotFull = true
+				
+				match UsableSlot.item_id:
+					"FRAG":
+						Global.ObjectSpawner.add_child(Usable, true)
+						Usable.global_transform = global_transform
+						Usable.global_position = global_position
+						var Force = Force3D.new()
+						Usable.add_child(Force,true)
+						Force.F = randf_range(1.5,5.0)
+						print("Usable: ", Usable, " Pos: ", Usable.global_position)
+						UsableSlot.remove_item(1)
+						await get_tree().create_timer(0.5).timeout
+						UsableSlotFull = false
+					_:
+						UsableMarker.add_child(Usable, true)
+		else:
+			UsableSlotFull = false
+	else:
+		UsableSlotFull = false
+	
+	print("UsablePressed")
 
 
 

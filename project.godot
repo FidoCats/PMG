@@ -64,6 +64,7 @@ Neutral="A test group for NPC teams"
 Noticable="A class mostly for NPC distractions.... yeah.."
 Player="A Group for Players."
 Flammable=""
+Extinguish="A group for water and other objects that extinguish fire."
 
 [input]
 
@@ -278,3 +279,7 @@ Fly={
 
 3d_physics/layer_1="player"
 3d_physics/layer_2="world"
+
+[physics]
+
+3d/physics_engine="Box3D Physics"

@@ -202,7 +202,7 @@ stream = ExtResource("6_f5jvh")
 replication_config = SubResource("SceneReplicationConfig_vr678")
 
 [node name="Seat3D" parent="." unique_id=988545447 instance=ExtResource("7_ht8ng")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.012499988, 0.45320702, 0.54774565)
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0.012499988, 0.45320702, 0.54774565)
 UseTouch = false
 JumpExit = false
 TurnWith = true

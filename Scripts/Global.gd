@@ -1,6 +1,6 @@
-# Im stupid and cant make anything functional but dont take this as negative i love living its so fun!! /\ w /\ -Fido
+## Im stupid and cant make anything functional but dont take this as negative i love living its so fun!! /\ w /\ -Fido
 
-#@tool might be the multiplayer issue
+
 
 extends Node
 

@@ -1,4 +1,4 @@
-extends Node3D
+extends Element
 class_name BaseElectricalComponent
 
 

@@ -186,6 +186,19 @@ func _create_sample_items():
 	Blacklight.scene = preload("res://Scenes/Items/Usables/black_light.tscn")
 	items[Blacklight.id] = Blacklight
 
+## Fragmetation Grenade
+	var Frag = Item.new()
+	Frag.id = "FRAG"
+	Frag.name = "Fragmentation Grenade"
+	Frag.description = "An explosive weapon, intended for throwing. And no you cannot 'Cook' it"
+	Frag.item_type = Item.ItemType.THROWABLE
+	Frag.rarity = Item.ItemRarity.COMMON
+	Frag.stackable = true
+	Frag.value = 100
+	Frag.icon = preload("res://Stuff/Images/FelmitFace (14.10.2026)/HappyOpen.png")
+	Frag.scene = preload("res://Scenes/Items/Throwables/grenade.tscn")
+	items[Frag.id] = Frag
+
 
 
 func add_item_to_database(item: Item) -> bool:

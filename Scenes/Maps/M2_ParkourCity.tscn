@@ -57,47 +57,47 @@ size = Vector3(100, 2.5, 10)
 material = ExtResource("1_n58t4")
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=1430165557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.1, -55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.4, -55)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=1539197866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.1, -42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.4, -42)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=25855377]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 5.1, -50)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 5.4, -50)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 
 [node name="CSGBox3D13" type="CSGBox3D" parent="." unique_id=1820202005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 5.1, -36)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 5.4, -36)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 
 [node name="CSGBox3D19" type="CSGBox3D" parent="." unique_id=408221221]
 transform = Transform3D(-0.7061282, 0.05849154, 0.7056643, -0.059134487, -0.9979721, 0.023547277, 0.7056107, -0.025101846, 0.708155, 8.5603485, 14.763922, 12.110786)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 material = ExtResource("1_n58t4")
 
 [node name="CSGBox3D20" type="CSGBox3D" parent="." unique_id=1340059933]
 transform = Transform3D(-0.7061282, 0.05849154, 0.7056643, -0.059134487, -0.9979721, 0.023547277, 0.7056107, -0.025101846, 0.708155, 17.733984, 15.070034, 21.316805)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 material = ExtResource("1_n58t4")
 
 [node name="CSGBox3D21" type="CSGBox3D" parent="." unique_id=1433232853]
 transform = Transform3D(-0.7061282, 0.05849154, 0.7056643, -0.059134487, -0.9979721, 0.023547277, 0.7056107, -0.025101846, 0.708155, 14.913183, 15.118195, 12.829118)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 material = ExtResource("1_n58t4")
 
 [node name="CSGBox3D22" type="CSGBox3D" parent="." unique_id=373096148]
 transform = Transform3D(-0.7061282, 0.05849154, 0.7056643, -0.059134487, -0.9979721, 0.023547277, 0.7056107, -0.025101846, 0.708155, 24.792477, 15.447855, 22.743292)
 use_collision = true
-size = Vector3(1, 2.5, 10)
+size = Vector3(1, 4.5, 10)
 material = ExtResource("1_n58t4")
 
 [node name="CSGBox3D23" type="CSGBox3D" parent="." unique_id=629063233]
@@ -131,13 +131,13 @@ size = Vector3(1, 2.5, 15)
 material = ExtResource("1_n58t4")
 
 [node name="CSGBox3D47" type="CSGBox3D" parent="." unique_id=1808459361]
-transform = Transform3D(-0.066987336, 0.9659258, 0.25, -0.9659258, -4.222196e-08, -0.25881907, -0.24999999, -0.25881907, 0.9330128, 15.631233, 13.686659, 27.504517)
+transform = Transform3D(-0.08852137, 0.93969256, 0.33036608, -0.96592575, -4.9935366e-08, -0.258819, -0.2432103, -0.34202012, 0.90767336, 14.691873, 14.204297, 25.777021)
 use_collision = true
-size = Vector3(1, 4, 16)
+size = Vector3(1, 4, 20)
 material = ExtResource("1_n58t4")
 
 [node name="CSGBox3D48" type="CSGBox3D" parent="." unique_id=810983455]
-transform = Transform3D(-0.066987336, 0.9659258, 0.25, -0.9659258, -4.222196e-08, -0.25881907, -0.24999999, -0.25881907, 0.9330128, 17.539726, 12.228478, 34.627113)
+transform = Transform3D(-0.08852137, 0.93969256, 0.33036608, -0.96592575, -4.9935366e-08, -0.258819, -0.2432103, -0.34202012, 0.90767336, 17.87461, 12.228478, 34.521526)
 use_collision = true
 size = Vector3(2, 4, 1)
 material = ExtResource("1_n58t4")

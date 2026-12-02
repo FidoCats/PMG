@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cikygapyjkg2b"]
+
+[resource]
+transparency = 1
+albedo_color = Color(0.75686276, 0.78039217, 0.8509804, 0.3882353)
+metallic = 1.0
+metallic_specular = 0.0
+roughness = 0.0
+emission = Color(0.2673042, 0.26730424, 0.2673042, 1)
+emission_energy_multiplier = 1.47
+normal_enabled = true
+rim_tint = 1.0
+clearcoat_enabled = true
+clearcoat_roughness = 0.0
+refraction_enabled = true

@@ -11,7 +11,8 @@ class_name IsProjectileGun
 @export var RPM: float = 420 #This is not realistic, because it is inverted.... ':[
 @export var BulletAmount: int = 8
 @export var Spread: Vector2 = Vector2(0.25, 0.25)
-@export var Ammo: int = 15
+@export var Ammo: int = 15 ## MAKE AMMO AN ARRAY!!!
+@export var AmmoArray: Array[PackedScene] = []
 @export var FullMag: int = 15
 @export var ReloadTime: float = 0.75
 @export var CanSwitchFR: bool = true
@@ -70,8 +71,10 @@ func _ready() -> void:
 		WeaponItem = ItemDatabase.get_item(ItemID)
 		if Collect:
 			Collect.CollectableItemID = ItemID
-	Ammo = WeaponItem.special_value_1
+		Ammo = WeaponItem.special_value_1
 	#print("Gun ready!!")
+	
+	Ammo = AmmoArray.size() - 1
 	
 	if User != null:
 		#if User.is_in_group("Alive"):
@@ -103,7 +106,10 @@ func _process(_delta: float) -> void:
 						if Ammo < 0:
 							Ammo = 0
 						elif Ammo > FullMag:
-							Ammo = FullMag 
+							Ammo = FullMag - 1
+						
+						if AmmoArray.size() > FullMag:
+							AmmoArray.pop_back() 
 
 
 
@@ -167,13 +173,17 @@ func Reload():
 		EmptyMag.global_transform = MagPosMarker.global_transform
 	await get_tree().create_timer(ReloadTime).timeout
 	if not UseResivoir:
-		Ammo = FullMag
+		#Ammo = FullMag
+		for i in FullMag + 1:
+			AmmoArray.append(ProjPreload)
+			print(AmmoArray.max())
+		Ammo = AmmoArray.size() - 1
 	else:
 		if ResivoirAmmo >= FullMag:
 			ResivoirAmmo -= FullMag
-			Ammo = FullMag
+			Ammo = FullMag - 1
 		else:
-			Ammo = ResivoirAmmo
+			Ammo = ResivoirAmmo - 1
 			ResivoirAmmo -= ResivoirAmmo
 	WeaponItem.special_value_1 = Ammo
 	IsReloading = false
@@ -213,44 +223,49 @@ func ShootBullet(CurrentFirerate: String):
 	if CanFire:
 		if CurrentFirerate != "Safety":
 			if Ammo > 0:
-				CanFire = false
-				for i in (BulletAmount * PumpAmount):
-					var Proj = ProjPreload.instantiate()
-					
-					Global.ProjectileSpawner.add_child(Proj,true)
-					
-					Proj.global_transform = ProjectilePosMarker.global_transform
-					Proj.global_rotation += Vector3(randf_range(-Spread.x,Spread.x) * 0.15, randf_range(-Spread.y,Spread.y) * 0.15, 0)
-					
-				if CanPump == true:
+				if AmmoArray[Ammo - 1] != null:
 					CanFire = false
-					PumpAmount = 1
-					
-				if not CanPump:
-					for i in BulletAmount * PumpAmount:
-						EjectCasing.rpc()
-				#else:
-					#EjectCasing.rpc()
-				
-				if !BottomlessMag:
-					if CanPump:
-						Ammo -= (1 * PumpAmount)
-						if Ammo < 0:
-							Ammo = 0
-					else:
-						Ammo -= 1
-					WeaponItem.special_value_1 = Ammo
-					
-					ShootSound.play()
-					MuzzleFlashSprite.play("default")
-					MuzzleFlashLight.visible = true
-					if CurrentFirerate == "Auto":
-						await get_tree().create_timer(60/RPM).timeout
-					elif CurrentFirerate == "Semi":
-						await get_tree().create_timer(0.1).timeout
-					MuzzleFlashLight.visible = false
+					for i in (BulletAmount * PumpAmount):
+						#var Proj = ProjPreload.instantiate()
+						var Proj: Node3D = AmmoArray[Ammo-1].instantiate()
+						
+						Global.ProjectileSpawner.add_child(Proj,true)
+						
+						Proj.global_transform = ProjectilePosMarker.global_transform
+						Proj.global_rotation += Vector3(randf_range(-Spread.x,Spread.x) * 0.15, randf_range(-Spread.y,Spread.y) * 0.15, 0)
+						
+					if CanPump == true:
+						CanFire = false
+						PumpAmount = 1
+						
 					if not CanPump:
-						CanFire = true
+						for i in BulletAmount * PumpAmount:
+							EjectCasing.rpc()
+					#else:
+						#EjectCasing.rpc()
+					
+					if !BottomlessMag:
+						if CanPump:
+							Ammo -= (1 * PumpAmount)
+							for i in 1 * PumpAmount:
+								AmmoArray.pop_at(Ammo)
+							if Ammo < 0:
+								Ammo = 0
+						else:
+							Ammo -= 1
+							AmmoArray.pop_at(Ammo)
+						WeaponItem.special_value_1 = Ammo
+						
+						ShootSound.play()
+						MuzzleFlashSprite.play("default")
+						MuzzleFlashLight.visible = true
+						if CurrentFirerate == "Auto":
+							await get_tree().create_timer(60/RPM).timeout
+						elif CurrentFirerate == "Semi":
+							await get_tree().create_timer(0.1).timeout
+						MuzzleFlashLight.visible = false
+						if not CanPump:
+							CanFire = true
 			else:
 				EmptySound.play()
 

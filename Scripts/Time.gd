@@ -11,8 +11,8 @@ enum Cycles {Morning = 0, Day = 1, Evening = 2, Night = 3}
 var CurrentCycle: Cycles = 0 as Cycles
 var Weather: Array[String] = ["None", "Fog", "Rain", "Downpour"]
 var CurrentWeather: String = Weather[0]
-var Minutes: int = 0
-var Hours: int = 0
+var Minutes: int = 5
+var Hours: int = 59
 
 
 
@@ -33,7 +33,7 @@ func AddTime(H: int = 0 , M: int = 1):
 		Hours = 0
 	TimeAdvance.emit(H,M)
 	TimeChange.emit(Hours, Minutes)
-	print(Hours,":",Minutes)
+	#print(Hours,":",Minutes)
 
 
 

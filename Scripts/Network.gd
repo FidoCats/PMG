@@ -129,11 +129,7 @@ var NameArray:Array[String] = ["Goobus","wawa","ethio","Amsterdam","Copperliscio
 
 
 func _ready() -> void:
-	multiplayer.server_disconnected.connect(HostDisconnect)
-	multiplayer.connection_failed.connect(ConnectFail)
-	multiplayer.peer_disconnected.connect(PeerDisconnect)
-	multiplayer.peer_connected.connect(PeerConnect)
-	multiplayer.connected_to_server.connect(_on_connected_ok)
+	ConnectSignals()
 
 
 
@@ -262,10 +258,20 @@ func PeerDisconnect():
 
 
 
+func ConnectSignals():
+	multiplayer.server_disconnected.connect(HostDisconnect)
+	multiplayer.connection_failed.connect(ConnectFail)
+	multiplayer.peer_disconnected.connect(PeerDisconnect)
+	multiplayer.peer_connected.connect(PeerConnect)
+	multiplayer.connected_to_server.connect(_on_connected_ok)
+
+
+
 func DisconnectSignals():
 	#multiplayer.connected_to_server.disconnect(HostConnect)
 	multiplayer.peer_connected.disconnect(PeerConnect)
 	multiplayer.peer_disconnected.disconnect(PeerDisconnect)
+	multiplayer.peer_connected.disconnect(AddPlayer)
 
 
 

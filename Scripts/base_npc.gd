@@ -42,8 +42,8 @@ signal Sense(_Body: Node3D)
 @export var AttackCoolDown: float = 1.0
 @export var JumpVelocity: float = 5.5
 @export var LungeForce: float = 2.5
-@export var JumpWindup: float = 0.25
-@export var WanderDistance = 25.0
+@export var JumpWindup: float = 0.15
+@export var WanderDistance: float = 25.0
 
 @export_category("Nodes: ")
 @export var CollisonShape: CollisionShape3D
@@ -317,40 +317,40 @@ func Move(_delta, Target: Node3D, TargetPos: Vector3 = Target.global_position):#
 					#TargetPos = Target.global_position
 				
 				
-				
-				SetTargetPosition(TargetPos)#TargetPos)
-				
-				
-				
-				## Movement
-				if NavAgent.get_navigation_map().is_valid():
-					if global_position.distance_to(TargetPos) > StopDistance and NavAgent.is_target_reachable():#global_position != NavAgent.get_final_position():
-						
-						var Velocity: Vector3 = (NavLocation - Origin).normalized() * Speed
-						
-						velocity = velocity.move_toward(Velocity, 0.05 * Speed)
-						rotation.x = 0.0
-						#print("schmove")
-					else:
-						velocity = Vector3.ZERO
-					move_and_slide()
+			
+			SetTargetPosition(TargetPos)#TargetPos)
+			
+			
+			
+			## Movement
+			if NavAgent.get_navigation_map().is_valid():
+				if global_position.distance_to(TargetPos) > StopDistance and NavAgent.is_target_reachable():#global_position != NavAgent.get_final_position():
+					
+					var Velocity: Vector3 = (NavLocation - Origin).normalized() * Speed
+					
+					velocity = velocity.move_toward(Velocity, 0.05 * Speed)
+					rotation.x = 0.0
+					#print("schmove")
 				else:
-					global_position.move_toward(NavLocation, _delta) #Target.global_position)
-					#print("schmove but altfire")
-					move_and_slide()
-				
-				
-				## Jump
-				if FloorInfrontRay.get_collider() == null:
-					Jump(true)
-				if InfrontRay.get_collider() != null:
-					if InfrontRay.get_collider() != PursuedPerson:
-						if PursuedPerson:
-							if global_position.distance_to(PursuedPerson.global_position) < NavAgent.get_path_length():
-								Jump()
-						else:
+					velocity = Vector3.ZERO
+				move_and_slide()
+			else:
+				global_position.move_toward(NavLocation, _delta) #Target.global_position)
+				#print("schmove but altfire")
+				move_and_slide()
+			
+			
+			## Jump
+			if FloorInfrontRay.get_collider() == null:
+				Jump(true)
+			if InfrontRay.get_collider() != null:
+				if InfrontRay.get_collider() != PursuedPerson:
+					if PursuedPerson:
+						if global_position.distance_to(PursuedPerson.global_position) < NavAgent.get_path_length():
 							Jump()
-				
+					else:
+						Jump()
+			
 				
 				
 				# Removed for Strafing and RangedNPC Reasons :] -Fido
@@ -401,7 +401,7 @@ func Stop(StopTime: float = 1):
 #@rpc("any_peer","call_local")
 func Pursue(_delta, Target: Node3D):
 	if IsPursuing:
-		if WillPursue:
+		if WillPursue and CanThink:
 			if Target != null:
 				if Target != self:
 					if Health > 5:
@@ -411,10 +411,14 @@ func Pursue(_delta, Target: Node3D):
 									if global_position.distance_to(Target.global_position) < SenseDistance:
 										IsBored = false
 										Move(_delta,Target)
+										
 										if UnderRay.get_collider() != null:
-											var LookPos = Vector3(NavLocation.x, global_position.y + 0.5 - 0.5, NavLocation.z)
-											if LookPos != Origin:
-												look_at(LookPos)
+											#var LookPos = Vector3(NavLocation.x, global_position.y + 0.5 - 0.5, NavLocation.z)
+											#if LookPos != Origin:
+												#look_at(LookPos)
+												self.look_at(Vector3(Target.global_position.x,global_position.y + 0.75,Target.global_position.z))
+												self.rotation_degrees.x = 0
+										
 										BoredTimer.start()
 										#print("Noticability: ", Target.Noticability)
 										#print("Im pursuing ", Target)
@@ -433,6 +437,9 @@ func Pursue(_delta, Target: Node3D):
 										rotation_degrees.x = 0.0
 										var TargetVelocity: Vector3 = (Target.transform.basis * Target.velocity)
 										Holding.look_at(Vector3(Target.global_position.x,Target.global_position.y + 0.5, Target.global_position.z) + (-TargetVelocity / global_position.distance_to(Target.global_position)),Vector3.UP,true)
+										SightLine.look_at(Vector3(Target.global_position.x,Target.global_position.y + 0.75,Target.global_position.z))
+										
+										#print(name, " Has a weapon!!!")
 										
 										if SightLine.get_collider() != Target:
 											Move(_delta,Target)
@@ -471,7 +478,12 @@ func Pursue(_delta, Target: Node3D):
 								#velocity = Vector3(0,velocity.y,0)
 								#WanderPos = Vector3(randf_range(global_position.x - WanderDistance, global_position.x + WanderDistance), global_position.y, randf_range(global_position.z - WanderDistance,global_position.z + WanderDistance))
 								#Wander(_delta)
-
+					else:
+						WanderTarget.global_position = RespawnPos
+						Move(_delta,WanderTarget)
+						
+						if UnderRay.get_collider() != null:
+							look_at(Vector3(WanderTarget.global_position.x,global_position.y, WanderTarget.global_position.z))
 
 
 
@@ -564,30 +576,31 @@ func DropWeapon(ChosenWeapon = Holding.get_child(0)):
 func UseWeapon():
 	var Weapon = Holding.get_child(0)
 	
-	if Weapon != null:
-		if IsAgressive:
-			if CanUseWeapon:
-			
-				CanUseWeapon = false
-				if Weapon.has_method("ShootBullet"):
-					if Weapon.Ammo > 0:
-						if Weapon.CanFire:
-							Weapon.ShootBullet("Semi")
-							Weapon.CanFire = false
-							
-							#await get_tree().create_timer(5).timeout
-							await get_tree().create_timer(60/Weapon.RPM * 2.5).timeout
-							Weapon.CanFire = true
-					else:
-						if Health > 5:#Health / 20:
-							if not Weapon.IsReloading:
-								Weapon.Reload()
+	if CanThink:
+		if Weapon != null:
+			if IsAgressive:
+				if CanUseWeapon:
+				
+					CanUseWeapon = false
+					if Weapon.has_method("ShootBullet"):
+						if Weapon.Ammo > 0:
+							if Weapon.CanFire:
+								Weapon.ShootBullet("Semi")
+								Weapon.CanFire = false
+								
+								#await get_tree().create_timer(5).timeout
+								await get_tree().create_timer(60/Weapon.RPM * 2.5).timeout
+								Weapon.CanFire = true
 						else:
-								Weapon.ShootBullet("Semi")
-								Weapon.ShootBullet("Semi")
-								Weapon.ShootBullet("Semi")
-								Weapon.Reload()
-				CanUseWeapon = true
+							if Health > 5:#Health / 20:
+								if not Weapon.IsReloading:
+									Weapon.Reload()
+							else:
+									Weapon.ShootBullet("Semi")
+									Weapon.ShootBullet("Semi")
+									Weapon.ShootBullet("Semi")
+									Weapon.Reload()
+					CanUseWeapon = true
 
 
 

@@ -227,6 +227,9 @@ func _on_items_item_clicked(_index: int, _at_position: Vector2, _mouse_button_in
 		4:
 			var BlackLight = ItemDatabase.get_item("BLACKLIGHT")
 			CurrentPlayerInventory.add_item(BlackLight)
+		5:
+			var Frag = ItemDatabase.get_item("FRAG")
+			CurrentPlayerInventory.add_item(Frag)
 
 #@onready var DeletinatorPreload = preload("res://Scenes/Items/Weapons/Firearms/Deletinator9000.tscn")
 #@onready var BulshisherPreload = preload("res://Scenes/Items/Weapons/Firearms/RandomBullshishGo.tscn")
@@ -276,8 +279,10 @@ func SpawnObject(Preload: PackedScene = BoxPreload):
 	var Obj: Node3D = Preload.instantiate()
 	Global.ObjectSpawner.add_child(Obj, true)
 	var UsedPos = PlayerNode.global_position
-	UsedPos.z += -2.5
-	Obj.position = UsedPos
+	print(UsedPos)
+	#UsedPos.z += -2.5
+	Obj.global_position = UsedPos
+	Obj.transform.origin = PlayerNode.transform.origin
 
 
 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dt76gglki76c3"
+path="res://.godot/imported/yarzur_ofc-st2-footstep-sfx-323055 (1).mp3-857e96bc9c5b5eea9b3c9a3c62d678dd.mp3str"
+
+[deps]
+
+source_file="res://Stuff/Sounds/yarzur_ofc-st2-footstep-sfx-323055 (1).mp3"
+dest_files=["res://.godot/imported/yarzur_ofc-st2-footstep-sfx-323055 (1).mp3-857e96bc9c5b5eea9b3c9a3c62d678dd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

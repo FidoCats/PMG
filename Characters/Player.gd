@@ -33,7 +33,7 @@ signal Died(_Who: Node3D)
 @export var RespawnSound = preload("res://Stuff/Sounds/roblox old sounds bass.wav")
 @export var MovementAudioPlayer: AdvancedAudioPlayer3D
 @export var FootstepPlayer: AdvancedAudioPlayer3D
-@export var FootstepSound = preload("res://Stuff/Sounds/weapon_footstep1.wav")
+@export var FootstepSound: AudioStream = preload("res://Stuff/Sounds/weapon_footstep1.wav")
 
 ## Throwable stuff
 @export var GrenadePreload = preload("res://Scenes/Items/Throwables/grenade.tscn")
@@ -64,28 +64,28 @@ var player_inventory: PlayerInventory
 #@onready var _limbs_head_mesh: MeshInstance3D = get_node("3DGodotRobot/RobotArmature/Skeleton3D/Llimbs and head")
 
 ## Movement Stuff
-const BaseSpeed: float = 7.50
-const RunSpeed: float = 10.0
-const CrouchSpeed: float = 2.5
-const JumpVelocity: float = 4.5
-const SlideStartSpeed: float = 12.5
-const SlideEndSpeed: float = 0.1#2.0
-const DiveStartSpeed: float = 17.5
-const DiveEndSpeed: float = 15.0
-const WallRunSpeed: float = 10.5
-const CrouchFov: float = 5.0
-const RunFov: float = 12.5
-const DiveFov: float = 22.5
-const SlideFov: float = 25.0
-const WalkNoise: int = 3
-const WalkVisibility: int = 2
-const CrouchNoise: int = 0
-const CrouchVisibility: int = 1
-const JumpNoise: int = 3
-const RunNoise: int = 5
-const DiveNoise: int = 7
-const SlideNoise: int = 7
-const LedgeGrabNoise: int = 3
+@export var BaseSpeed: float = 7.50
+@export var RunSpeed: float = 10.0
+@export var CrouchSpeed: float = 2.5
+@export var JumpVelocity: float = 4.5
+@export var SlideStartSpeed: float = 12.5
+@export var SlideEndSpeed: float = 0.1#2.0
+@export var DiveStartSpeed: float = 17.5
+@export var DiveEndSpeed: float = 15.0
+@export var WallRunSpeed: float = 10.5
+@export var CrouchFov: float = 5.0
+@export var RunFov: float = 12.5
+@export var DiveFov: float = 22.5
+@export var SlideFov: float = 25.0
+@export var WalkNoise: int = 3
+@export var WalkVisibility: int = 2
+@export var CrouchNoise: int = 0
+@export var CrouchVisibility: int = 1
+@export var JumpNoise: int = 3
+@export var RunNoise: int = 5
+@export var DiveNoise: int = 7
+@export var SlideNoise: int = 7
+@export var LedgeGrabNoise: int = 3
 
 var Speed: float = BaseSpeed
 var CurrentSpeed: float = 0.0
@@ -276,47 +276,47 @@ func _process(_delta):
 	
 ## Setters, Getters
 	if is_multiplayer_authority():
-		AboveRay.position.y = FPCamera.position.y + 0.5
+		AboveRay.position.y = CamOffset.position.y - 0.5
 		PeerList = multiplayer.get_peers()
 		Global.FPCamera = FPCamera
 		#Global.ObjectDistance = ObjectDistance
 
 	$MutlipartBody.visible = IsRagdolled
 	CanMove = !IsRagdolled
-	if IsRagdolled == true:
-		position = $MutlipartBody/Skeleton3D/Botom.position
-		$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","Ragdolling")
-	else:
-		$MutlipartBody/Skeleton3D/Botom.position = position
-		$MutlipartBody/Skeleton3D/Botom.rotation = rotation
-		$MutlipartBody/Skeleton3D/Botom.rotation = Vector3.ZERO
-		$MutlipartBody/Skeleton3D/Botom/Chest.rotation = Vector3.ZERO
-		$MutlipartBody/Skeleton3D/Botom/Face.rotation = Vector3.ZERO
-		$MutlipartBody/Skeleton3D/Botom/Head.rotation = Vector3.ZERO
-		$MutlipartBody/Skeleton3D/Botom/LegL.rotation = Vector3.ZERO
-		$MutlipartBody/Skeleton3D/Botom/LegR.rotation = Vector3.ZERO
-		$MutlipartBody/Skeleton3D/Botom/ArmL.rotation = Vector3.ZERO
-		$MutlipartBody/Skeleton3D/Botom/ArmR.rotation = Vector3.ZERO
-		
-	
-	$MainMesh.visible = !IsRagdolled
-	
-	$MutlipartBody/Skeleton3D/Botom.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/Chest.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/Face.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/Head.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/LegL.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/LegR.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/ArmL.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/ArmR.freeze = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/CollisionShape3D.disabled = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/Chest/CollisionShape3D.disabled = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/Face/CollisionShape3D.disabled = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/Head/CollisionShape3D.disabled = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/LegL/CollisionShape3D2.disabled = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/LegR/CollisionShape3D.disabled = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/ArmL/CollisionShape3D2.disabled = !IsRagdolled
-	$MutlipartBody/Skeleton3D/Botom/ArmR/CollisionShape3D.disabled = !IsRagdolled
+	#if IsRagdolled == true:
+		#position = $MutlipartBody/Skeleton3D/Botom.position
+		#$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","Ragdolling")
+	#else:
+		#$MutlipartBody/Skeleton3D/Botom.position = position
+		#$MutlipartBody/Skeleton3D/Botom.rotation = rotation
+		#$MutlipartBody/Skeleton3D/Botom.rotation = Vector3.ZERO
+		#$MutlipartBody/Skeleton3D/Botom/Chest.rotation = Vector3.ZERO
+		#$MutlipartBody/Skeleton3D/Botom/Face.rotation = Vector3.ZERO
+		#$MutlipartBody/Skeleton3D/Botom/Head.rotation = Vector3.ZERO
+		#$MutlipartBody/Skeleton3D/Botom/LegL.rotation = Vector3.ZERO
+		#$MutlipartBody/Skeleton3D/Botom/LegR.rotation = Vector3.ZERO
+		#$MutlipartBody/Skeleton3D/Botom/ArmL.rotation = Vector3.ZERO
+		#$MutlipartBody/Skeleton3D/Botom/ArmR.rotation = Vector3.ZERO
+		#
+	#
+	#$MainMesh.visible = !IsRagdolled
+	#
+	#$MutlipartBody/Skeleton3D/Botom.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/Chest.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/Face.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/Head.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/LegL.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/LegR.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/ArmL.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/ArmR.freeze = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/CollisionShape3D.disabled = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/Chest/CollisionShape3D.disabled = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/Face/CollisionShape3D.disabled = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/Head/CollisionShape3D.disabled = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/LegL/CollisionShape3D2.disabled = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/LegR/CollisionShape3D.disabled = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/ArmL/CollisionShape3D2.disabled = !IsRagdolled
+	#$MutlipartBody/Skeleton3D/Botom/ArmR/CollisionShape3D.disabled = !IsRagdolled
 
 ## Basic ifs
 	if CurrentSpeed > BaseSpeed + 0.1 and not is_on_floor_only() and not IsSliding and not IsDiving and not IsWallRunning:
@@ -365,9 +365,6 @@ func _process(_delta):
 			CanMove = true
 			rotation_degrees = Vector3(0,0,0)
 	
-		## Headbob
-		#position.x = lerp(CamOffset.position.x, 0.0, 1 * (BobAmount * get_process_delta_time()))
-
 	
 	
 	## Camera Effects
@@ -620,27 +617,27 @@ func MovementBasic() -> void:
 				#_body.apply_rotation(velocity)
 			if CurrentSpeed > Speed:
 				CurrentSpeed -= 0.1
-				if CurrentSpeed > Speed and CurrentSpeed < Speed + 0.11:
+				if CurrentSpeed > Speed and CurrentSpeed <= Speed + 0.11:
 					CurrentSpeed = Speed
 			
-			if CurrentSpeed < Speed:
+			if CurrentSpeed + 0.1 < Speed:
 				CurrentSpeed += 0.1
 			elif not is_on_floor():
-				if CurrentSpeed < Speed * 1.25:
+				if CurrentSpeed < Speed * 1.5:
 					CurrentSpeed += 0.1
 			
 			
 			
 			## HeadBob
 			if is_on_floor() and not IsSliding and not IsDiving and not IsClinging:
-				BobIndex += 0.025 * CurrentSpeed
+				BobIndex += 0.035 * CurrentSpeed
 				
 				
 				var XBob = sin(BobIndex / 2)
 				var YBob = sin(BobIndex)
 				CamOffset.position.x = (XBob / 25)
 				CamOffset.position.y = 1.25 + (YBob / 25)
-				if CamOffset.position.y < 1.3 and not FootstepPlayer.playing:
+				if CamOffset.position.y <= 1.245 and not FootstepPlayer.playing:
 				#if YBob < 0.0 and YBob > -0.1:
 					Footstep()
 				#print(YBob)
@@ -1028,7 +1025,10 @@ func Footstep():
 			#FootstepPlayer.Play.rpc(Stream,0.0,0.1 * CurrentSpeed)
 		#else:
 			Stream = FootstepSound
-			FootstepPlayer.Play.rpc(Stream,0.0,0.1 * CurrentSpeed)
+			if CurrentSpeed > 2.5:
+				FootstepPlayer.Play.rpc(Stream,0.0,0.05 * CurrentSpeed + randf_range(0.5,1))
+			else:
+				FootstepPlayer.Play.rpc(Stream,0.0,0.75)
 
 ## Commands and Miscallaneous Functions ##
 

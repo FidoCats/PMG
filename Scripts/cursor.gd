@@ -10,7 +10,7 @@ extends Control
 @onready var Cursor: Sprite2D = $Cursor
 @onready var PeerLabel: RichTextLabel = $Menu/PeerLabel
 
-@onready var LookAtRay: LookAtRayCast = player.LookAtRay
+@export var LookAtRay: LookAtRayCast
 
 
 
@@ -25,7 +25,7 @@ var MainMenu: MainMenuUI
 
 func _process(_delta: float) -> void:
 	var GlobalMousePos: Vector2 = get_global_mouse_position()
-	LookingAt = player.LookAtRay.LookingAt
+	LookingAt = LookAtRay.LookingAt
 	
 	## remove later!!!!
 	#$Label.text = str("IsDead: ", $"..".IsDead)
@@ -59,10 +59,13 @@ func _process(_delta: float) -> void:
 
 
 
-		if LookingAt and LookingAt.has_user_signal("interacted"):
+	if LookAtRay.LookingAt: 
+		if LookAtRay.LookingAt.has_user_signal("interacted"):
 			Cursor.texture = InteractCursor
 		else:
 			Cursor.texture = BaseCursor
+	else:
+		Cursor.texture = BaseCursor
 
 
 

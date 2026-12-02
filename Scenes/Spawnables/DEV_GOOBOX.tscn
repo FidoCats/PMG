@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://fls4gx6gggpc"]
+
+[ext_resource type="Material" uid="uid://cikygapyjkg2b" path="res://Stuff/Materials/Water.tres" id="1_k5hac"]
+[ext_resource type="Script" uid="uid://d3wajoccwrfbo" path="res://Scripts/CollisionNoise.gd" id="2_htih3"]
+[ext_resource type="AudioStream" uid="uid://un7aqq1r7lbn" path="res://Stuff/Sounds/metal_solid_impact_soft1.wav" id="3_obgjb"]
+[ext_resource type="Script" uid="uid://baxs6um3nuk4s" path="res://Scripts/AdvancedAudioPlayer3D.gd" id="4_73jn5"]
+[ext_resource type="Script" uid="uid://es8q2nkmy58y" path="res://Scripts/interactioncomponent.gd" id="5_obgjb"]
+[ext_resource type="Script" uid="uid://ddt8rl37ck60i" path="res://Scripts/pick_up_component.gd" id="6_73jn5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ns6mf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2wss0"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_myk6k"]
+angle_min = -4.9999895
+angle_max = 5.000011
+inherit_velocity_ratio = 1.0
+direction = Vector3(5, 20, 5)
+spread = 90.0
+flatness = 1.0
+initial_velocity_min = -5.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -9, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 4.9999976
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_1qd60"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="Skin" id="Skin_kpu0f"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_c4aww"]
+properties/0/path = NodePath(".:transform")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="GOOBOX" type="RigidBody3D" unique_id=1496742522 groups=["Extinguish"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=443188694]
+shape = SubResource("BoxShape3D_ns6mf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=2088421995]
+material_override = ExtResource("1_k5hac")
+mesh = SubResource("BoxMesh_2wss0")
+
+[node name="CollisionNoise" type="Node3D" parent="." unique_id=1026265458 node_paths=PackedStringArray("AffectedNode", "CollisionSoundPlayer", "ParticleMaker", "MeshNode")]
+script = ExtResource("2_htih3")
+AffectedNode = NodePath("..")
+CollisionSoundPlayer = NodePath("AudioStreamPlayer3D")
+ParticleMaker = NodePath("GPUParticles3D")
+MeshNode = NodePath("../CollisionShape3D/MeshInstance3D")
+metadata/_custom_type_script = "uid://d3wajoccwrfbo"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="CollisionNoise" unique_id=1835913094]
+stream = ExtResource("3_obgjb")
+script = ExtResource("4_73jn5")
+metadata/_custom_type_script = "uid://baxs6um3nuk4s"
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="CollisionNoise" unique_id=1987417498]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+emitting = false
+one_shot = true
+preprocess = 0.03
+speed_scale = 1.5
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_myk6k")
+draw_pass_1 = SubResource("BoxMesh_1qd60")
+draw_skin = SubResource("Skin_kpu0f")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1104529314]
+replication_config = SubResource("SceneReplicationConfig_c4aww")
+
+[node name="InteractionComponent" type="Node" parent="." unique_id=1444353714]
+script = ExtResource("5_obgjb")
+metadata/_custom_type_script = "uid://es8q2nkmy58y"
+
+[node name="PickUpComponent" type="Node" parent="InteractionComponent" unique_id=235011959]
+script = ExtResource("6_73jn5")
+metadata/_custom_type_script = "uid://ddt8rl37ck60i"

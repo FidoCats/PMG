@@ -23,6 +23,7 @@ enum ItemType {
 	CONSUMABLE,
 	TOOL,
 	USABLE,
+	THROWABLE,
 	MISC
 }
 

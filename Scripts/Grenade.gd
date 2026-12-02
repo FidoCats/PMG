@@ -21,20 +21,21 @@ func _ready() -> void:
 	await ExplodeTimer.timeout
 	HasExploded = true
 	$Area3D.monitoring = true
-	await get_tree().create_timer(0.1).timeout
-	queue_free()
+	if get_tree() != null:
+		await get_tree().create_timer(0.1).timeout
+		queue_free()
 
 
 
 # Need to make Transform origin be Player Holding
-func _physics_process(delta: float) -> void:
-	var CollisionCount = get_contact_count()
-	rotation.x = 0.0
-	rotation.z = 0.0
-	if CollisionCount < 1 and IsThrown == true:
-		position += transform.basis.z * 5 * delta
-	else:
-		position -= Vector3(0,0,0)
+func _physics_process(_delta: float) -> void:
+	#var CollisionCount = get_contact_count()
+	#rotation.x = 0.0
+	#rotation.z = 0.0
+	#if CollisionCount < 1 and IsThrown == true:
+		#position += transform.basis.z * 5 * delta
+	#else:
+		#position -= Vector3(0,0,0)
 
 	if IsThrown == true:
 		$Label3D.text = str(snapped(ExplodeTimer.time_left,0.1))

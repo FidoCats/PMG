@@ -127,13 +127,22 @@ func _physics_process(_delta: float) -> void:
 					if UsedBy != null:
 						UsedBy.global_position = self.global_position
 						if TurnWith:
+							#var Rotation = transform.basis * rotation
+							#UsedBy.global_rotation_degrees.y = clampf(UsedBy.global_rotation_degrees.y, Rotation.y + -TurnClamp, Rotation.y + TurnClamp)
+							
 							#UsedBy.global_rotation_degrees.y = clampf(UsedBy.global_rotation_degrees.y, get_parent().global_rotation_degrees.y - TurnClamp, get_parent().global_rotation_degrees.y + TurnClamp)
 							#print(global_rotation_degrees.y)
-							var Rotation = transform.basis * rotation
-							UsedBy.global_rotation_degrees.y = clampf(UsedBy.global_rotation_degrees.y, Rotation.y + -TurnClamp, Rotation.y + TurnClamp)
-							if not UserTurn:
-								if (Rotation.y - UsedBy.global_rotation_degrees.y) < 180 and (Rotation.y - UsedBy.global_rotation_degrees.y) > -180:
-									UsedBy.global_rotation_degrees.y += (Rotation.y - UsedBy.global_rotation_degrees.y)
+							
+							#var Rotation = transform.basis * rotation
+							#UsedBy.global_rotation_degrees.y = clampf(UsedBy.global_rotation_degrees.y, Rotation.y + -TurnClamp, Rotation.y + TurnClamp)
+							#if not UserTurn:
+								#if (Rotation.y - UsedBy.global_rotation_degrees.y) < 180 and (Rotation.y - UsedBy.global_rotation_degrees.y) > -180:
+									#UsedBy.global_rotation_degrees.y += (Rotation.y - UsedBy.global_rotation_degrees.y)
+							
+							#UsedBy.global_rotation_degrees.y = clampf(UsedBy.global_rotation_degrees.y, get_parent().global_rotation_degrees.y - TurnClamp, get_parent().global_rotation_degrees.y + TurnClamp)
+							#print(global_rotation_degrees.y)
+							var Rotation = global_rotation_degrees * transform.basis
+							UsedBy.global_rotation_degrees.y = clampf(UsedBy.global_rotation_degrees.y, Rotation.y -TurnClamp, Rotation.y + TurnClamp)
 				if JumpExit:
 					#if UsedBy.is_multiplayer_authority():
 						if Input.is_action_just_pressed("Jump") and JumpExit:
