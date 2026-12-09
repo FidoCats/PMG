@@ -198,6 +198,18 @@ func _create_sample_items():
 	Frag.icon = preload("res://Stuff/Images/FelmitFace (14.10.2026)/HappyOpen.png")
 	Frag.scene = preload("res://Scenes/Items/Throwables/grenade.tscn")
 	items[Frag.id] = Frag
+	
+	var OPS = Item.new()
+	OPS.id = "OPSMRP"
+	OPS.name = "OPS M.R.P 1911"
+	OPS.description = "A highly modified version of an airsoft pistol now made to fire .45ACP"
+	OPS.item_type = Item.ItemType.WEAPON
+	OPS.rarity = Item.ItemRarity.UNCOMMON
+	OPS.stackable = false
+	OPS.value = 110
+	OPS.icon = preload("res://Stuff/Images/SeaweedFaceBlink.png")
+	OPS.scene = preload("res://Scenes/Items/Weapons/Firearms/OSPMRP1911.tscn")
+	items[OPS.id] = OPS
 
 
 

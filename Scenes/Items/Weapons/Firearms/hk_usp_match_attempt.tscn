@@ -234,6 +234,7 @@ mesh = SubResource("BoxMesh_3gngh")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1970661384]
 transform = Transform3D(1, 1.3464074e-10, -4.3094417e-11, -1.4136901e-10, 0.95264, -0.3041005, 1.1368684e-13, 0.3041005, 0.95264, 4.571636e-09, -0.34082174, -0.21077767)
+visible = false
 mesh = SubResource("BoxMesh_fkwbv")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="MeshInstance3D" unique_id=823465299]

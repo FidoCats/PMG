@@ -15,6 +15,7 @@ signal Died(_Who: Node3D)
 @export_category("Properties")
 @export var Health: float = 100.0
 @export var MaxHealth: float = 100.0
+@export var TeamColor: Color = Color.RED
 @export_category("Nodes")
 @export var RespawnSoundPlayer: AudioStreamPlayer3D
 @export_category("Resources")
@@ -26,11 +27,16 @@ var Noticability: int = 1
 
 var IsDead: bool = false
 
+var UserTeam = Team.new()
 
 
-func _ready() -> void:
+
+func _enter_tree() -> void:
 	if not is_in_group("Alive"):
 		add_to_group("Alive")
+	
+	UserTeam.Properties.set("color",TeamColor)
+	#print("Set COlor to ", UserTeam.Properties.get("color"))
 	
 	#RespawnPos += global_position
 	if RespawnPos == Vector3(0,15,0):
@@ -59,8 +65,8 @@ func TakeDamage(Damage: float):
 func Death():
 	IsDead = true
 	Died.emit(self)
-	if Global.UseDebug:
-		print(self, " Died!!")
+	#if Global.UseDebug:
+		#print(self, " Died!!")
 	await get_tree().create_timer(RespawnTime).timeout
 	if CanRespawn:
 		if IsDead:
@@ -81,7 +87,7 @@ func ResetValues():
 	RespawnSoundPlayer.stream = RespawnAudio
 	set_process(true)
 	set_physics_process(true)
-	if Global.UseDebug:
-		print(self, " Reset!")
-		print(self, " Can Process: ", can_process())
+	#if Global.UseDebug:
+		#print(self, " Reset!")
+		#print(self, " Can Process: ", can_process())
 	IsDead = false

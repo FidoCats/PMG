@@ -26,9 +26,12 @@ func _process(_delta: float):
 		rotation_degrees.y += SpinAmount * 0.01
 	elif MouseReact:
 		Middle = ProjectSettings.get_setting("display/window/size/viewport_width") / 2
-		MousePosGetterNode.position.x = Middle
-		var MousePos = MousePosGetterNode.get_global_mouse_position()
-		if MousePos.x > 0:
+		#print(Middle)
+		
+		#MousePosGetterNode.position.x = Middle
+		var MousePos = MousePosGetterNode.get_global_mouse_position() - Vector2(Middle,0.0)
+		#print(MousePos)
+		if MousePos.x > Middle:
 			rotation_degrees.y += MousePos.x * 0.025 * Sensitivity
-		if MousePos.x < 0:
+		if MousePos.x < Middle:
 			rotation_degrees.y += MousePos.x * 0.025 * Sensitivity

@@ -3,15 +3,20 @@
 extends RigidBody3D
 class_name ProjectileBullet
 
-@export_category("Prefrences: ")
+@export_category("Prefrences")
 @export var SPEED = 50.0
 @export var RANGE = 150.0
 @export var FallOffDistance = 90.0
 @export var PenetrationChance: float = 10.0
 @export var RollAmount: float = 150.0
 @export var Damage: float = 25.0
+@export_category("Nodes")
+@export var DeleteTimer: Timer
+@export var Area: Area3D
 #@export_category("Nodes: ")
 #@export var DeleteTimer: Timer
+
+var Force: float = 1
 
 var travelled_distance = 0.0
 
@@ -25,6 +30,10 @@ var PosiOrNot: bool
 
 func _ready() -> void:
 	#Global.BulletTimer = %Timer #0.045
+	
+	Area.body_entered.connect(Hit)
+	DeleteTimer.timeout.connect(TimeOut)
+	
 	gravity_scale = 0.35
 	await get_tree().create_timer(0.045).timeout
 	CanKill = true
@@ -33,8 +42,8 @@ func _ready() -> void:
 		RollAmount = -RollAmount
 
 func _physics_process(delta):
-	position += transform.basis.z * SPEED * delta
-	travelled_distance += SPEED * delta
+	position += transform.basis.z * SPEED * delta * Force
+	travelled_distance += SPEED * delta * Force
 	
 	rotation_degrees.z = lerp(rotation_degrees.z, RollAmount, 0.5)
 	
@@ -43,10 +52,10 @@ func _physics_process(delta):
 	if travelled_distance > RANGE:
 		queue_free()
 
-func _on_timer_timeout():
+func TimeOut():
 	queue_free()
 
-func _on_body_entered(body):
+func Hit(body):
 	if CanKill == true:
 		if not body.is_class("Area3D"):
 			#print(self, " Hit a thing.")

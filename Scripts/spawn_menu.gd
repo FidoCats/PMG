@@ -66,13 +66,17 @@ func _on_categories_tab_clicked(_tab: int) -> void:
 func _on_props_item_clicked(_index: int, _at_position: Vector2, _mouse_button_index: int) -> void:
 	match _index:
 		0:
-			SpawnObject.rpc_id(1,BoxPreload)
+			SpawnObject(BoxPreload)
 			#var Box: Node3D = BoxPreload.instantiate()
+			##Box.global_position = PlayerNode.global_position
+			##Box.global_basis = FPCamera.global_basis
+			#Box.global_transform = PlayerNode.global_transform
+			##Box.global_position.z = PlayerNode.global_position.z - 2.5
 			#Global.ObjectSpawner.add_child(Box, true)
-			##Global.ObjectSpawner.spawn(Box)
-			#Box.global_position = FPCamera.global_position
-			#Box.global_basis = FPCamera.global_basis
+			###Global.ObjectSpawner.spawn(Box)
 			#Box.global_position.z -= 2.5
+			
+			
 		1:
 			SpawnObject.rpc_id(1,BigBoxPreload)
 			#var BigBox: Node3D = BigBoxPreload.instantiate()
@@ -138,6 +142,9 @@ func _on_guns_item_clicked(_index: int, _at_position: Vector2, _mouse_button_ind
 		1:
 			var m870 = ItemDatabase.get_item("M870")
 			CurrentPlayerInventory.add_item(m870)
+		2:
+			var opsmrp = ItemDatabase.get_item("OPSMRP")
+			CurrentPlayerInventory.add_item(opsmrp)
 
 @onready var WeedFishPreload = preload("res://Scenes/Spawnables/Seaweed.tscn")
 @onready var BaseCarPreload = preload("res://Scenes/Templates/base_vehicle.tscn")
@@ -277,12 +284,33 @@ func _on_maps_item_clicked(_index: int, _at_position: Vector2, _mouse_button_ind
 @rpc("any_peer","call_local")
 func SpawnObject(Preload: PackedScene = BoxPreload):
 	var Obj: Node3D = Preload.instantiate()
+	
+	Obj.global_transform = PlayerNode.global_transform
+	
 	Global.ObjectSpawner.add_child(Obj, true)
-	var UsedPos = PlayerNode.global_position
-	print(UsedPos)
+	
+	Obj.global_position.y = PlayerNode.global_position.y + 5.0
+	
+	
+	
+	#Obj.global_position = FPCamera.global_position
+	
+	#Global.ObjectSpawner.add_child(Box, true)
+	#Obj.global_position = FPCamera.global_position
+	#Obj.global_basis = FPCamera.global_basis
+	#Obj.global_position.z -= 2.5
+	
+	#var UsedPos = PlayerNode.global_position
+	#print(UsedPos)
 	#UsedPos.z += -2.5
-	Obj.global_position = UsedPos
-	Obj.transform.origin = PlayerNode.transform.origin
+	#Obj.global_position = FPCamera.global_position #UsedPos
+	#Obj.transform.origin = PlayerNode.transform.origin
+	#var Box: Node3D = Preload.instantiate()
+	#Global.ObjectSpawner.add_child(Box, true)
+	##Global.ObjectSpawner.spawn(Box)
+	#Box.global_position = FPCamera.global_position
+	#Box.global_basis = FPCamera.global_basis
+	#Box.global_positi
 
 
 

@@ -1,4 +1,7 @@
 extends Marker3D
+class_name Holding
+
+
 
 @export var PlayerNode: Player
 @export var UsableMarker: Marker3D
@@ -79,7 +82,7 @@ func _process(_delta: float) -> void:
 		
 		
 		if Input.is_action_just_pressed("1"):
-			print("1 Pressed")
+			#print("1 Pressed")
 			Equip(1)
 		
 		if Input.is_action_just_pressed("2"):
@@ -200,8 +203,8 @@ func Equip(Slot: int = 1):
 	
 	
 	
-	print("Slot ", Slot, " equipped: ", HandsFull)
-	print("MP Auth: ", get_multiplayer_authority())
+	#print("Slot ", Slot, " equipped: ", HandsFull)
+	#print("MP Auth: ", get_multiplayer_authority())
 
 
 
@@ -227,7 +230,7 @@ func UseUsable():
 						var Force = Force3D.new()
 						Usable.add_child(Force,true)
 						Force.F = randf_range(1.5,5.0)
-						print("Usable: ", Usable, " Pos: ", Usable.global_position)
+						#print("Usable: ", Usable, " Pos: ", Usable.global_position)
 						UsableSlot.remove_item(1)
 						await get_tree().create_timer(0.5).timeout
 						UsableSlotFull = false
@@ -238,7 +241,7 @@ func UseUsable():
 	else:
 		UsableSlotFull = false
 	
-	print("UsablePressed")
+	#print("UsablePressed")
 
 
 

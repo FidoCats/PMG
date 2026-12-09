@@ -44,9 +44,11 @@ properties/6/path = NodePath(".:is_queued_for_deletion")
 properties/6/spawn = true
 properties/6/replication_mode = 1
 
-[node name="45ACP" type="RigidBody3D" unique_id=114121511]
+[node name="45ACP" type="RigidBody3D" unique_id=114121511 node_paths=PackedStringArray("DeleteTimer", "Area")]
 mass = 0.05
 script = ExtResource("1_oduel")
+DeleteTimer = NodePath("Timer")
+Area = NodePath("Area3D")
 metadata/_custom_type_script = "uid://dxra3fulo7ifd"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=576569594]

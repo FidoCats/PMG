@@ -8,7 +8,8 @@ var LookingAt: Node3D = null
 
 
 func _ready() -> void:
-	target_position.z = ParentPlayer.InteractDistance	
+	target_position.z = ParentPlayer.InteractDistance
+	add_exception(ParentPlayer)
 
 
 

@@ -12,7 +12,7 @@ signal Died(_Who: Node3D)
 @export var FPCamera: Camera3D# = $FPCamera
 @export var CamOffset: Node3D
 @export var LookAtRay: LookAtRayCast# = $FPCamera/LookingAt
-@export var Holding: Marker3D #= $FPCamera/Holding
+@export var HoldingNode: Holding #= $FPCamera/Holding
 @export var UnderRay: UnderRayCast# = $Under
 @export var AboveRay: AboveRayCast# = $Above
 @export var InfrontRay: InfrontRayCast# = $Infront
@@ -92,6 +92,7 @@ var CurrentSpeed: float = 0.0
 var SpeedMultiplier: float = 1.0
 var SpeedDivider: float = 1
 
+@export var Strength: float = 2
 @export var ParryDamage: float = 10.0
 @export var ParryReward: float = 2.5
 @export var ParryForce: float = 15.0
@@ -167,6 +168,8 @@ var PeerList
 var Parent: Node3D
 
 var IsRagdolled: bool = false
+
+var UserTeam = Team.new()
 
 
 
@@ -467,7 +470,7 @@ func _process(_delta):
 					#Grenade.global_transform.origin = $FPCamera/Holding.global_position
 					#Grenade.transform = $FPCamera/Holding.global_transform
 					#Grenade.global_basis = $FPCamera/Holding.global_basis
-					Grenade.global_transform = Holding.global_transform
+					Grenade.global_transform = HoldingNode.global_transform
 					await get_tree().create_timer(1.0).timeout
 					CanThrowThrowable = true
 				1:
@@ -475,8 +478,8 @@ func _process(_delta):
 					var BallChooser: PackedScene = BallArray[randi_range(0,2)]
 					var Ball: Node3D = BallChooser.instantiate()
 					Global.ProjectileSpawner.add_child(Ball, true)
-					Ball.transform = Holding.global_transform
-					Ball.global_basis = Holding.global_basis
+					Ball.transform = HoldingNode.global_transform
+					Ball.global_basis = HoldingNode.global_basis
 					await get_tree().create_timer(0.5).timeout
 					CanThrowThrowable = true
 				2:
@@ -484,8 +487,8 @@ func _process(_delta):
 					var BallChooser: PackedScene = BallArray[randi_range(0,2)]
 					var Ball: Node3D = BallChooser.instantiate()
 					Global.ProjectileSpawner.add_child(Ball,true)
-					Ball.transform = Holding.global_transform
-					Ball.global_basis = Holding.global_basis
+					Ball.transform = HoldingNode.global_transform
+					Ball.global_basis = HoldingNode.global_basis
 					CanThrowThrowable = true
 		if Input.is_action_just_pressed("SwitchThrowable"):
 			if Throwable <= 2 and Throwable >= 0:
@@ -571,7 +574,7 @@ func _physics_process(delta):
 			Slide()
 		if Input.is_action_pressed("Crouch") and CurrentSpeed > BaseSpeed + 0.1 and not is_on_floor() and not is_on_wall():
 			Dive()
-		if Input.is_action_pressed("RMB") and Holding.HandsFull == false:
+		if Input.is_action_pressed("RMB") and HoldingNode.HandsFull == false:
 			LedgeHold()
 		if Input.is_action_pressed("RMB") and not IsClinging and CurrentSpeed > CrouchSpeed:
 			if RightRay.get_collider() != null or LeftRay.get_collider() != null:
@@ -642,6 +645,9 @@ func MovementBasic() -> void:
 					Footstep()
 				#print(YBob)
 				
+				var ZBob = sin(BobIndex / 2)
+				HoldingNode.position.z = ZBob / 35
+				
 				## Noticability stuff
 				if not IsCrouching and CurrentNoise < RunNoise:
 					CurrentNoise = WalkNoise
@@ -667,6 +673,7 @@ func MovementBasic() -> void:
 			BobIndex = lerp(BobIndex,0.0,1)
 			CamOffset.position.x = 0.0
 			CamOffset.position.y = 1.25
+			HoldingNode.position.z = 0
 			
 			## Noticability
 			if not IsCrouching and CurrentNoise < RunNoise:
@@ -810,9 +817,9 @@ func WallRun():
 		#add_child(Force)
 		var PlayerVelocity = transform.basis * velocity
 		if RightRay.get_collider() != null:
-			PlayerVelocity.x += 5.0
+			PlayerVelocity.x += 25.0
 		elif LeftRay.get_collider() != null:
-			PlayerVelocity.x -= 5.0
+			PlayerVelocity.x -= 25.0
 		#Force.Velocity.x = -PlayerVelocity.x
 		#print(-PlayerVelocity)
 		#Force.F = 10
@@ -962,9 +969,9 @@ func Death():
 	#IsRagdolled = true # Ragdolling does not work yet.
 	DeathScreen.visible = true
 	if not Network.KeepInventory:
-		if player_inventory and Holding:
+		if player_inventory and HoldingNode:
 			player_inventory.ClearAll()
-			Holding.ClearHands()
+			HoldingNode.ClearHands()
 	if Global.UseDebug:
 		print(self, " Died!!")
 	await get_tree().create_timer(RespawnTime).timeout
@@ -1028,7 +1035,7 @@ func Footstep():
 			if CurrentSpeed > 2.5:
 				FootstepPlayer.Play.rpc(Stream,0.0,0.05 * CurrentSpeed + randf_range(0.5,1))
 			else:
-				FootstepPlayer.Play.rpc(Stream,0.0,0.75)
+				FootstepPlayer.Play.rpc(Stream,0.0,0.75	)
 
 ## Commands and Miscallaneous Functions ##
 

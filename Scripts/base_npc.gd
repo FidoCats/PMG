@@ -64,7 +64,7 @@ signal Sense(_Body: Node3D)
 @export var StateTimer: Timer
 @export var NavAgent: NavigationAgent3D
 @export var AlertAudioPlayer: AudioStreamPlayer3D
-@export var Holding: Marker3D
+@export var HoldingNode: Marker3D
 @export_category("Resources: ")
 
 ## States
@@ -106,8 +106,8 @@ func _ready() -> void:
 	#TouchAreaShape.shape.radius = TouchDistance
 	TouchArea.body_entered.connect(AttemptTouch)
 	
-	if Holding.get_child_count() > 0:
-		PickupWeapon(Holding.get_child(0))
+	if HoldingNode.get_child_count() > 0:
+		PickupWeapon(HoldingNode.get_child(0))
 	
 	#Sense.connect(Pursue)
 	
@@ -126,10 +126,10 @@ func _ready() -> void:
 	
 	Wander(get_process_delta_time())
 	
-	if Holding.get_child_count() > 0:
-		if Holding.get_child(0) != null:
-			if Holding.get_child(0).has_method("Reload"):
-				Holding.get_child(0).Reload()
+	if HoldingNode.get_child_count() > 0:
+		if HoldingNode.get_child(0) != null:
+			if HoldingNode.get_child(0).has_method("Reload"):
+				HoldingNode.get_child(0).Reload()
 
 
 
@@ -405,56 +405,59 @@ func Pursue(_delta, Target: Node3D):
 			if Target != null:
 				if Target != self:
 					if Health > 5:
-						if Target.is_in_group("Alive") and not Target.is_in_group("Neutral"):
-							if Target.Noticability != 0:
-								if Personality == "Melee" or Holding.get_child(0) == null:
-									if global_position.distance_to(Target.global_position) < SenseDistance:
-										IsBored = false
-										Move(_delta,Target)
-										
-										if UnderRay.get_collider() != null:
-											#var LookPos = Vector3(NavLocation.x, global_position.y + 0.5 - 0.5, NavLocation.z)
-											#if LookPos != Origin:
-												#look_at(LookPos)
-												self.look_at(Vector3(Target.global_position.x,global_position.y + 0.75,Target.global_position.z))
-												self.rotation_degrees.x = 0
-										
-										BoredTimer.start()
-										#print("Noticability: ", Target.Noticability)
-										#print("Im pursuing ", Target)
-										if global_position.distance_to(Target.global_position) < AttackDistance:
-											if CanAttack:
-												HurtPlayer(Target)
-											#print("I just hit ", Target)
+						if Target.is_in_group("Alive"):
+							if UserTeam.Properties.get("color") != Target.UserTeam.Properties.get("color"):
+								if Target.Noticability != 0:
+									if Personality == "Melee" or HoldingNode.get_child(0) == null:
+										if global_position.distance_to(Target.global_position) < SenseDistance:
+											IsBored = false
+											Move(_delta,Target)
+											
+											if UnderRay.get_collider() != null:
+												#var LookPos = Vector3(NavLocation.x, global_position.y + 0.5 - 0.5, NavLocation.z)
+												#if LookPos != Origin:
+													#look_at(LookPos)
+													self.look_at(Vector3(Target.global_position.x,global_position.y + 0.75,Target.global_position.z))
+													self.rotation_degrees.x = 0
+											
+											BoredTimer.start()
+											#print("Noticability: ", Target.Noticability)
+											#print("Im pursuing ", Target)
+											if global_position.distance_to(Target.global_position) < AttackDistance:
+												if CanAttack:
+													HurtPlayer(Target)
+												#print("I just hit ", Target)
+										else:
+											velocity = Vector3(0,velocity.y,0)
+											WanderPos = Vector3(randf_range(global_position.x - WanderDistance, global_position.x + WanderDistance), global_position.y, randf_range(global_position.z - WanderDistance,global_position.z + WanderDistance))
+											Wander(_delta)
+											#print(Target, " is not interesting. :<")
 									else:
-										velocity = Vector3(0,velocity.y,0)
-										WanderPos = Vector3(randf_range(global_position.x - WanderDistance, global_position.x + WanderDistance), global_position.y, randf_range(global_position.z - WanderDistance,global_position.z + WanderDistance))
-										Wander(_delta)
-										#print(Target, " is not interesting. :<")
+										if HoldingNode.get_child(0) != null:
+											self.look_at(Vector3(Target.global_position.x,global_position.y + 0.75,Target.global_position.z))
+											rotation_degrees.x = 0.0
+											var TargetVelocity: Vector3 = (Target.transform.basis * Target.velocity)
+											HoldingNode.look_at(Vector3(Target.global_position.x,Target.global_position.y + 0.5, Target.global_position.z) + (-TargetVelocity / global_position.distance_to(Target.global_position)),Vector3.UP,true)
+											SightLine.look_at(Vector3(Target.global_position.x,Target.global_position.y + 0.75,Target.global_position.z))
+											
+											#print(name, " Has a weapon!!!")
+											
+											if SightLine.get_collider() != Target:
+												Move(_delta,Target)
+												#velocity = (transform.basis * TargetVelocity)
+											if global_position.distance_to(Target.global_position) > (HearDistance - TouchDistance):
+												Move(_delta,Target)
+											
+											#var Rot = abs(HoldingNode.rotation_degrees)
+											#Rot = -Rot
+											#var Weapon: RigidBody3D = HoldingNode.get_child(0)
+											#Weapon.position = HoldingNode.position
+											if SightLine.get_collider() == Target or global_position.distance_to(Target.global_position) <= TouchDistance:
+												UseWeapon()
+											elif global_position.distance_to(Target.global_position) <= 1:
+												HurtPlayer(Target)
 								else:
-									if Holding.get_child(0) != null:
-										self.look_at(Vector3(Target.global_position.x,global_position.y + 0.75,Target.global_position.z))
-										rotation_degrees.x = 0.0
-										var TargetVelocity: Vector3 = (Target.transform.basis * Target.velocity)
-										Holding.look_at(Vector3(Target.global_position.x,Target.global_position.y + 0.5, Target.global_position.z) + (-TargetVelocity / global_position.distance_to(Target.global_position)),Vector3.UP,true)
-										SightLine.look_at(Vector3(Target.global_position.x,Target.global_position.y + 0.75,Target.global_position.z))
-										
-										#print(name, " Has a weapon!!!")
-										
-										if SightLine.get_collider() != Target:
-											Move(_delta,Target)
-											#velocity = (transform.basis * TargetVelocity)
-										if global_position.distance_to(Target.global_position) > (HearDistance - TouchDistance):
-											Move(_delta,Target)
-										
-										#var Rot = abs(Holding.rotation_degrees)
-										#Rot = -Rot
-										#var Weapon: RigidBody3D = Holding.get_child(0)
-										#Weapon.position = Holding.position
-										if SightLine.get_collider() == Target or global_position.distance_to(Target.global_position) <= TouchDistance:
-											UseWeapon()
-							else:
-								GetBored()
+									GetBored()
 						## Object Notice Code !!! # Noticable # Lure # Distraction
 						#elif Target.is_in_group("Noticable"):
 							##await Target.Sense
@@ -478,6 +481,9 @@ func Pursue(_delta, Target: Node3D):
 								#velocity = Vector3(0,velocity.y,0)
 								#WanderPos = Vector3(randf_range(global_position.x - WanderDistance, global_position.x + WanderDistance), global_position.y, randf_range(global_position.z - WanderDistance,global_position.z + WanderDistance))
 								#Wander(_delta)
+						#else:
+							#print("neigjh")
+						#print(UserTeam.Properties.get("color"), Target.UserTeam.Properties.get("color"))
 					else:
 						WanderTarget.global_position = RespawnPos
 						Move(_delta,WanderTarget)
@@ -543,7 +549,7 @@ func HurtPlayer(_body): #, DamageType):
 
 
 
-func PickupWeapon(Weapon: RigidBody3D = Holding.get_child(0)):
+func PickupWeapon(Weapon: RigidBody3D = HoldingNode.get_child(0)):
 	if Weapon != null:
 		if Weapon.has_method("Enable"):
 			Weapon.freeze = true
@@ -560,12 +566,12 @@ func PickupWeapon(Weapon: RigidBody3D = Holding.get_child(0)):
 
 
 
-func DropWeapon(ChosenWeapon = Holding.get_child(0)):
+func DropWeapon(ChosenWeapon = HoldingNode.get_child(0)):
 	if ChosenWeapon != null:
 		var Weapon:RigidBody3D = ChosenWeapon
 		Global.ObjectSpawner.add_child(Weapon,true)
 		ChosenWeapon.queue_free()
-		Weapon.global_transform = Holding.global_transform
+		Weapon.global_transform = HoldingNode.global_transform
 		if Weapon.has_method("Enable"):
 			Weapon.Enable(false)
 		if Weapon.has_method("SetUser"):
@@ -574,7 +580,7 @@ func DropWeapon(ChosenWeapon = Holding.get_child(0)):
 
 
 func UseWeapon():
-	var Weapon = Holding.get_child(0)
+	var Weapon = HoldingNode.get_child(0)
 	
 	if CanThink:
 		if Weapon != null:
@@ -583,6 +589,10 @@ func UseWeapon():
 				
 					CanUseWeapon = false
 					if Weapon.has_method("ShootBullet"):
+						
+						if Weapon.CanPump:
+							Weapon.Pump()
+						
 						if Weapon.Ammo > 0:
 							if Weapon.CanFire:
 								Weapon.ShootBullet("Semi")

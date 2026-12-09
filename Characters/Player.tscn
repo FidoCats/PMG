@@ -407,7 +407,7 @@ width = 25
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uigg4"]
 load_path = "res://.godot/imported/bloodb.png-958ac31f074211fcdd18a8c3ae391b38.ctex"
 
-[node name="Player" type="CharacterBody3D" unique_id=1029041594 node_paths=PackedStringArray("nickname", "UI", "FPCamera", "CamOffset", "LookAtRay", "Holding", "UnderRay", "AboveRay", "InfrontRay", "LeftRay", "RightRay", "TPCamera", "SpringArm", "BaseCollisionShape", "CrouchCollisionShape", "MainMesh", "ParryArea", "ParryMesh", "DeathScreen", "RespawnAudioStream", "MovementAudioPlayer", "FootstepPlayer") groups=["Alive", "Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1029041594 node_paths=PackedStringArray("nickname", "UI", "FPCamera", "CamOffset", "LookAtRay", "HoldingNode", "UnderRay", "AboveRay", "InfrontRay", "LeftRay", "RightRay", "TPCamera", "SpringArm", "BaseCollisionShape", "CrouchCollisionShape", "MainMesh", "ParryArea", "ParryMesh", "DeathScreen", "RespawnAudioStream", "MovementAudioPlayer", "FootstepPlayer") groups=["Alive", "Player"]]
 collision_mask = 3
 script = ExtResource("1_x35ji")
 nickname = NodePath("PlayerNick/Nickname")
@@ -415,7 +415,7 @@ UI = NodePath("UI")
 FPCamera = NodePath("CameraOffset/FPCamera")
 CamOffset = NodePath("CameraOffset")
 LookAtRay = NodePath("CameraOffset/FPCamera/LookingAt")
-Holding = NodePath("CameraOffset/FPCamera/Holding")
+HoldingNode = NodePath("CameraOffset/FPCamera/HoldingOffset/Holding")
 UnderRay = NodePath("Under")
 AboveRay = NodePath("Above")
 InfrontRay = NodePath("Infront")
@@ -440,12 +440,12 @@ InteractCoolDown = 0.35
 metadata/_custom_type_script = "uid://b2obnyadlyrfe"
 
 [node name="BaseCollisionShape" type="CollisionShape3D" parent="." unique_id=515654043]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.745, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.745, 0.1)
 shape = SubResource("CapsuleShape3D_mx45w")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="CrouchCollisionShape3D" type="CollisionShape3D" parent="." unique_id=954256712]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.28680786, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.28680786, 0.1)
 shape = SubResource("CapsuleShape3D_yf5fn")
 disabled = true
 
@@ -478,23 +478,33 @@ script = ExtResource("4_x870h")
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.25, 0)
 
 [node name="FPCamera" type="Camera3D" parent="CameraOffset" unique_id=536479190]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.7763568e-15, 0, 0.17500001)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.9444423e-09, 0, 0.107003115)
 attributes = SubResource("CameraAttributesPractical_yf5fn")
 current = true
 fov = 90.0
 
 [node name="LookingAt" type="RayCast3D" parent="CameraOffset/FPCamera" unique_id=843091635 node_paths=PackedStringArray("ParentPlayer")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3290705e-15, 0, -0.6000001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.742277e-08, 0, -0.10000009)
 target_position = Vector3(0, 0, -3)
 hit_back_faces = false
 script = ExtResource("6_c3bgu")
 ParentPlayer = NodePath("../../..")
 
-[node name="Holding" type="Marker3D" parent="CameraOffset/FPCamera" unique_id=1242823286 node_paths=PackedStringArray("PlayerNode", "UsableMarker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.435)
+[node name="HoldingOffset" type="Node3D" parent="CameraOffset/FPCamera" unique_id=1639380231]
+transform = Transform3D(0.9961997, -0.08639806, 0.011042522, 0.08663571, 0.9959687, -0.023247832, -0.008989426, 0.024116207, 0.99966884, 0.075, -0.14999998, -0.49999997)
+
+[node name="Holding" type="Marker3D" parent="CameraOffset/FPCamera/HoldingOffset" unique_id=1415766577 node_paths=PackedStringArray("PlayerNode", "UsableMarker") groups=["Holding"]]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("6_2grho")
-PlayerNode = NodePath("../../..")
-UsableMarker = NodePath("../Usable")
+PlayerNode = NodePath("../../../..")
+UsableMarker = NodePath("../../Usable")
+metadata/_custom_type_script = "uid://0ph6mhfkobwq"
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraOffset/FPCamera/HoldingOffset" unique_id=1890986679]
+transform = Transform3D(1.0000001, 8.8475645e-09, -7.450581e-09, -5.5879354e-09, 1.0000001, 7.450581e-09, 0, 0, 1.0000001, 0, 0, 0)
+target_position = Vector3(0, 0, -50)
+collide_with_bodies = false
+debug_shape_custom_color = Color(1, 0, 1, 1)
 
 [node name="Usable" type="Marker3D" parent="CameraOffset/FPCamera" unique_id=1457185967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2453665e-08, 0, -0.3)
@@ -528,6 +538,7 @@ material_overlay = SubResource("StandardMaterial3D_7lfs3")
 
 [node name="Felmitt_PMGAlpha2,0" parent="." unique_id=569796499 instance=ExtResource("10_u0thl")]
 transform = Transform3D(-1.25, 0, 1.09278474e-07, 0, 1.25, 0, -1.09278474e-07, 0, -1.25, 0, 0.75, 0.075)
+visible = false
 
 [node name="MutlipartBody" type="Node3D" parent="." unique_id=1700992245]
 transform = Transform3D(-0.4917012, 0, 4.298588e-08, 0, 0.4917012, 0, -4.298588e-08, 0, -0.4917012, 0, 0, 0)
@@ -929,6 +940,7 @@ offset_right = 955.0
 offset_bottom = 719.0
 theme = ExtResource("14_ijtlc")
 item_count = 8
+max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 item_0/text = "Box"
 item_1/text = "Large Box"
@@ -946,6 +958,7 @@ offset_top = 68.0
 offset_right = 955.0
 offset_bottom = 723.0
 item_count = 1
+max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 item_0/text = "Spear"
 
@@ -956,10 +969,12 @@ offset_top = 68.0
 offset_right = 955.0
 offset_bottom = 723.0
 theme = ExtResource("14_ijtlc")
-item_count = 2
+item_count = 3
+max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 item_0/text = "H&K USP Match??"
 item_1/text = "Remington M870"
+item_2/text = "OPS M.R.P 1911"
 
 [node name="Items" type="ItemList" parent="SpawnMenu" unique_id=1335805676]
 visible = false
@@ -968,6 +983,7 @@ offset_top = 68.0
 offset_right = 955.0
 offset_bottom = 723.0
 item_count = 6
+max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 item_0/text = "Cheap Flashlight"
 item_1/text = "Deletinator 9000"
@@ -984,6 +1000,7 @@ offset_right = 955.0
 offset_bottom = 723.0
 theme = ExtResource("14_ijtlc")
 item_count = 4
+max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 item_0/text = "Seaweed"
 item_0/icon = ExtResource("19_2grho")
@@ -999,6 +1016,7 @@ offset_right = 955.0
 offset_bottom = 723.0
 theme = ExtResource("14_ijtlc")
 item_count = 5
+max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 item_0/text = "BaseNPC"
 item_0/icon = ExtResource("21_u0thl")
@@ -1016,6 +1034,7 @@ offset_top = 68.0
 offset_right = 955.0
 offset_bottom = 723.0
 theme = ExtResource("14_ijtlc")
+max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 
 [node name="Maps" type="ItemList" parent="SpawnMenu" unique_id=190823131]
@@ -1034,8 +1053,8 @@ item_3/text = "M2_IslandTown"
 item_4/text = "DEBUG_NPC_TESTMAP"
 
 [node name="HoldingSpawner" type="MultiplayerSpawner" parent="." unique_id=2015834067]
-_spawnable_scenes = PackedStringArray("uid://sp40xh3l0xg5", "uid://dsnsb3sojmqq", "uid://c5i0khqufptrs", "uid://bw7ku58lp3dka", "uid://n2uolf8wtyby", "uid://s03xi0ulgd6c", "uid://dqsraaafxxcr2")
-spawn_path = NodePath("../CameraOffset/FPCamera/Holding")
+_spawnable_scenes = PackedStringArray("uid://sp40xh3l0xg5", "uid://dsnsb3sojmqq", "uid://c5i0khqufptrs", "uid://bw7ku58lp3dka", "uid://n2uolf8wtyby", "uid://s03xi0ulgd6c", "uid://dqsraaafxxcr2", "uid://ct6h62p7mlm3o")
+spawn_path = NodePath("../CameraOffset/FPCamera/HoldingOffset/Holding")
 
 [node name="UsableSpawner" type="MultiplayerSpawner" parent="." unique_id=314739936]
 _spawnable_scenes = PackedStringArray("uid://sp40xh3l0xg5", "uid://dsnsb3sojmqq", "uid://c5i0khqufptrs", "uid://bw7ku58lp3dka", "uid://n2uolf8wtyby", "uid://s03xi0ulgd6c", "uid://dqsraaafxxcr2")

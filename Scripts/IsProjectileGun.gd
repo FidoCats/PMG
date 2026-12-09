@@ -12,7 +12,7 @@ class_name IsProjectileGun
 @export var BulletAmount: int = 8
 @export var Spread: Vector2 = Vector2(0.25, 0.25)
 @export var Ammo: int = 15 ## MAKE AMMO AN ARRAY!!!
-@export var AmmoArray: Array[PackedScene] = []
+@export var AmmoArray: Array[PackedScene] = [] ## The Ammo from multiple instances of a gun stack here..
 @export var FullMag: int = 15
 @export var ReloadTime: float = 0.75
 @export var CanSwitchFR: bool = true
@@ -27,6 +27,8 @@ class_name IsProjectileGun
 @export var ResivoirAmmo: int = 0
 @export var EjectionForce: float = 5.0
 @export var UseShells: bool = false
+@export var Recoil: float = 2.5
+@export var FireForce = 1
 @export_category("Assets: ")
 @export var ProjPreload: PackedScene = preload("res://Scenes/Items/Weapons/Firearms/Ammunition/Pellets/45ACPPellet.tscn")
 @export var MagPreload: PackedScene = preload("res://Scenes/Items/Weapons/Firearms/Ammunition/Clipazines/45ACPMag.tscn")
@@ -71,7 +73,10 @@ func _ready() -> void:
 		WeaponItem = ItemDatabase.get_item(ItemID)
 		if Collect:
 			Collect.CollectableItemID = ItemID
-		Ammo = WeaponItem.special_value_1
+		#if WeaponItem.special_value_1 != []:
+		if User != null:
+			if WeaponItem.special_value_1.is_typed():
+				AmmoArray = WeaponItem.special_value_1
 	#print("Gun ready!!")
 	
 	Ammo = AmmoArray.size() - 1
@@ -83,7 +88,7 @@ func _ready() -> void:
 			#print("Tis an NPC") # NPCs are a null User
 		if not User.is_in_group("Player") and not User.is_in_group("Alive"):#User == null:
 			Enable(false)
-			print("AAAAAAAAAAAAAAAAAAAAAAAA")
+			#print("AAAAAAAAAAAAAAAAAAAAAAAA")
 		
 		#elif User.is_class("Player") or User.is_class("BaseNPC"):
 			#Enable(true)
@@ -110,6 +115,10 @@ func _process(_delta: float) -> void:
 						
 						if AmmoArray.size() > FullMag:
 							AmmoArray.pop_back() 
+						
+						if Ammo -1 > AmmoArray.size():
+							Ammo = AmmoArray.size()
+							#print("Ammo was too big. ", AmmoArray)
 
 
 
@@ -167,16 +176,25 @@ func Reload():
 	IsReloading = true
 	ReloadSound.play()
 	if MagPreload != null:
+		if MagPosMarker.get_child_count() > 0:
+			MagPosMarker.remove_child(MagPosMarker.get_child(0))
+		
 		var EmptyMag = MagPreload.instantiate()
 		if Global.ProjectileSpawner != null:
-			Global.ProjectileSpawner.add_child(EmptyMag)
+			Global.ProjectileSpawner.add_child(EmptyMag,true)
 		EmptyMag.global_transform = MagPosMarker.global_transform
+		
+		var FullMagInst = MagPreload.instantiate()
+		MagPosMarker.add_child(FullMagInst, true)
+		FullMagInst.freeze = true
+		FullMagInst.global_transform = MagPosMarker.global_transform
+		FullMagInst.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().create_timer(ReloadTime).timeout
 	if not UseResivoir:
 		#Ammo = FullMag
-		for i in FullMag + 1:
+		for i in 12:
 			AmmoArray.append(ProjPreload)
-			print(AmmoArray.max())
+			#print("AA.size() ", AmmoArray.size())
 		Ammo = AmmoArray.size() - 1
 	else:
 		if ResivoirAmmo >= FullMag:
@@ -185,7 +203,8 @@ func Reload():
 		else:
 			Ammo = ResivoirAmmo - 1
 			ResivoirAmmo -= ResivoirAmmo
-	WeaponItem.special_value_1 = Ammo
+	if User != null:
+		WeaponItem.special_value_1 = AmmoArray
 	IsReloading = false
 
 func Pump():
@@ -222,7 +241,7 @@ func EjectCasing():
 func ShootBullet(CurrentFirerate: String):
 	if CanFire:
 		if CurrentFirerate != "Safety":
-			if Ammo > 0:
+			if Ammo > 0:# and Ammo <= FullMag +1:
 				if AmmoArray[Ammo - 1] != null:
 					CanFire = false
 					for i in (BulletAmount * PumpAmount):
@@ -233,6 +252,12 @@ func ShootBullet(CurrentFirerate: String):
 						
 						Proj.global_transform = ProjectilePosMarker.global_transform
 						Proj.global_rotation += Vector3(randf_range(-Spread.x,Spread.x) * 0.15, randf_range(-Spread.y,Spread.y) * 0.15, 0)
+						Proj.global_position += Vector3(randf_range(-Spread.x,Spread.x) * 0.15, randf_range(-Spread.y,Spread.y) * 0.15, 0)
+						
+						if Proj.has_method("Hit"):
+							Proj.Force = FireForce * PumpAmount
+						
+						#await get_tree().create_timer(0.001).timeout
 						
 					if CanPump == true:
 						CanFire = false
@@ -254,7 +279,17 @@ func ShootBullet(CurrentFirerate: String):
 						else:
 							Ammo -= 1
 							AmmoArray.pop_at(Ammo)
-						WeaponItem.special_value_1 = Ammo
+						if User != null:
+							WeaponItem.special_value_1 = AmmoArray
+						
+						if User != null:
+							#print("WAW")
+							if get_parent()!= null:
+								#print("WAM")
+								if get_parent().is_in_group("Holding"):
+									#print("BAM!")
+									if get_parent().PlayerNode.FPCamera.rotation_degrees.x + Recoil <= 90:
+										get_parent().PlayerNode.FPCamera.rotation_degrees.x = lerp(get_parent().PlayerNode.FPCamera.rotation_degrees.x, get_parent().PlayerNode.FPCamera.rotation_degrees.x + (Recoil / get_parent().PlayerNode.Strength), 0.75)
 						
 						ShootSound.play()
 						MuzzleFlashSprite.play("default")
@@ -267,15 +302,16 @@ func ShootBullet(CurrentFirerate: String):
 						if not CanPump:
 							CanFire = true
 			else:
+				Ammo = 0
 				EmptySound.play()
-
-
-			
+				print(AmmoArray)
+		
+		
 		
 	else:
 		EmptySound.play()
 	
-	print("Ammo: ", Ammo, " User: ", User, " Enabled: ", Enabled, " CanFire: ", CanFire)
+	#print("Ammo: ", Ammo, " User: ", User, " Enabled: ", Enabled, " CanFire: ", CanFire)
 
 
 
@@ -284,13 +320,16 @@ func SetUser(NewUser: Node3D):
 	if NewUser != null:
 		if not NewUser.is_class("BaseNPC") or NewUser.is_class("Player"):
 			set_multiplayer_authority(User.multiplayer.get_unique_id())
+	else:
+		Ammo = 0
+		AmmoArray = []
 	print("NewUser: ", User)
 
 
 
 func Enable(On: bool = false) -> bool:
 	Enabled = On
-	print("User: ", User)
+	#print("User: ", User)
 	if Enabled == false:
 		User = null
 	if Collect:

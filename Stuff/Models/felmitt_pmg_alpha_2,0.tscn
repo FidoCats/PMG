@@ -66,96 +66,101 @@ _data = {
 
 [node name="Felmitt_PMGAlpha2,0" unique_id=569796499 instance=ExtResource("1_01g67")]
 
-[node name="Armature" parent="." index="0" unique_id=2111248557]
+[node name="Armature" parent="." index="0" unique_id=1656146002]
 transform = Transform3D(-1.7260264e-06, 39.486877, 4.707203e-06, 0, -4.707203e-06, 39.486877, 39.48688, 1.7260262e-06, 2.0575838e-13, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Armature" index="0" unique_id=1561245919]
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=311090738]
+bones/0/position = Vector3(0, -2.0186776e-25, -0.0008862731)
+bones/0/rotation = Quaternion(0.715971, 1.4425606e-07, 2.2758233e-08, 0.69813)
+bones/0/scale = Vector3(1, 0.9999998, 0.9999998)
 bones/2/position = Vector3(-2.8818187e-18, 0.001724705, 9.341125e-10)
 bones/2/rotation = Quaternion(-0.6519982, -2.849972e-08, -9.371189e-15, 0.7582205)
 bones/2/scale = Vector3(1, 1.0000001, 1.0000001)
 bones/3/position = Vector3(8.6528006e-18, 0.010354199, 2.302036e-10)
 bones/3/rotation = Quaternion(-0.07010032, -3.0641805e-09, -4.743996e-15, 0.99753994)
 bones/3/scale = Vector3(1, 1.0000001, 1.0000001)
-bones/6/position = Vector3(-2.3643072e-15, 0.0012117663, -1.8599655e-09)
-bones/6/rotation = Quaternion(0.63353115, 3.1665098e-07, -5.286595e-07, 0.7737172)
-bones/6/scale = Vector3(1, 1.0000001, 1.0000001)
+bones/6/position = Vector3(-5.184289e-15, 0.0012117664, -3.722611e-09)
+bones/6/rotation = Quaternion(0.6335313, 2.69694e-07, -4.5628812e-07, 0.7737171)
+bones/6/scale = Vector3(1, 1.0000002, 1)
 bones/7/position = Vector3(-9.464127e-17, 0.01064016, -2.685664e-10)
 bones/7/rotation = Quaternion(0.09947903, -4.348379e-09, -3.873854e-08, 0.9950397)
 bones/7/scale = Vector3(1, 1.0000001, 1.0000001)
 
-[node name="Cube_001" parent="Armature/Skeleton3D" index="0" unique_id=2000856690]
-transform = Transform3D(1, 1.4210853e-14, 2.3841855e-07, 2.383427e-07, -0.025228973, -0.99968153, 6.01505e-09, 0.99968153, -0.025228973, 0, 0, -0.0008862731)
+[node name="Cube_001" parent="Armature/Skeleton3D" index="0" unique_id=451227558]
+transform = Transform3D(1, 1.7478988e-07, 2.340074e-07, 2.3834272e-07, -0.025228973, -0.9996815, -1.688305e-07, 0.9996815, -0.025228973, 0, -2.0186776e-25, -0.0008862731)
 bone_idx = 0
 
-[node name="Cube_002" parent="Armature/Skeleton3D" index="1" unique_id=1103821721]
-transform = Transform3D(1, 3.716354e-08, -4.3218105e-08, 3.7163556e-08, 0.14979665, 0.9887167, 4.3218137e-08, -0.9887167, 0.14979665, 1.7347235e-16, 0.001497657, 0.008110336)
+[node name="Cube_002" parent="Armature/Skeleton3D" index="1" unique_id=1722822959]
+transform = Transform3D(1, -1.3570917e-07, -1.702686e-08, 3.7163595e-08, 0.14979663, 0.98871666, -1.3162742e-07, -0.98871666, 0.14979663, 1.5730169e-09, 0.001497657, 0.008110334)
 bone_idx = 2
 
-[node name="Cube_005" parent="Armature/Skeleton3D" index="2" unique_id=1291744717]
-transform = Transform3D(1, 4.3272205e-08, -4.370911e-08, 4.3272212e-08, 0.010046735, 0.9999495, 4.3709143e-08, -0.9999495, 0.010046735, 3.847989e-10, 0.0030486817, -0.0021270337)
+[node name="Cube_005" parent="Armature/Skeleton3D" index="2" unique_id=1623251551]
+transform = Transform3D(1, -1.3156452e-07, -4.1952514e-08, 4.327225e-08, 0.0100467205, 0.99994946, -1.3113642e-07, -0.99994946, 0.0100467205, 1.6785706e-10, 0.0030486817, -0.0021270355)
 bone_idx = 3
 
-[node name="Cube_003" parent="Armature/Skeleton3D" index="3" unique_id=1528267366]
-transform = Transform3D(1, -3.508785e-08, -4.3226652e-07, 4.1684945e-07, -0.19727658, 0.9803477, -1.1967438e-07, -0.9803477, -0.19727658, 2.289835e-16, -0.0014388135, 0.008110337)
+[node name="Cube_003" parent="Armature/Skeleton3D" index="3" unique_id=1914382269]
+transform = Transform3D(1, -3.7798497e-07, -4.477228e-07, 3.6435685e-07, -0.19727616, 0.9803477, -4.588817e-07, -0.98034793, -0.19727612, 1.5730172e-09, -0.0014388135, 0.008110337)
 bone_idx = 6
 
-[node name="Cube_004" parent="Armature/Skeleton3D" index="4" unique_id=1472549015]
-transform = Transform3D(1, -4.3742066e-08, -4.3312568e-07, 4.331564e-07, 0.0007085055, 0.9999997, -4.3435204e-08, -0.9999997, 0.0007085055, -3.733401e-10, -0.0035378681, -0.0023207199)
+[node name="Cube_004" parent="Armature/Skeleton3D" index="4" unique_id=350548185]
+transform = Transform3D(1, -3.8291248e-07, -3.803923e-07, 3.8066378e-07, 0.00070890784, 0.99999964, -3.826425e-07, -0.9999999, 0.00070899725, -2.4488034e-09, -0.0035378637, -0.0023207217)
 bone_idx = 7
 
-[node name="Cube_011" parent="Armature/Skeleton3D" index="5" unique_id=1802882281]
-transform = Transform3D(1, 1.44329e-14, -1.1368684e-13, -4.2632564e-14, -0.019729545, -0.9998051, -7.993606e-15, 0.99980503, -0.019729547, 1.2733509e-16, -0.00022704748, 0.008110335)
+[node name="Cube_011" parent="Armature/Skeleton3D" index="5" unique_id=1580891021]
+transform = Transform3D(1, 1.7481146e-07, -3.4497134e-09, 0, -0.019729545, -0.99980503, -1.7484555e-07, 0.999805, -0.019729547, 1.5730168e-09, -0.00022704748, 0.008110333)
 bone_idx = 9
 
-[node name="Cube_010" parent="Armature/Skeleton3D" index="6" unique_id=2097892756]
-transform = Transform3D(1, 1.6789814e-14, -8.488979e-14, -1.4209818e-14, 0.004056338, -0.9999915, -7.7658615e-15, 0.99999136, 0.0040563345, 1.5614714e-16, -0.0002664331, 0.010106223)
+[node name="Cube_010" parent="Armature/Skeleton3D" index="6" unique_id=1258773579]
+transform = Transform3D(1, 1.7484405e-07, 7.0917094e-10, 2.8422746e-14, 0.0040563364, -0.9999914, -1.7484555e-07, 0.9999913, 0.0040563345, 1.9219888e-09, -0.0002664331, 0.010106221)
 bone_idx = 10
 
-[node name="EyeL" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(1293266471) index="0" unique_id=1896607831]
-transform = Transform3D(0.0009874136, 0.0023319332, 0.004311276, -0.0048738034, -2.169177e-10, 0.0011162496, 0.00052060455, -0.004422905, 0.002273078, -0.008286728, -0.004922862, -0.0038550496)
+[node name="EyeL" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(482237636) index="0" unique_id=1896607831]
+transform = Transform3D(0.0009874136, 0.0023319332, 0.004311276, -0.004873803, -2.169177e-10, 0.0011162494, 0.00052060455, -0.004422905, 0.002273078, -0.009072146, -0.004922862, -0.0039630085)
+render_priority = 1
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 frame_progress = 0.08725527
 
-[node name="EyeR" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(1293266471) index="1" unique_id=393143333]
+[node name="EyeR" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(482237636) index="1" unique_id=393143333]
 transform = Transform3D(-0.00131896, 0.0023550591, 0.004208805, -0.0047712014, -2.0855584e-10, -0.0014952043, -0.0007042587, -0.0044106343, 0.0022472923, -0.008980796, 0.004441116, -0.0039120913)
+render_priority = 1
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 frame_progress = 0.8657571
 
-[node name="EyeRBG" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(1293266471) index="2" unique_id=877690993]
+[node name="EyeRBG" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(482237636) index="2" unique_id=877690993]
 transform = Transform3D(-0.0013189599, 0.0023550591, 0.004208805, -0.0047712014, -2.0855584e-10, -0.001495204, -0.00070425856, -0.0044106343, 0.0022472923, -0.008475236, 0.004572306, -0.003842052)
 sprite_frames = SubResource("SpriteFrames_d0u6y")
 frame_progress = 0.6742945
 
-[node name="EyeLBG" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(1293266471) index="3" unique_id=1441652941]
+[node name="EyeLBG" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(482237636) index="3" unique_id=1441652941]
 transform = Transform3D(0.000987414, 0.0023319332, 0.004311276, -0.004873805, -2.1509872e-10, 0.0011162504, 0.00052060466, -0.004422905, 0.002273078, -0.008127349, -0.0039999997, -0.0040175095)
 flip_h = true
 sprite_frames = SubResource("SpriteFrames_d0u6y")
 
-[node name="Mouth" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(1293266471) index="4" unique_id=2014733300]
+[node name="Mouth" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(482237636) index="4" unique_id=2014733300]
 transform = Transform3D(8.659751e-06, -0.00061800715, 0.0049616513, -0.004999991, -2.1772127e-10, 8.726641e-06, -1.0784058e-06, -0.0049616597, -0.0006180061, -0.011329448, -0.00019459298, 0.0024298206)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 
-[node name="Nose" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(1293266471) index="5" unique_id=1555354820]
+[node name="Nose" type="AnimatedSprite3D" parent="Armature/Skeleton3D/Cube_010/Cube_010" parent_id_path=PackedInt32Array(482237636) index="5" unique_id=1555354820]
 transform = Transform3D(5.533525e-06, 0.00068136177, 0.0049533537, -0.004999997, 6.3391963e-09, 5.5847545e-06, 7.5477277e-07, -0.004953357, 0.00068136223, -0.010940887, -8.638296e-05, -0.00030493736)
 sprite_frames = SubResource("SpriteFrames_57qmd")
 
-[node name="Cube_006" parent="Armature/Skeleton3D" index="7" unique_id=218807959]
+[node name="Cube_006" parent="Armature/Skeleton3D" index="7" unique_id=723485384]
 transform = Transform3D(1, 7.1054274e-14, 2.3841858e-07, -2.3821251e-07, -0.041566372, 0.99913555, 9.910281e-09, -0.9991356, -0.041566372, -7.02187e-18, 0.0019366966, -0.0004917068)
 bone_idx = 13
 
-[node name="Cube_007" parent="Armature/Skeleton3D" index="8" unique_id=520428186]
+[node name="Cube_007" parent="Armature/Skeleton3D" index="8" unique_id=1201696282]
 transform = Transform3D(-0.010031722, 0.75672966, -0.65365094, -0.052038386, 0.65240276, 0.7560834, 0.9985944, 0.04159975, 0.032834258, 8.628166e-16, 0.0014278458, -0.012723013)
 bone_idx = 14
 
-[node name="Cube_008" parent="Armature/Skeleton3D" index="9" unique_id=354501926]
+[node name="Cube_008" parent="Armature/Skeleton3D" index="9" unique_id=1148763447]
 transform = Transform3D(-1.0000005, 2.9904186e-09, 3.3835494e-07, -3.376029e-07, 0.058452956, -0.99829024, -2.278307e-08, -0.9982978, -0.05845452, -9.1496644e-11, -0.0017889005, -0.0007529122)
 bone_idx = 17
 
-[node name="Cube_009" parent="Armature/Skeleton3D" index="10" unique_id=1523050670]
+[node name="Cube_009" parent="Armature/Skeleton3D" index="10" unique_id=1097687982]
 transform = Transform3D(-0.0701583, 0.8727289, -0.48313877, -0.0023220256, -0.48447362, -0.8748029, -0.9975408, -0.06025379, 0.036015652, -5.4862517e-11, -0.0010728237, -0.01298254)
 bone_idx = 18
 
-[node name="Cube_012" parent="Armature/Skeleton3D" index="11" unique_id=2013966146]
+[node name="Cube_012" parent="Armature/Skeleton3D" index="11" unique_id=2032908790]
 transform = Transform3D(-3.5762787e-07, -0.9375969, 0.34772402, 1, -3.5762784e-07, 1.6391277e-07, -4.4703484e-08, 0.347724, 0.9375969, 0, 0, -0.0008862731)
 bone_idx = 20
 

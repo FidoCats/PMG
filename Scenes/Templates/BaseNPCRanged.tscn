@@ -67,7 +67,7 @@ properties/11/path = NodePath(".:IsAgressive")
 properties/11/spawn = true
 properties/11/replication_mode = 1
 
-[node name="BaseNPC" type="CharacterBody3D" unique_id=1176638673 node_paths=PackedStringArray("CollisonShape", "MainMesh", "AudioPlayer", "InfrontRay", "FloorInfrontRay", "UnderRay", "AboveRay", "SightLine", "SenseArea", "SenseAreaShape", "HearArea", "HearAreaShape", "TouchArea", "TouchAreaShape", "BoredTimer", "StateTimer", "NavAgent", "AlertAudioPlayer", "Holding", "RespawnSoundPlayer") groups=["Alive"]]
+[node name="BaseNPC" type="CharacterBody3D" unique_id=1176638673 node_paths=PackedStringArray("CollisonShape", "MainMesh", "AudioPlayer", "InfrontRay", "FloorInfrontRay", "UnderRay", "AboveRay", "SightLine", "SenseArea", "SenseAreaShape", "HearArea", "HearAreaShape", "TouchArea", "TouchAreaShape", "BoredTimer", "StateTimer", "NavAgent", "AlertAudioPlayer", "HoldingNode", "RespawnSoundPlayer") groups=["Alive"]]
 script = ExtResource("1_0ux1t")
 HearDistance = 75.0
 Personality = "Ranged"
@@ -93,7 +93,7 @@ BoredTimer = NodePath("Timer")
 StateTimer = NodePath("Timer2")
 NavAgent = NodePath("NavigationAgent3D")
 AlertAudioPlayer = NodePath("Alert")
-Holding = NodePath("Head/Holding")
+HoldingNode = NodePath("Head/Holding")
 RespawnSoundPlayer = NodePath("AudioStreamPlayer3D")
 RespawnAudio = ExtResource("2_m35uq")
 metadata/_custom_type_script = "uid://b2k7wy0jttdue"

@@ -12,7 +12,7 @@ extends Resource
 @export var item_type: ItemType = ItemType.MISC
 @export var rarity: ItemRarity = ItemRarity.COMMON
 @export var value: int = 0 # price??
-@export var special_value_1: float
+@export var special_value_1: Array #Variant
 @export var special_value_2: float
 
 @export var scene: PackedScene

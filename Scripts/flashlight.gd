@@ -20,8 +20,8 @@ var FLASHLIGHT
 
 func _ready() -> void:
 	FLASHLIGHT = ItemDatabase.get_item("FLASHLIGHT")
-	SpotLight.visible = FLASHLIGHT.special_value_1
-	print(FLASHLIGHT.special_value_1)
+	SpotLight.visible = FLASHLIGHT.special_value_2
+	print(FLASHLIGHT.special_value_2)
 	freeze = true
 
 
@@ -46,7 +46,7 @@ func _process(_delta: float) -> void:
 func Switch(On: bool = true):
 	SpotLight.visible = On
 	LightMesh.material_override.set("rim_enabled", On)
-	FLASHLIGHT.special_value_1 = float(On)
+	FLASHLIGHT.special_value_2 = float(On)
 	if On == true:
 		AudioPlayer.stream = OnSound
 	else:
