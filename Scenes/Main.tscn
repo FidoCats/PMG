@@ -8,7 +8,6 @@
 [ext_resource type="Environment" uid="uid://bp1cgb6gpdrm0" path="res://Stuff/Enviroments/Night1.tres" id="6_qta6b"]
 [ext_resource type="Material" uid="uid://bf5648hghqprx" path="res://Stuff/Materials/BASEPLATE.tres" id="7_c5snn"]
 [ext_resource type="PackedScene" uid="uid://ddodt0467mr32" path="res://Scenes/Templates/check_point.tscn" id="8_6heos"]
-[ext_resource type="Material" uid="uid://c2lyd2aj4n2ke" path="res://Stuff/Materials/ProtoRed.tres" id="8_u7mjy"]
 [ext_resource type="Material" uid="uid://d4cwadrta5ecl" path="res://Stuff/Materials/ProtoOrange.tres" id="9_4yxf6"]
 [ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/seat_3d.tscn" id="10_btbly"]
 [ext_resource type="PackedScene" uid="uid://b2mn8a81j7uej" path="res://Scenes/Spawnables/vent_cover.tscn" id="12_6ehlx"]
@@ -44,8 +43,8 @@
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ibmi3"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_g4v7s"]
-vertices = PackedVector3Array(-30.5, 0.77861786, -48.25, -28.75, 0.77861786, -48.25, -29, 0.77861786, -49.5, -49.5, 0.77861786, -49.5, -30.5, 1.0286179, -40.5, -28.75, 1.7786179, -40.5, -28.75, 1.7786179, -47.25, -30.5, 1.0286179, -47.25, 13, 0.77861786, 49.5, 13, 0.77861786, -19, 12, 0.77861786, -19.25, -15, 0.77861786, -39.5, -30.5, 0.77861786, -39.5, -49.5, 0.77861786, 49.5, 12, 0.77861786, -20.5, -14.75, 0.77861786, -48.25, 13, 0.77861786, -49.5, -14.5, 0.77861786, -39.75, 12.25, 0.77861786, -21, 13, 0.77861786, -21, 13.75, 0.77861786, -21, 14, 0.77861786, -20, 49.5, 0.77861786, -20, 49.5, 0.77861786, -49.5, -17, 5.528618, -40.5, -17, 5.528618, -47.25, -25.75, 0.77861786, -47, -25.75, 0.77861786, -40.75, -16.25, 0.77861786, -40.75, -16.25, 0.77861786, -47, 13.75, 0.77861786, -19, 49.5, 0.77861786, 49.5)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(8, 10, 9), PackedInt32Array(11, 10, 12), PackedInt32Array(12, 10, 8), PackedInt32Array(12, 8, 13), PackedInt32Array(3, 0, 7), PackedInt32Array(3, 7, 4), PackedInt32Array(4, 12, 3), PackedInt32Array(3, 12, 13), PackedInt32Array(11, 14, 10), PackedInt32Array(1, 2, 15), PackedInt32Array(15, 2, 16), PackedInt32Array(17, 15, 16), PackedInt32Array(16, 19, 18), PackedInt32Array(18, 14, 16), PackedInt32Array(16, 14, 17), PackedInt32Array(17, 14, 11), PackedInt32Array(20, 19, 16), PackedInt32Array(20, 16, 21), PackedInt32Array(21, 16, 22), PackedInt32Array(22, 16, 23), PackedInt32Array(6, 25, 5), PackedInt32Array(5, 25, 24), PackedInt32Array(29, 28, 26), PackedInt32Array(26, 28, 27), PackedInt32Array(21, 22, 30), PackedInt32Array(30, 22, 31), PackedInt32Array(30, 31, 8), PackedInt32Array(8, 9, 30)]
+vertices = PackedVector3Array(-49.5, 1, -49.5, -49.5, 1, 49.5, 49.5, 1, 49.5, 49.5, 1, -49.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 agent_max_slope = 75.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
@@ -144,12 +143,6 @@ shape = SubResource("BoxShape3D_g4v7s")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/NavigationRegion3D/BasePlatform" unique_id=86601165 groups=["Undeletable"]]
 layers = 7
 mesh = SubResource("BoxMesh_g4v7s")
-
-[node name="Ramp" type="CSGBox3D" parent="Enviroment/NavigationRegion3D" unique_id=568387806]
-transform = Transform3D(0.9497779, -0.31292507, -1.4901161e-08, 0.31292498, 0.949778, -1.4200078e-08, 3.7252903e-08, -1.1175871e-08, 1, -22.999996, 0.5, -43.8)
-use_collision = true
-size = Vector3(15, 5, 7.5)
-material = ExtResource("8_u7mjy")
 
 [node name="Middle" type="StaticBody3D" parent="Enviroment/NavigationRegion3D" unique_id=2035552895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 0)

@@ -289,6 +289,7 @@ func Drop():
 			SelectedSlot.remove_item(1)
 			if get_child_count() > 0:
 				remove_child(get_child(0))
+			PlayerNode.UpdateInventory()
 			HandsFull = false
 
 

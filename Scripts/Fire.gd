@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 	if FireBody != null:
 		if FireBody.has_method("TakeDamage"):
 			FireBody.TakeDamage.rpc(0.1)
-		if FireBody.is_class("Fire"):
+		if FireBody.has_method("Fire"):
 			FireBody.Size += Size
 			FireBody.scale += scale
 			await get_tree().create_timer(0.1).timeout

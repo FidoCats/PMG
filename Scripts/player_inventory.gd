@@ -1,6 +1,8 @@
 class_name PlayerInventory
 extends RefCounted
 
+signal Changed
+
 const INVENTORY_SIZE = 20  # 4x5 grid
 var slots: Array[InventorySlot] = []
 
@@ -37,6 +39,8 @@ func add_item(item: Item, quantity: int = 1) -> int:
 				if remaining <= 0:
 					break
 
+	Changed.emit()
+
 	return remaining  # Returns what couldn't be added
 
 func remove_item(item_id: String, quantity: int = 1) -> int:
@@ -48,6 +52,9 @@ func remove_item(item_id: String, quantity: int = 1) -> int:
 			removed += slot_removed
 			if removed >= quantity:
 				break
+
+	Changed.emit()
+
 	return removed
 
 func move_item(from_index: int, to_index: int, quantity: int = -1) -> bool:
@@ -91,6 +98,8 @@ func move_item(from_index: int, to_index: int, quantity: int = -1) -> bool:
 				to_slot.add_item(item, remaining_after_stack)
 			return true
 
+	Changed.emit()
+
 	return false
 
 func swap_items(from_index: int, to_index: int) -> bool:
@@ -130,6 +139,8 @@ func swap_items(from_index: int, to_index: int) -> bool:
 
 	to_slot.item_id = temp_item_id
 	to_slot.quantity = temp_quantity
+
+	Changed.emit()
 
 	return true
 
@@ -208,3 +219,15 @@ func ClearAll():
 		CurrentSlot += 1
 		var Slot = get_slot(CurrentSlot)
 		Slot.clear()
+
+
+
+func GetWeight():
+	var Weight: float = 0
+	for i in slots.size():
+		var SLOT: InventorySlot = slots[i]
+		if not SLOT.is_empty():
+			for j in SLOT.quantity:
+				var ITEM: Item = ItemDatabase.get_item(SLOT.item_id)
+				Weight += ITEM.weight
+	return Weight

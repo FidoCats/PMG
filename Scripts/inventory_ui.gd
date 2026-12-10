@@ -6,6 +6,7 @@ class_name InventoryUI
 @onready var close_button: Button = $Panel/MarginContainer/VBoxContainer/TitleBar/CloseButton
 @onready var tooltip: Control = $ItemTooltip
 @onready var tooltip_label: RichTextLabel = $ItemTooltip/Panel/MarginContainer/TooltipText
+@onready var WeightLabel: Label = $Panel/WeightLabel
 
 var current_player: Player
 var slot_ui_scene: PackedScene
@@ -48,6 +49,10 @@ func update_inventory_display():
 	for i in range(slot_uis.size()):
 		if i < PlayerInventory.INVENTORY_SIZE:
 			slot_uis[i].set_slot_data(player_inventory.get_slot(i), i)
+	
+	WeightLabel.text = str("Weight: ", player_inventory.GetWeight())
+	
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _on_slot_clicked(slot_index: int, button: int):
 	print("Slot ", slot_index, " clicked with button ", button)
@@ -57,6 +62,12 @@ func _on_slot_clicked(slot_index: int, button: int):
 			pass
 		MOUSE_BUTTON_RIGHT:
 			_handle_right_click(slot_index)
+		MOUSE_BUTTON_MIDDLE:
+			var player_inventory = current_player.get_inventory()
+			var slot = player_inventory.get_slot(slot_index)
+			if slot and not slot.is_empty():
+				slot.remove_item(1)
+				current_player.UpdateInventory()
 
 func _handle_right_click(slot_index: int):
 	if not current_player or not current_player.get_inventory():
@@ -144,8 +155,10 @@ func handle_item_drop(from_slot: int, to_slot: int, inventory_type: String):
 		current_player.request_move_item.rpc_id(1, from_slot, to_slot)
 
 func _on_close_pressed():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	inventory_closed.emit()
 	visible = false
+	
 
 func open_inventory(player: Player = null):
 	if player:
@@ -155,6 +168,7 @@ func open_inventory(player: Player = null):
 
 func close_inventory():
 	visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func refresh_display():
 	print("Debug: InventoryUI refresh_display called")

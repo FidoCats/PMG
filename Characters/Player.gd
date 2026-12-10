@@ -90,7 +90,7 @@ var player_inventory: PlayerInventory
 var Speed: float = BaseSpeed
 var CurrentSpeed: float = 0.0
 var SpeedMultiplier: float = 1.0
-var SpeedDivider: float = 1
+var Weight: float = 1
 
 @export var Strength: float = 2
 @export var ParryDamage: float = 10.0
@@ -171,6 +171,8 @@ var IsRagdolled: bool = false
 
 var UserTeam = Team.new()
 
+var Direction: Vector3 = Vector3.ZERO
+
 
 
 enum SpeciesEnum { Felmitt }#, Canire, Aviamn }
@@ -234,6 +236,8 @@ func _ready():
 	ParryArea.body_entered.connect(ParryAreaEntered)
 	ParryArea.body_exited.connect(ParryAreaExited)
 	
+	
+	
 	var is_local_player = is_multiplayer_authority()
 	var local_client_id = multiplayer.get_unique_id()
 
@@ -251,6 +255,8 @@ func _ready():
 	else:
 		if get_multiplayer_authority() == local_client_id:
 			request_inventory_sync.rpc_id(1)
+	
+	player_inventory.Changed.connect(UpdateInventory)
 	
 	ResetValues()
 
@@ -322,10 +328,10 @@ func _process(_delta):
 	#$MutlipartBody/Skeleton3D/Botom/ArmR/CollisionShape3D.disabled = !IsRagdolled
 
 ## Basic ifs
-	if CurrentSpeed > BaseSpeed + 0.1 and not is_on_floor_only() and not IsSliding and not IsDiving and not IsWallRunning:
-		CanMove = false
-	if is_on_floor() and not CanMove or is_on_wall() and not CanMove:
-		CanMove = true
+	#if CurrentSpeed > BaseSpeed + 0.1 and not is_on_floor_only() and not IsSliding and not IsDiving and not IsWallRunning:
+		#CanMove = false
+	#if is_on_floor() and not CanMove or is_on_wall() and not CanMove:
+		#CanMove = true
 	
 	if is_on_floor() and not Input.is_action_pressed("Jump") and not Input.is_action_pressed("Crouch"):
 		await get_tree().create_timer(0.5).timeout
@@ -343,8 +349,8 @@ func _process(_delta):
 		#$UI/HUD/Blood.modulate = lerp(Color(1,1,1,1),Color(1,1,1,0.0),0.25)
 		#print($UI/HUD/Blood.modulate)
 	
-	if CurrentFov != Fov:
-		CurrentFov = lerp(CurrentFov, Fov * SpeedMultiplier / SpeedDivider, 0.1)
+	#if CurrentFov != Fov:           VVV / (Weight * 0.95)
+	CurrentFov = lerp(CurrentFov, Fov * SpeedMultiplier, 0.1)
 	FPCamera.fov = CurrentFov
 	TPCamera.fov = CurrentFov
 	## remove later
@@ -537,6 +543,7 @@ func _physics_process(delta):
 			var Stream = preload("res://Stuff/Sounds/universfield-game-character-fall-131797.mp3")
 			if not MovementAudioPlayer.playing and not IsQuickFalling:
 				MovementAudioPlayer.Play(Stream)
+				FPCamera.rotation_degrees.z = 0
 		if WallJumps != MaxWallJumps:
 			WallJumps = MaxWallJumps
 		if IsWallRunning:
@@ -572,13 +579,12 @@ func _physics_process(delta):
 			Run()
 		if Input.is_action_just_pressed("Crouch") and Input.is_action_pressed("Run") and is_on_floor():
 			Slide()
-		if Input.is_action_pressed("Crouch") and CurrentSpeed > BaseSpeed + 0.1 and not is_on_floor() and not is_on_wall():
+		if Input.is_action_pressed("Crouch") and CurrentSpeed > BaseSpeed + 0.1 and UnderRay.Under == null and not is_on_wall():
 			Dive()
 		if Input.is_action_pressed("RMB") and HoldingNode.HandsFull == false:
 			LedgeHold()
 		if Input.is_action_pressed("RMB") and not IsClinging and CurrentSpeed > CrouchSpeed:
-			if RightRay.get_collider() != null or LeftRay.get_collider() != null:
-				WallRun()
+			WallRun()
 		if Input.is_action_just_pressed("Parry") and CanParry:
 			Parry(ParryBody)
 		if Input.is_action_pressed("Crouch") and velocity.y < 0 and not is_on_wall() and not IsSliding and not IsDiving and CurrentSpeed < RunSpeed:
@@ -610,12 +616,19 @@ func MovementBasic() -> void:
 		if is_multiplayer_authority():
 			_input_direction = Input.get_vector("Left","Right","Up","Down")
 		var _direction: Vector3 = transform.basis * Vector3(_input_direction.x, 0, _input_direction.y).normalized()
+		Direction = _direction
 		#if _body:
 			#_direction = _direction.rotated(Vector3.UP, _spring_arm_offset.rotation.y)
 
 		if _direction:
-			velocity.x = _direction.x * CurrentSpeed * SpeedMultiplier / SpeedDivider
-			velocity.z = _direction.z * CurrentSpeed * SpeedMultiplier / SpeedDivider
+			if CurrentSpeed > BaseSpeed + 0.1 and not is_on_floor_only() and not IsSliding and not IsDiving and not IsWallRunning:
+				velocity.x = lerp(velocity.x, ((_direction.x * 1.5) * CurrentSpeed), 0.05)
+				velocity.z = lerp(velocity.z, ((_direction.z * 1.5) * CurrentSpeed), 0.05)
+			else:
+				velocity.x = _direction.x * CurrentSpeed
+				velocity.z = _direction.z * CurrentSpeed
+			
+			
 			#if _body:
 				#_body.apply_rotation(velocity)
 			if CurrentSpeed > Speed:
@@ -657,8 +670,12 @@ func MovementBasic() -> void:
 				CamOffset.position.y = 1.25
 			
 		else:
-			velocity.x = move_toward(velocity.x, 0, CurrentSpeed)
-			velocity.z = move_toward(velocity.z, 0, CurrentSpeed)
+			if IsSliding:
+				velocity.x = move_toward(velocity.x, 0, CurrentSpeed * 0.01)
+				velocity.z = move_toward(velocity.z, 0, CurrentSpeed * 0.01)
+			else:
+				velocity.x = move_toward(velocity.x, 0, CurrentSpeed * 0.85)
+				velocity.z = move_toward(velocity.z, 0, CurrentSpeed * 0.85)
 			
 			if not IsCrouching:
 				Speed = BaseSpeed
@@ -680,6 +697,7 @@ func MovementBasic() -> void:
 				CurrentNoise = 0
 
 
+
 func Jump():
 	if Jumps > 0:
 		velocity.y = JumpVelocity + JumpCharge
@@ -690,6 +708,8 @@ func Jump():
 		var Stream = preload("res://Stuff/Sounds/ClothesSwoosh.mp3")
 		if not MovementAudioPlayer.playing:
 			MovementAudioPlayer.Play(Stream)
+
+
 
 func Crouch():
 	IsCrouching = true
@@ -768,6 +788,9 @@ func Slide():
 		MovementAudioPlayer.Play(Stream)
 	await get_tree().create_timer(0.25).timeout
 	if Input.is_action_pressed("Crouch"):
+		if velocity.y < 0.0:
+			#print("WAWOG")
+			CurrentSpeed += 0.25
 		Speed = SlideEndSpeed
 	else:
 		Speed = BaseSpeed
@@ -797,11 +820,16 @@ func Dive():
 
 func WallRun():
 	if not Input.is_action_pressed("Jump"):
-		$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","WallRunning")
-		DesiredGravity = Vector3(0,5.5,0)
-		Speed = WallRunSpeed
-		CurrentNoise = RunNoise
-		IsWallRunning = true
+		if RightRay.get_collider() != null or LeftRay.get_collider() != null:
+			$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","WallRunning")
+			DesiredGravity = Vector3(0,4.5,0)
+			Speed = WallRunSpeed
+			CurrentNoise = RunNoise
+			IsWallRunning = true
+			if RightRay.get_collider() != null:
+				FPCamera.rotation_degrees.z = 10
+			if LeftRay.get_collider() != null:
+				FPCamera.rotation_degrees.z = -10
 	elif Input.is_action_just_pressed("Jump") and WallJumps > 0 and CanWallJump and is_on_wall():
 		DesiredGravity = Gravity
 		CurrentSpeed = WallRunSpeed
@@ -810,6 +838,8 @@ func WallRun():
 		WallJumps -= 1
 		Jumps = 1
 		
+		FPCamera.rotation_degrees.z = 0.0
+		
 		var Stream: AudioStream = preload("res://Stuff/Sounds/ClothesSwoosh.mp3")
 		MovementAudioPlayer.Play(Stream)
 		
@@ -817,9 +847,11 @@ func WallRun():
 		#add_child(Force)
 		var PlayerVelocity = transform.basis * velocity
 		if RightRay.get_collider() != null:
-			PlayerVelocity.x += 25.0
+			PlayerVelocity.x += 50.0
+			print("BUMP TO THE LEFT")
 		elif LeftRay.get_collider() != null:
-			PlayerVelocity.x -= 25.0
+			PlayerVelocity.x -= 50.0
+			print("BUMP TO THE RIGHT")
 		#Force.Velocity.x = -PlayerVelocity.x
 		#print(-PlayerVelocity)
 		#Force.F = 10
@@ -830,6 +862,8 @@ func WallRun():
 		await get_tree().create_timer(0.65).timeout
 		CanWallJump = true
 		$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","WallJumping")
+	if RightRay.get_collider() == null and LeftRay.get_collider() == null:
+		FPCamera.rotation_degrees.z = 0
 
 
 
@@ -1127,6 +1161,16 @@ func set_player_skin(SkinColor: Color, Species: SpeciesEnum) -> void:
 			#var new_material := material
 			#new_material.albedo_texture = texture
 			#mesh_instance.set_surface_override_material(0, new_material)
+
+
+
+## Inventory Stuffs
+
+func UpdateInventory():
+	Weight = player_inventory.GetWeight()
+	print("Weight: ", Weight)
+
+
 
 # Inventory Network Functions - Server authoritative, client-specific
 @rpc("any_peer", "call_local", "reliable")

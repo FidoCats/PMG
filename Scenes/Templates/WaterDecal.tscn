@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b04iv03sw8lo4"]
+
+[ext_resource type="Texture2D" uid="uid://dppu3afggxx47" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_blue_512x512.png" id="1_js4yh"]
+
+[node name="WaterDecal" type="Decal" unique_id=1252714303]
+size = Vector3(1, 1, 1)
+texture_albedo = ExtResource("1_js4yh")
+distance_fade_enabled = true

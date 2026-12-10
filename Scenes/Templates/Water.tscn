@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bf05636fr4p4m"]
+
+[ext_resource type="Script" uid="uid://w10u25thqbrt" path="res://Scripts/Water.gd" id="1_22bnj"]
+[ext_resource type="Material" uid="uid://cikygapyjkg2b" path="res://Stuff/Materials/Water.tres" id="2_efgqa"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ns6mf"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ns6mf"]
+material = ExtResource("2_efgqa")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wu33q"]
+radius = 0.55
+
+[node name="Water" type="Node3D" unique_id=399450170]
+script = ExtResource("1_22bnj")
+metadata/_custom_type_script = "uid://w10u25thqbrt"
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1258454015]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1279394036]
+shape = SubResource("SphereShape3D_ns6mf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=2118042264]
+mesh = SubResource("SphereMesh_ns6mf")
+
+[node name="RigidBody3D2" type="Area3D" parent="." unique_id=1025126339]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2" unique_id=1766625969]
+shape = SubResource("SphereShape3D_wu33q")
