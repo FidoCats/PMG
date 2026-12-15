@@ -9,7 +9,7 @@
 [ext_resource type="Material" uid="uid://bf5648hghqprx" path="res://Stuff/Materials/BASEPLATE.tres" id="7_c5snn"]
 [ext_resource type="PackedScene" uid="uid://ddodt0467mr32" path="res://Scenes/Templates/check_point.tscn" id="8_6heos"]
 [ext_resource type="Material" uid="uid://d4cwadrta5ecl" path="res://Stuff/Materials/ProtoOrange.tres" id="9_4yxf6"]
-[ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/seat_3d.tscn" id="10_btbly"]
+[ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/Seat3D.tscn" id="10_btbly"]
 [ext_resource type="PackedScene" uid="uid://b2mn8a81j7uej" path="res://Scenes/Spawnables/vent_cover.tscn" id="12_6ehlx"]
 [ext_resource type="PackedScene" uid="uid://e3mg8h052xbj" path="res://Scenes/Templates/electric_crank.tscn" id="13_3tgeq"]
 [ext_resource type="PackedScene" uid="uid://cplfprj1u8moi" path="res://Scenes/Maps/m2_island_town.tscn" id="13_utia5"]
@@ -35,10 +35,14 @@
 [ext_resource type="PackedScene" uid="uid://bclq8vh1x2goy" path="res://Scenes/ui/inventory_ui.tscn" id="25_ep8v8"]
 [ext_resource type="PackedScene" uid="uid://fls4gx6gggpc" path="res://Scenes/Spawnables/DEV_GOOBOX.tscn" id="25_vs04g"]
 [ext_resource type="PackedScene" uid="uid://d1dl1h478mbrw" path="res://Scenes/Maps/M2_Concrete.tscn" id="26_6ehlx"]
+[ext_resource type="PackedScene" uid="uid://c6c0dt2vhjkpx" path="res://Scenes/Templates/moving_platform.tscn" id="26_utia5"]
 [ext_resource type="PackedScene" uid="uid://v42r4dvek5rq" path="res://Scenes/Templates/item_giver.tscn" id="27_js5gh"]
+[ext_resource type="PackedScene" uid="uid://bul8ugpa3gidh" path="res://Scenes/Templates/SpaceShipTest.tscn" id="27_utia5"]
 [ext_resource type="PackedScene" uid="uid://dbhc0xc8qiy7n" path="res://Scenes/Templates/base_npc.tscn" id="29_4n42c"]
 [ext_resource type="PackedScene" uid="uid://bvlc5d51w5ex" path="res://Scenes/Spawnables/vent.tscn" id="29_yisvs"]
 [ext_resource type="PackedScene" uid="uid://nydaysl5cteu" path="res://Scenes/Templates/Fire.tscn" id="33_btbly"]
+[ext_resource type="Script" uid="uid://10i4y5pclkqc" path="res://Scripts/VehicleThruster3D.gd" id="36_f7hdo"]
+[ext_resource type="PackedScene" uid="uid://cpkwsbthq0f5y" path="res://Scenes/Templates/base_vehicle.tscn" id="42_clvyn"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ibmi3"]
 
@@ -90,6 +94,14 @@ material = ExtResource("20_qta6b")
 size = Vector3(30, 1, 10)
 
 [sub_resource type="VoxelGIData" id="VoxelGIData_g4v7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m8gih"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urmab"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_71ygh"]
+material = SubResource("StandardMaterial3D_urmab")
 
 [node name="Main" type="Node3D" unique_id=1848406288]
 script = ExtResource("1_4n42c")
@@ -241,7 +253,6 @@ OutNode = NodePath("../BaseSwitch")
 
 [node name="BaseSwitch" parent="Enviroment" unique_id=1456058050 instance=ExtResource("18_6heos")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.8, -39)
-ButtonTravelAmount = 0.2
 
 [node name="ElectricityGauge" parent="Enviroment" unique_id=1929192181 instance=ExtResource("15_5jffn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.600002, 0.5, -39)
@@ -296,6 +307,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 13.3, -17)
 
 [node name="Concrete" parent="Enviroment" unique_id=849030753 instance=ExtResource("26_6ehlx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -215, 2.699995, -75.2)
+
+[node name="MovingPlatform" parent="Enviroment" unique_id=1067089333 instance=ExtResource("26_utia5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 7, -34)
+
+[node name="SpaceShipTest" parent="Enviroment" unique_id=1145469268 instance=ExtResource("27_utia5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.0999999, -41)
+mass = 400.0
 
 [node name="GeometryCourse" type="Node3D" parent="." unique_id=434128034]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -40.9, 0, 20)
@@ -400,7 +418,13 @@ sleeping = true
 linear_velocity = Vector3(-1.8136629e-05, 1.5281408e-05, 4.4374756e-05)
 angular_velocity = Vector3(5.7374415e-05, 5.6268625e-05, -1.0586089e-05)
 
-[node name="Box5" parent="Objects" unique_id=648598193 instance=ExtResource("19_lac6x")]
+[node name="Box6" parent="Objects" unique_id=648598193 instance=ExtResource("19_lac6x")]
+transform = Transform3D(0.999969, -9.528818e-06, 0.007875934, 9.536277e-06, 1, -9.0946463e-07, -0.007875934, 9.845435e-07, 0.999969, 25, 3.638, -23.998001)
+sleeping = true
+linear_velocity = Vector3(-1.8136629e-05, 1.5281408e-05, 4.4374756e-05)
+angular_velocity = Vector3(5.7374415e-05, 5.6268625e-05, -1.0586089e-05)
+
+[node name="Box5" parent="Objects" unique_id=679085726 instance=ExtResource("19_lac6x")]
 transform = Transform3D(2.999907, -2.8586453e-05, 0.023627803, 2.8608829e-05, 3, -2.7283938e-06, -0.023627803, 2.9536304e-06, 2.999907, -20, 2.238, -8.998)
 sleeping = true
 linear_velocity = Vector3(-1.8136629e-05, 1.5281408e-05, 4.4374756e-05)
@@ -459,3 +483,29 @@ data = SubResource("VoxelGIData_g4v7s")
 
 [node name="BaseNPC" parent="." unique_id=1176638673 instance=ExtResource("29_4n42c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 19, 47)
+
+[node name="BaseVehicle" parent="." unique_id=356776445 instance=ExtResource("42_clvyn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 5, -19)
+
+[node name="VehicleThruster3D" type="Node3D" parent="BaseVehicle" unique_id=1467474740 node_paths=PackedStringArray("RigidBody")]
+transform = Transform3D(1, 1.5187851e-13, 0, 1.5187851e-13, 1, 0, 0, 0, 1, -0.04412079, -1.0999947, -0.00017356873)
+script = ExtResource("36_f7hdo")
+ThrustForce = Vector3(0, 5, 0)
+RigidBody = NodePath("RigidBody3D")
+MaxInput = 400.0
+metadata/_custom_type_script = "uid://10i4y5pclkqc"
+
+[node name="RigidBody3D" type="RigidBody3D" parent="BaseVehicle/VehicleThruster3D" unique_id=414919899]
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseVehicle/VehicleThruster3D/RigidBody3D" unique_id=998504059]
+shape = SubResource("BoxShape3D_m8gih")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BaseVehicle/VehicleThruster3D/RigidBody3D/CollisionShape3D" unique_id=850425319]
+mesh = SubResource("BoxMesh_71ygh")
+
+[node name="DEBUG COMPONENT CONNECT" parent="BaseVehicle" unique_id=638289356 instance=ExtResource("15_kpo4j")]
+transform = Transform3D(0.999969, 9.536277e-06, -0.007875934, -9.528818e-06, 1, 9.845435e-07, 0.007875934, -9.094647e-07, 0.999969, -0.007884979, -2.637999, 0.9979725)
+
+[node name="DebugGenerator" parent="BaseVehicle" unique_id=2144646309 instance=ExtResource("14_5jffn")]
+transform = Transform3D(0.999969, 9.536277e-06, -0.007875934, -9.528818e-06, 1, 9.845435e-07, 0.007875934, -9.094647e-07, 0.999969, -2.0156994, -2.637979, 1.9821892)

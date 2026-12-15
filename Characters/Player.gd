@@ -373,6 +373,7 @@ func _process(_delta):
 		if is_on_floor() and Input.is_action_just_pressed("Jump") and CanMove == false:
 			CanMove = true
 			rotation_degrees = Vector3(0,0,0)
+			CamOffset.rotation_degrees = Vector3(0,0,0)
 	
 	
 	
@@ -522,6 +523,8 @@ func _process(_delta):
 
 func _physics_process(delta):
 	if not is_multiplayer_authority(): return
+
+	#print("PVel: ", velocity)
 
 	var current_scene = get_tree().get_current_scene()
 	if current_scene and is_on_floor():

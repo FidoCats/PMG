@@ -16,7 +16,7 @@ signal Sense(_Body: Node3D)
 @export var SenseDistance: float = 30.0
 @export var SenseChance: int = 1
 ## Too close
-@export var TouchDistance = 2.5
+@export var TouchDistance: float = 2.5
 ## Attacking
 @export var AttackDistance: float = 2.0
 ## Stop
@@ -72,6 +72,7 @@ var IsWandering: bool = false #true
 var IsPatroling: bool = false
 var IsPursuing: bool = false
 var IsFleeing: bool = false
+var IsRunning: bool = false
 
 var IsBored: bool = false
 
@@ -95,6 +96,8 @@ var Direction: Transform3D
 func _ready() -> void:
 	StateTimer.timeout.connect(StateChange)
 	BoredTimer.timeout.connect(GetBored)
+	
+	Hurt.connect(WasHurt)
 	
 	#NavAgent.target_reached.connect(Stop)
 	
@@ -167,6 +170,12 @@ func _physics_process(_delta: float) -> void:
 					elif PursuedPerson.is_in_group("Noticable"):
 						Pursue(_delta, PursuedPerson)
 						#print("IsPursuing == true, Pursuing: ", PursuedPerson)
+		
+		if IsRunning:
+			if global_position != WanderTarget.global_position:
+				Move(_delta,WanderTarget)
+			else:
+				IsRunning = false
 		
 		if IsWandering and PursuedPerson == null:
 			WanderPos = Vector3(randf_range(global_position.x - WanderDistance, global_position.x + WanderDistance), global_position.y, randf_range(global_position.z - WanderDistance,global_position.z + WanderDistance))
@@ -301,6 +310,9 @@ func AttemptTouch(_body: Node3D):
 					IsPursuing = true
 					PursuedPerson = _body
 					#print("WUHH!?!?!")
+				elif _body.is_class("IsProjectileGun"):
+					if _body.Collect.Enabled:
+						CollectWeapon(_body)
 
 
 
@@ -546,6 +558,23 @@ func HurtPlayer(_body): #, DamageType):
 						GetBored()
 				else:
 					GetBored()
+
+
+
+func WasHurt(Damage: float):
+	if Damage >= 10:
+		IsRunning = true
+
+
+
+func CollectWeapon(Weapon: RigidBody3D):
+	if HoldingNode.get_child_count() > 0:
+		var LastWeapon: Node3D = HoldingNode.get_child(0)
+		Global.ObjectSpawner.add_child(LastWeapon, true)
+		LastWeapon.global_position = HoldingNode.global_position
+		HoldingNode.remove_child(LastWeapon)
+	HoldingNode.add_child(Weapon, true)
+	PickupWeapon()
 
 
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpkwsbthq0f5y"]
 
 [ext_resource type="Script" uid="uid://cddmbdeis15lc" path="res://Scripts/base_vehicle.gd" id="1_vr678"]
-[ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/seat_3d.tscn" id="2_aabc5"]
+[ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/Seat3D.tscn" id="2_aabc5"]
 [ext_resource type="Material" uid="uid://dlnfqjwhmxwoy" path="res://Stuff/Materials/Wood2.tres" id="2_f366a"]
 [ext_resource type="Texture2D" uid="uid://t4447wmni6vd" path="res://Stuff/Images/Red_X.png" id="3_16e38"]
 [ext_resource type="Material" uid="uid://bnjxyk031cxem" path="res://Stuff/Materials/MatteReallyBlack.tres" id="3_flsga"]

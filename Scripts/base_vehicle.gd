@@ -7,6 +7,8 @@ class_name BaseVehicle
 @export var GearLabel: Label3D
 @export var EngineLabel: Label3D
 @export_category("Prefrences")
+@export var IsArial: bool = false
+@export_category("Properties")
 @export var Acceleration: float = 1.0
 @export var Speed: float = 1.0
 @export var MaxSpeed: float = 100.0
@@ -42,6 +44,8 @@ var SteerTarget: float = 0.0
 var PreviousSpeed: float = 0.0
 var Gear: int = 0 #GearEnum.Neutral
 var IsDead: bool = false
+
+@export var Attachments: Array = []
 
 #enum GearEnum {Reverse = 0, Park = 1, Neutral = 2, Forward = 3}
 var Gears: Array[int] = [-1,0,0,1,2,3]

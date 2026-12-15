@@ -4,6 +4,7 @@ class_name Alive
 
 
 signal Died(_Who: Node3D)
+signal Hurt(Damage: float)
 
 @export_category("Prefrences")
 @export var CanRespawn: bool = true
@@ -58,6 +59,7 @@ func _process(_delta: float) -> void:
 @rpc("any_peer","call_local")
 func TakeDamage(Damage: float):
 	Health -= Damage
+	Hurt.emit(Damage)
 
 
 

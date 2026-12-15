@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b22efdwmbqw7n"]
+
+[ext_resource type="Script" uid="uid://bvipqtayyuijn" path="res://Scripts/WirelessLink.gd" id="1_m8gih"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_71ygh"]
+size = Vector3(1, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ehlx"]
+albedo_color = Color(0.65882355, 0.5176471, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4rie3"]
+material = SubResource("StandardMaterial3D_6ehlx")
+size = Vector3(1, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utia5"]
+albedo_color = Color(0.21033922, 0.00016428229, 0.27694103, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uvc2o"]
+material = SubResource("StandardMaterial3D_utia5")
+size = Vector3(0.25, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clvyn"]
+transparency = 1
+albedo_color = Color(1, 0.5926254, 0.98477584, 0.43137255)
+rim_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ljxl"]
+material = SubResource("StandardMaterial3D_clvyn")
+size = Vector3(0.255, 0.255, 1.01)
+
+[node name="WirelessLink" type="Node3D" unique_id=220226024 node_paths=PackedStringArray("GlowMesh") groups=["Wireless"]]
+script = ExtResource("1_m8gih")
+GlowMesh = NodePath("RigidBody3D/CollisionShape3D/MeshInstance3D/GlowMesh")
+MinInput = 10.0
+MaxInput = 20.0
+IsBriged = false
+metadata/_custom_type_script = "uid://bvipqtayyuijn"
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=123011346]
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=453223394]
+shape = SubResource("BoxShape3D_71ygh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D" unique_id=1851898192]
+mesh = SubResource("BoxMesh_4rie3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D/MeshInstance3D" unique_id=330075861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.25316316, 0)
+mesh = SubResource("BoxMesh_uvc2o")
+
+[node name="GlowMesh" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D/MeshInstance3D" unique_id=421893055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.25316316, 0)
+visible = false
+mesh = SubResource("BoxMesh_1ljxl")

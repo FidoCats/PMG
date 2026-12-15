@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://co04nx7dffg7q" path="res://DevTestDemos/TruckTown Learning/vehicle.gd" id="1_n1q0k"]
 [ext_resource type="ArrayMesh" uid="uid://bqrwin8ccgptt" path="res://DevTestDemos/TruckTown Learning/wheel.res" id="2_3cqaw"]
 [ext_resource type="ArrayMesh" uid="uid://b2xi556mwp7ue" path="res://DevTestDemos/TruckTown Learning/minivan.res" id="3_cqia8"]
-[ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/seat_3d.tscn" id="4_iuwl2"]
+[ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/Seat3D.tscn" id="4_iuwl2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l7i2k"]
 friction = 0.5

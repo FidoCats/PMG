@@ -29,6 +29,8 @@ properties/2/spawn = true
 properties/2/replication_mode = 1
 
 [node name="BaseSwitch" type="RigidBody3D" unique_id=1456058050 node_paths=PackedStringArray("ButtonMesh")]
+freeze = true
+freeze_mode = 1
 script = ExtResource("1_senr7")
 ButtonMesh = NodePath("CollisionShape3D/ButtonMesh")
 

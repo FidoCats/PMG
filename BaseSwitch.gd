@@ -7,9 +7,9 @@ signal Switched(On: bool)
 
 @export var On: bool = false
 @export var Toggle: bool = true
-@export var PressTime: float = 0.75
+@export var PressTime: float = 0.25
 @export var ButtonMesh: MeshInstance3D
-@export var ButtonTravelAmount: float = 0.75
+@export var ButtonTravelAmount: float = 0.2
 
 var ButtonStartPosition: float
 

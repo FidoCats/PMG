@@ -335,6 +335,13 @@ height = 0.65
 transparency = 1
 albedo_color = Color(1, 1, 1, 0)
 
+[sub_resource type="Curve" id="Curve_is2h6"]
+_data = [Vector2(0, 1), 0.0, 1.4, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_7oevy"]
+colors = PackedColorArray(0.8627451, 1, 1, 1, 1, 1, 1, 0.49411765)
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2grho"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
@@ -535,6 +542,14 @@ mesh = SubResource("CylinderMesh_g4v7s")
 [node name="MainMesh" type="MeshInstance3D" parent="." unique_id=255328238]
 transform = Transform3D(1.6391772e-07, 0, 1.25, 0, 1.25, 0, -1.25, 0, 1.6391772e-07, -0.009254577, 1.7, 0.031285733)
 material_overlay = SubResource("StandardMaterial3D_7lfs3")
+
+[node name="Trail3D" type="Trail3D" parent="MainMesh" unique_id=1989082055]
+transform = Transform3D(1, 0, 1.4210855e-14, 0, 1, 0, -1.4210855e-14, 0, 1, -0.24000001, -1.12, 3.1664968e-08)
+custom_aabb = AABB(-0.2, -0.2, -0.2, 0.4, 0.4, 0.4)
+lifetime = 0.35
+width = 0.2
+width_curve = SubResource("Curve_is2h6")
+color_gradient = SubResource("Gradient_7oevy")
 
 [node name="Felmitt_PMGAlpha2,0" parent="." unique_id=569796499 instance=ExtResource("10_u0thl")]
 transform = Transform3D(-1.25, 0, 1.09278474e-07, 0, 1.25, 0, -1.09278474e-07, 0, -1.25, 0, 0.75, 0.075)

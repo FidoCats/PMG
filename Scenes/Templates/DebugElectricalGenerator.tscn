@@ -13,10 +13,12 @@ material = SubResource("StandardMaterial3D_riwrb")
 [node name="DebugGenerator" type="Node3D" unique_id=1245957997 node_paths=PackedStringArray("OutputLabel")]
 script = ExtResource("1_riwrb")
 OutputLabel = NodePath("DEBUG ELECTRICAL GENERATOR/Label3D")
+IsStart = true
 metadata/_custom_type_script = "uid://c4aoj40jm5bou"
 
 [node name="DEBUG ELECTRICAL GENERATOR" type="RigidBody3D" parent="." unique_id=1138012084]
 freeze = true
+freeze_mode = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DEBUG ELECTRICAL GENERATOR" unique_id=2071232710]
 shape = SubResource("BoxShape3D_g4v7s")
