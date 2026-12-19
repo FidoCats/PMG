@@ -211,6 +211,16 @@ func _create_sample_items():
 	OPS.scene = preload("res://Scenes/Items/Weapons/Firearms/OSPMRP1911.tscn")
 	items[OPS.id] = OPS
 
+	var M4 = Item.new()
+	M4.id = "M4A1"
+	M4.name = M4.id
+	M4.item_type = Item.ItemType.WEAPON
+	M4.rarity = Item.ItemRarity.RARE
+	M4.stackable = false
+	M4.value = 275
+	M4.scene = preload("res://Scenes/Items/Weapons/Firearms/M4A1.tscn")
+	items[M4.id] = M4
+
 
 
 func add_item_to_database(item: Item) -> bool:

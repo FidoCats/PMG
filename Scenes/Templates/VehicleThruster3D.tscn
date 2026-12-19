@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c31rurn0ni2k1"]
+
+[ext_resource type="Script" uid="uid://10i4y5pclkqc" path="res://Scripts/VehicleThruster3D.gd" id="1_dpd77"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m8gih"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urmab"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_71ygh"]
+material = SubResource("StandardMaterial3D_urmab")
+
+[node name="VehicleThruster3D" type="Node3D" unique_id=1994071831 node_paths=PackedStringArray("RigidBody")]
+script = ExtResource("1_dpd77")
+ThrustForce = Vector3(0, 100, 0)
+MaxForce = Vector3(0, 0, 0)
+RigidBody = NodePath("RigidBody3D")
+MaxInput = 400.0
+metadata/_custom_type_script = "uid://10i4y5pclkqc"
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=353642646]
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1285972341]
+shape = SubResource("BoxShape3D_m8gih")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D" unique_id=1195053075]
+mesh = SubResource("BoxMesh_71ygh")

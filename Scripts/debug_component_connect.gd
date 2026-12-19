@@ -21,5 +21,9 @@ func _process(_delta: float) -> void:
 	
 	ElectricalOutput = ElectricalInput
 	
+	if InNode and OutNode:
+		global_position = InNode.global_position
+		look_at(OutNode.global_position)
+	
 	NodeLabel.text = str("In: ", InNode, "Out: ", OutNode)
 	ElectricalLabel.text = str("Input: ", ElectricalInput, ", Output: ", ElectricalOutput)

@@ -145,6 +145,9 @@ func _on_guns_item_clicked(_index: int, _at_position: Vector2, _mouse_button_ind
 		2:
 			var opsmrp = ItemDatabase.get_item("OPSMRP")
 			CurrentPlayerInventory.add_item(opsmrp)
+		3:
+			var m4a1 = ItemDatabase.get_item("M4A1")
+			CurrentPlayerInventory.add_item(m4a1)
 
 @onready var WeedFishPreload = preload("res://Scenes/Spawnables/Seaweed.tscn")
 @onready var BaseCarPreload = preload("res://Scenes/Templates/base_vehicle.tscn")

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cavcsowu3ly6o"]
+
+[ext_resource type="Texture2D" uid="uid://cfke5hdsiceyv" path="res://addons/godot-prototype-texture/PNG/grid_1024x1024/grid_pink_1024x1024.png" id="1_kxtt6"]
+
+[resource]
+albedo_texture = ExtResource("1_kxtt6")
+normal_enabled = true
+clearcoat_enabled = true
+uv2_triplanar = true

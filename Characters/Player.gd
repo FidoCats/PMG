@@ -614,7 +614,7 @@ func _physics_process(delta):
 
 
 func MovementBasic() -> void:
-	if CanMove:
+	if CanMove == true:
 		var _input_direction: Vector2 = Vector2.ZERO
 		if is_multiplayer_authority():
 			_input_direction = Input.get_vector("Left","Right","Up","Down")
@@ -625,8 +625,8 @@ func MovementBasic() -> void:
 
 		if _direction:
 			if CurrentSpeed > BaseSpeed + 0.1 and not is_on_floor_only() and not IsSliding and not IsDiving and not IsWallRunning:
-				velocity.x = lerp(velocity.x, ((_direction.x * 1.5) * CurrentSpeed), 0.05)
-				velocity.z = lerp(velocity.z, ((_direction.z * 1.5) * CurrentSpeed), 0.05)
+				velocity.x = lerp(velocity.x, ((_direction.x * 1.5) * CurrentSpeed), 0.35 / CurrentSpeed)
+				velocity.z = lerp(velocity.z, ((_direction.z * 1.5) * CurrentSpeed), 0.35 / CurrentSpeed)
 			else:
 				velocity.x = _direction.x * CurrentSpeed
 				velocity.z = _direction.z * CurrentSpeed
@@ -702,15 +702,16 @@ func MovementBasic() -> void:
 
 
 func Jump():
-	if Jumps > 0:
-		velocity.y = JumpVelocity + JumpCharge
-		Jumps -= 1
-		$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","Jumping")
-		CurrentNoise = JumpNoise
-		JumpCharge = 0
-		var Stream = preload("res://Stuff/Sounds/ClothesSwoosh.mp3")
-		if not MovementAudioPlayer.playing:
-			MovementAudioPlayer.Play(Stream)
+	if CanMove == true:
+		if Jumps > 0:
+			velocity.y = JumpVelocity + JumpCharge
+			Jumps -= 1
+			$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","Jumping")
+			CurrentNoise = JumpNoise
+			JumpCharge = 0
+			var Stream = preload("res://Stuff/Sounds/ClothesSwoosh.mp3")
+			if not MovementAudioPlayer.playing:
+				MovementAudioPlayer.Play(Stream)
 
 
 

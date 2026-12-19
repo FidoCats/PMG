@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://bul8ugpa3gidh"]
 
 [ext_resource type="Script" uid="uid://b0gxem08rhewm" path="res://Scripts/BaseVehicle3D.gd" id="1_uytgt"]
+[ext_resource type="Material" uid="uid://ciijwj8e7onpi" path="res://Stuff/Materials/Glass.tres" id="2_hnjwm"]
 [ext_resource type="PackedScene" uid="uid://b3kyq3jhilann" path="res://Scenes/Templates/Seat3D.tscn" id="2_ssv1t"]
 [ext_resource type="PackedScene" uid="uid://celygdr1f32vl" path="res://Scenes/Templates/DebugElectricalGenerator.tscn" id="3_uytgt"]
-[ext_resource type="PackedScene" uid="uid://d3yxv8tr55jvy" path="res://Scenes/Templates/electricity_gauge.tscn" id="4_hnjwm"]
-[ext_resource type="PackedScene" uid="uid://b22efdwmbqw7n" path="res://Scenes/Templates/WirelessLink.tscn" id="5_kx6j7"]
-[ext_resource type="PackedScene" uid="uid://c1lqaa3pq0bdn" path="res://Scenes/Templates/BaseSwitch.tscn" id="6_bepib"]
-[ext_resource type="Script" uid="uid://10i4y5pclkqc" path="res://Scripts/VehicleThruster3D.gd" id="7_6n866"]
+[ext_resource type="PackedScene" uid="uid://c31rurn0ni2k1" path="res://Scenes/Templates/VehicleThruster3D.tscn" id="5_lykwn"]
+[ext_resource type="PackedScene" uid="uid://bkhn6wu0mbui3" path="res://Scenes/Templates/VehicleStabilizer.tscn" id="6_usybf"]
 [ext_resource type="AudioStream" uid="uid://ckrmp5257p8ul" path="res://Stuff/Sounds/rock-sliding.mp3" id="9_sv02w"]
 [ext_resource type="AudioStream" uid="uid://b4qf3v7hpjqll" path="res://Stuff/Sounds/philly-hit.mp3" id="10_7lx26"]
+[ext_resource type="PackedScene" uid="uid://c720vwpqy7lv5" path="res://Scenes/Templates/WirelessController.tscn" id="10_hnjwm"]
 [ext_resource type="PackedScene" uid="uid://dujneg0dxdvus" path="res://Scenes/Templates/debug_component_connect.tscn" id="10_uytgt"]
+[ext_resource type="PackedScene" uid="uid://b22efdwmbqw7n" path="res://Scenes/Templates/WirelessLink.tscn" id="11_hnjwm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rluq6"]
 size = Vector3(5, 1, 10)
@@ -17,13 +18,34 @@ size = Vector3(5, 1, 10)
 [sub_resource type="BoxMesh" id="BoxMesh_h72wr"]
 size = Vector3(5, 1, 10)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_m8gih"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnjwm"]
+size = Vector3(1, 2, 10)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urmab"]
-albedo_color = Color(1, 1, 0, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_uytgt"]
+size = Vector3(1, 2, 10)
 
-[sub_resource type="BoxMesh" id="BoxMesh_71ygh"]
-material = SubResource("StandardMaterial3D_urmab")
+[sub_resource type="BoxShape3D" id="BoxShape3D_uytgt"]
+size = Vector3(5, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hnjwm"]
+size = Vector3(5, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bepib"]
+size = Vector3(5, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6n866"]
+material = ExtResource("2_hnjwm")
+size = Vector3(5, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kx6j7"]
+size = Vector3(1, 2, 4.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bepib"]
+size = Vector3(1, 2, 4.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3cvts"]
+material = ExtResource("2_hnjwm")
+size = Vector3(1, 2, 4.5)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_oq4js"]
 properties/0/path = NodePath(".:Acceleration")
@@ -58,6 +80,7 @@ properties/9/spawn = true
 properties/9/replication_mode = 1
 
 [node name="SpaceShipTest" type="RigidBody3D" unique_id=1670269512]
+mass = 750.0
 gravity_scale = 0.75
 script = ExtResource("1_uytgt")
 IsArial = true
@@ -69,113 +92,100 @@ shape = SubResource("BoxShape3D_rluq6")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=389350609]
 mesh = SubResource("BoxMesh_h72wr")
 
+[node name="DEBUG COMPONENT CONNECT" parent="CollisionShape3D" unique_id=1063198545 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4, 2)
+InNode = NodePath("../../WirelessLink5")
+OutNode = NodePath("../../VehicleThruster3D5")
+
+[node name="DEBUG COMPONENT CONNECT2" parent="CollisionShape3D" unique_id=37868617 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -1)
+InNode = NodePath("../../WirelessLink3")
+OutNode = NodePath("../../VehicleThruster3D3")
+
+[node name="DEBUG COMPONENT CONNECT3" parent="CollisionShape3D" unique_id=272252083 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+InNode = NodePath("../../WirelessLink2")
+OutNode = NodePath("../../VehicleThruster3D2")
+
+[node name="DEBUG COMPONENT CONNECT4" parent="CollisionShape3D" unique_id=343988323 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -1)
+InNode = NodePath("../../WirelessLink")
+OutNode = NodePath("../../VehicleThruster3D4")
+
+[node name="DEBUG COMPONENT CONNECT5" parent="CollisionShape3D" unique_id=1111619892 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1, 4)
+InNode = NodePath("../../WirelessLink4")
+OutNode = NodePath("../../VehicleStabilizer3D")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="." unique_id=978936714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.5, 0)
+shape = SubResource("BoxShape3D_hnjwm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D8" unique_id=545016797]
+mesh = SubResource("BoxMesh_uytgt")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=915714468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5.5)
+shape = SubResource("BoxShape3D_uytgt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D5" unique_id=325210195]
+mesh = SubResource("BoxMesh_hnjwm")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="." unique_id=15079960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 5.5)
+shape = SubResource("BoxShape3D_uytgt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D9" unique_id=60660194]
+mesh = SubResource("BoxMesh_hnjwm")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="." unique_id=715885263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5.5)
+shape = SubResource("BoxShape3D_bepib")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D7" unique_id=878171243]
+mesh = SubResource("BoxMesh_6n866")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1284153453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 2.8)
+shape = SubResource("BoxShape3D_kx6j7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D4" unique_id=1367871364]
+mesh = SubResource("BoxMesh_bepib")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="." unique_id=875284665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -2.75)
+shape = SubResource("BoxShape3D_kx6j7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D6" unique_id=2126212434]
+mesh = SubResource("BoxMesh_3cvts")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="." unique_id=883340089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.5, 0)
+shape = SubResource("BoxShape3D_hnjwm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D10" unique_id=1084726310]
+mesh = SubResource("BoxMesh_uytgt")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="." unique_id=1189247132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 2.8)
+shape = SubResource("BoxShape3D_kx6j7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D11" unique_id=1380873860]
+mesh = SubResource("BoxMesh_bepib")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="." unique_id=1599100628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, -2.75)
+shape = SubResource("BoxShape3D_kx6j7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D12" unique_id=579926609]
+mesh = SubResource("BoxMesh_3cvts")
+
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1550187305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 shape = SubResource("BoxShape3D_rluq6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D2" unique_id=1449506146]
 mesh = SubResource("BoxMesh_h72wr")
-
-[node name="Decoration" type="Node3D" parent="." unique_id=266151838]
-
-[node name="Seat3D" parent="Decoration" unique_id=988545447 instance=ExtResource("2_ssv1t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.75136703, 4)
-freeze_mode = 1
-TurnWith = true
-
-[node name="Seat3D2" parent="Decoration" unique_id=751170218 instance=ExtResource("2_ssv1t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1000001, 0.75136703, 4)
-freeze_mode = 1
-TurnWith = true
-
-[node name="Attachments" type="Node3D" parent="." unique_id=518180273]
-
-[node name="DebugGenerator" parent="Attachments" unique_id=1245957997 instance=ExtResource("3_uytgt")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 1, 2)
-
-[node name="Electrical Gauge" parent="Attachments" unique_id=1929192181 instance=ExtResource("4_hnjwm")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.5, -4.4)
-freeze = true
-freeze_mode = 1
-
-[node name="WirelessLinkReciever" parent="Attachments" unique_id=220226024 instance=ExtResource("5_kx6j7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -3)
-Recieving = true
-
-[node name="WirelessLinkSender" parent="Attachments" unique_id=1573611447 instance=ExtResource("5_kx6j7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9000001, 0.6, 0.099999905)
-
-[node name="BaseSwitch" parent="Attachments" unique_id=1456058050 instance=ExtResource("6_bepib")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, 1)
-
-[node name="BaseSwitch2" parent="Attachments" unique_id=296041703 instance=ExtResource("6_bepib")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.8, 3)
-
-[node name="DEBUG COMPONENT CONNECT" parent="." unique_id=1063198545 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 2, 2.2, 1.6)
-InNode = NodePath("../Attachments/DebugGenerator")
-OutNode = NodePath("../Attachments/BaseSwitch")
-
-[node name="DEBUG COMPONENT CONNECT5" parent="." unique_id=436867664 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
-transform = Transform3D(0.9659258, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.9659258, 2.7, 1.2, 3)
-InNode = NodePath("../Attachments/DebugGenerator")
-OutNode = NodePath("../Attachments/BaseSwitch2")
-
-[node name="DEBUG COMPONENT CONNECT6" parent="." unique_id=223908567 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
-transform = Transform3D(0.9659258, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.9659258, 2.7, 0.6, 3)
-InNode = NodePath("../Attachments/BaseSwitch2")
-OutNode = NodePath("../VehicleThruster3D2")
-
-[node name="DEBUG COMPONENT CONNECT2" parent="." unique_id=175740750 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
-transform = Transform3D(-0.49999994, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.49999994, 2, 1.6, 0.6)
-InNode = NodePath("../Attachments/BaseSwitch")
-OutNode = NodePath("../Attachments/WirelessLinkSender")
-
-[node name="DEBUG COMPONENT CONNECT3" parent="." unique_id=1545507696 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
-transform = Transform3D(5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, 5.9604645e-08, 0, 1.6, -3.9)
-InNode = NodePath("../Attachments/WirelessLinkReciever")
-OutNode = NodePath("../Attachments/Electrical Gauge")
-
-[node name="DEBUG COMPONENT CONNECT4" parent="." unique_id=566176535 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
-transform = Transform3D(5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, 5.9604645e-08, 0, 1, -5.5)
-InNode = NodePath("../Attachments/Electrical Gauge")
-OutNode = NodePath("../VehicleThruster3D")
-
-[node name="VehicleThruster3D" type="Node3D" parent="." unique_id=947004942 node_paths=PackedStringArray("RigidBody")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20000005, -5.6000004)
-script = ExtResource("7_6n866")
-ThrustForce = Vector3(0, 100, 0)
-RigidBody = NodePath("RigidBody3D")
-MaxInput = 400.0
-metadata/_custom_type_script = "uid://10i4y5pclkqc"
-
-[node name="RigidBody3D" type="RigidBody3D" parent="VehicleThruster3D" unique_id=584342917]
-freeze = true
-freeze_mode = 1
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleThruster3D/RigidBody3D" unique_id=1939027955]
-shape = SubResource("BoxShape3D_m8gih")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleThruster3D/RigidBody3D/CollisionShape3D" unique_id=71099868]
-mesh = SubResource("BoxMesh_71ygh")
-
-[node name="VehicleThruster3D2" type="Node3D" parent="." unique_id=1424866877 node_paths=PackedStringArray("RigidBody")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.20000005, 2.3999996)
-script = ExtResource("7_6n866")
-ThrustForce = Vector3(100, 0, 0)
-RigidBody = NodePath("RigidBody3D")
-MaxInput = 400.0
-metadata/_custom_type_script = "uid://10i4y5pclkqc"
-
-[node name="RigidBody3D" type="RigidBody3D" parent="VehicleThruster3D2" unique_id=1432575925]
-freeze = true
-freeze_mode = 1
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleThruster3D2/RigidBody3D" unique_id=1435479563]
-shape = SubResource("BoxShape3D_m8gih")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleThruster3D2/RigidBody3D/CollisionShape3D" unique_id=758472110]
-mesh = SubResource("BoxMesh_71ygh")
 
 [node name="Engine" type="AudioStreamPlayer3D" parent="." unique_id=1875820599]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.012499958, 0, 0.6477457)
@@ -189,3 +199,95 @@ stream = ExtResource("10_7lx26")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=111539493]
 replication_config = SubResource("SceneReplicationConfig_oq4js")
+
+[node name="VehicleThruster3D" parent="." unique_id=1994071831 instance=ExtResource("5_lykwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4)
+ThrustForce = Vector3(0, 0, 50)
+MaxForce = Vector3(0, 0, 100)
+
+[node name="VehicleThruster3D2" parent="." unique_id=1711651619 instance=ExtResource("5_lykwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4)
+ThrustForce = Vector3(0, 0, 100)
+MaxForce = Vector3(0, 0, -200)
+
+[node name="VehicleThruster3D3" parent="." unique_id=1069162037 instance=ExtResource("5_lykwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -2)
+ThrustForce = Vector3(0, 15, 0)
+Rotate = true
+
+[node name="VehicleThruster3D4" parent="." unique_id=642252861 instance=ExtResource("5_lykwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -2)
+ThrustForce = Vector3(0, -15, 0)
+Rotate = true
+
+[node name="VehicleStabilizer3D" parent="." unique_id=1138084263 instance=ExtResource("6_usybf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+
+[node name="DebugGenerator" parent="." unique_id=1245957997 instance=ExtResource("3_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 2)
+
+[node name="VehicleThruster3D5" parent="." unique_id=347296918 instance=ExtResource("5_lykwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0.9000001)
+MaxForce = Vector3(0, 500, 0)
+
+[node name="DEBUG COMPONENT CONNECT" parent="." unique_id=1838202358 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(-0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881898, 1.2, 0.90000004, 1.8)
+InNode = NodePath("../DebugGenerator")
+OutNode = NodePath("../VehicleStabilizer3D")
+
+[node name="Seat3D" parent="." unique_id=988545447 instance=ExtResource("2_ssv1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+UseTouch = false
+JumpExit = false
+
+[node name="WirelessController" parent="." unique_id=1232654224 instance=ExtResource("10_hnjwm")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1, 0)
+
+[node name="WirelessLink" parent="." unique_id=220226024 instance=ExtResource("11_hnjwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -2)
+Frequency = 6.0
+Recieving = true
+
+[node name="WirelessLink2" parent="." unique_id=631084579 instance=ExtResource("11_hnjwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -4)
+Frequency = 3.0
+Recieving = true
+
+[node name="WirelessLink3" parent="." unique_id=457051385 instance=ExtResource("11_hnjwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, -2)
+Frequency = 5.0
+Recieving = true
+
+[node name="WirelessLink4" parent="." unique_id=480942889 instance=ExtResource("11_hnjwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+Frequency = 4.0
+Recieving = true
+
+[node name="WirelessLink5" parent="." unique_id=2028281899 instance=ExtResource("11_hnjwm")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 3.6999998, -0.2)
+Recieving = true
+
+[node name="DEBUG COMPONENT CONNECT2" parent="." unique_id=1342893981 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
+InNode = NodePath("../DebugGenerator")
+OutNode = NodePath("../WirelessLink")
+
+[node name="DEBUG COMPONENT CONNECT4" parent="." unique_id=208667869 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
+InNode = NodePath("../DebugGenerator")
+OutNode = NodePath("../WirelessLink2")
+
+[node name="DEBUG COMPONENT CONNECT5" parent="." unique_id=2109223856 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
+InNode = NodePath("../DebugGenerator")
+OutNode = NodePath("../WirelessLink3")
+
+[node name="DEBUG COMPONENT CONNECT3" parent="." unique_id=60866108 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
+InNode = NodePath("../DebugGenerator")
+OutNode = NodePath("../WirelessLink4")
+
+[node name="DEBUG COMPONENT CONNECT6" parent="." unique_id=1568530943 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
+InNode = NodePath("../DebugGenerator")
+OutNode = NodePath("../WirelessLink5")

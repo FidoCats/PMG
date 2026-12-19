@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bkhn6wu0mbui3"]
+
+[ext_resource type="Script" uid="uid://cwglwwlo6onjg" path="res://Scripts/VehicleStabilizer3D.gd" id="1_4eaht"]
+[ext_resource type="Material" uid="uid://c8dd44r7ar4k5" path="res://Stuff/Materials/ProtoGreen.tres" id="2_mshuw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q25lw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sv02w"]
+material = ExtResource("2_mshuw")
+
+[node name="VehicleStabilizer3D" type="Node3D" unique_id=1138084263 node_paths=PackedStringArray("RigidBody")]
+script = ExtResource("1_4eaht")
+Speed = 9999.0
+RigidBody = NodePath("RigidBody3D")
+metadata/_custom_type_script = "uid://cwglwwlo6onjg"
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1822896470]
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=618187484]
+shape = SubResource("BoxShape3D_q25lw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D" unique_id=2059648941]
+mesh = SubResource("BoxMesh_sv02w")

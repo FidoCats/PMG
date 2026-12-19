@@ -155,6 +155,7 @@ BulletAmount = 1
 Spread = Vector2(0.05, 0.05)
 Ammo = 12
 FullMag = 12
+CanSwitchFR = false
 ShootSound = NodePath("Shoot")
 ReloadSound = NodePath("Reload")
 EmptySound = NodePath("Empty")

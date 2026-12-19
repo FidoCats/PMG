@@ -1,0 +1,364 @@
+[gd_scene format=3 uid="uid://cdmi33rr8ow43"]
+
+[ext_resource type="Script" uid="uid://c3ia6opicatv" path="res://Scripts/IsProjectileGun.gd" id="1_veehf"]
+[ext_resource type="PackedScene" uid="uid://77l7tphhtywj" path="res://Scenes/Items/Weapons/Firearms/Ammunition/Clipazines/756Mag.tscn" id="2_8d13h"]
+[ext_resource type="Material" uid="uid://cps3p5iiiqt1o" path="res://Stuff/Materials/SilverThing.tres" id="2_666mw"]
+[ext_resource type="Material" uid="uid://bnjxyk031cxem" path="res://Stuff/Materials/MatteReallyBlack.tres" id="3_8d13h"]
+[ext_resource type="Material" uid="uid://dq2itjc3qynis" path="res://Stuff/Materials/ProtoBlue.tres" id="4_666mw"]
+[ext_resource type="AudioStream" uid="uid://c15jg7d3ljjav" path="res://Stuff/Sounds/hl2-smg-shot.mp3" id="5_8d13h"]
+[ext_resource type="AudioStream" uid="uid://bphkqe0514wt8" path="res://Stuff/Sounds/PistolReload1.mp3" id="6_v73o4"]
+[ext_resource type="AudioStream" uid="uid://caloywgf0n0kx" path="res://Stuff/Sounds/GunSlide1.mp3" id="7_hfq44"]
+[ext_resource type="Texture2D" uid="uid://cj8pkil1c2500" path="res://Stuff/Images/MuzzleFlash1.png" id="8_g8m6q"]
+[ext_resource type="AudioStream" uid="uid://380elrqk82b" path="res://Stuff/Sounds/freesound_community-rechambering-click-80635.mp3" id="8_pxa1j"]
+[ext_resource type="Texture2D" uid="uid://2bfrh2crcs70" path="res://Stuff/Images/MuzzleFlash2.png" id="9_g3c7e"]
+[ext_resource type="Texture2D" uid="uid://skoki7pe8aic" path="res://Stuff/Images/MuzzleFlash3.png" id="10_32n7h"]
+[ext_resource type="Script" uid="uid://es8q2nkmy58y" path="res://Scripts/interactioncomponent.gd" id="11_mpitk"]
+[ext_resource type="Script" uid="uid://bxhl70sf7nad0" path="res://Scripts/CollectComponent.gd" id="12_vry7v"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.1, 0.2, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aur5"]
+albedo_color = Color(0.1, 0.2, 0.25, 1)
+metallic = 1.0
+roughness = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_1aur5")
+size = Vector3(0.095, 0.09, 0.88039553)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_67xvh"]
+albedo_color = Color(0.101960786, 0.2, 0.48235294, 1)
+metallic = 1.0
+roughness = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_tpoka"]
+material = SubResource("StandardMaterial3D_67xvh")
+size = Vector3(0.063791506, 0.05, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lawca"]
+material = ExtResource("2_666mw")
+size = Vector3(0.105, 0.05, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1b4q5"]
+material = ExtResource("2_666mw")
+size = Vector3(0.105, 0.14121094, 0.25808105)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rhq5u"]
+material = ExtResource("2_666mw")
+size = Vector3(0.105, 0.015039064, 0.020147704)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l088g"]
+material = ExtResource("2_666mw")
+size = Vector3(0.17017578, 0.014233399, 0.020147704)
+
+[sub_resource type="BoxMesh" id="BoxMesh_na26s"]
+material = ExtResource("2_666mw")
+size = Vector3(0.105, 0.25513917, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1aur5"]
+material = ExtResource("2_666mw")
+size = Vector3(0.095, 0.05, 0.101)
+
+[sub_resource type="BoxMesh" id="BoxMesh_st4lj"]
+material = ExtResource("2_666mw")
+size = Vector3(0.095, 0.035, 0.101)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d0u6y"]
+material = ExtResource("3_8d13h")
+size = Vector3(0.027416993, 0.084057614, 0.03391113)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5r5hc"]
+material = ExtResource("3_8d13h")
+size = Vector3(0.027416993, 0.0708374, 0.03391113)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fjhws"]
+material = ExtResource("3_8d13h")
+size = Vector3(0.036843874, 0.032421876, 0.012561034)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d6lpl"]
+material = ExtResource("3_8d13h")
+size = Vector3(0.027, 0.05, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3gngh"]
+material = ExtResource("2_666mw")
+size = Vector3(0.095, 0.255, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lawca"]
+albedo_color = Color(0.50926685, 0.5804608, 0.6200806, 1)
+metallic = 0.5
+metallic_specular = 0.1
+roughness = 0.1
+emission_enabled = true
+normal_enabled = true
+clearcoat_enabled = true
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.18946512
+uv1_world_triplanar = true
+grow = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_qkkhh"]
+material = SubResource("StandardMaterial3D_lawca")
+size = Vector3(0.103, 0.235, 0.125)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u7ou6"]
+material = ExtResource("3_8d13h")
+size = Vector3(0.027416993, 0.050488282, 0.03391113)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fcnqv"]
+material = ExtResource("2_666mw")
+size = Vector3(0.05, 0.01, 0.1023938)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_g8m6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_g3c7e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_32n7h")
+}, {
+"duration": 0.1,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qul2g"]
+properties/0/path = NodePath("Ammo:text")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Firerate:text")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("BarrelMarker/FireAnimation:frame")
+properties/2/spawn = false
+properties/2/replication_mode = 1
+properties/3/path = NodePath("BarrelMarker/FireAnimation/SpotLight3D:visible")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:transform")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath(".:position")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath(".:rotation")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+properties/7/path = NodePath(".:scale")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath(".:Enabled")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath(".:freeze")
+properties/9/spawn = true
+properties/9/replication_mode = 1
+properties/10/path = NodePath(".:Firerate")
+properties/10/spawn = true
+properties/10/replication_mode = 1
+properties/11/path = NodePath(".:BulletAmount")
+properties/11/spawn = true
+properties/11/replication_mode = 1
+
+[node name="M4A1" type="RigidBody3D" unique_id=1923918731 node_paths=PackedStringArray("ShootSound", "ReloadSound", "EmptySound", "MuzzleFlashSprite", "MuzzleFlashLight", "AmmoLabel", "FRLabel", "ProjectilePosMarker", "MagPosMarker", "EjectionPortMarker", "Collider", "Collect")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+collision_layer = 3
+collision_mask = 3
+mass = 10.0
+freeze = true
+max_contacts_reported = 1
+script = ExtResource("1_veehf")
+FirerateEnum = 1
+Firerate = "Auto"
+RPM = 720.0
+BulletAmount = 1
+Spread = Vector2(0.075, 0.075)
+Ammo = 30
+FullMag = 30
+ReloadTime = 1.0
+EjectionForce = 10.0
+Recoil = 5.0
+FireForce = 2
+MagPreload = ExtResource("2_8d13h")
+ItemID = "M4A1"
+ShootSound = NodePath("Shoot")
+ReloadSound = NodePath("Reload")
+EmptySound = NodePath("Empty")
+MuzzleFlashSprite = NodePath("BarrelMarker/FireAnimation")
+MuzzleFlashLight = NodePath("BarrelMarker/FireAnimation/SpotLight3D")
+AmmoLabel = NodePath("Ammo")
+FRLabel = NodePath("Firerate")
+ProjectilePosMarker = NodePath("BarrelMarker")
+MagPosMarker = NodePath("AmmoMarker")
+EjectionPortMarker = NodePath("EjectionMarker")
+Collider = NodePath("CollisionShape3D")
+Collect = NodePath("InteractionComponent/CollectComponent")
+metadata/_custom_type_script = "uid://c3ia6opicatv"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=257049623]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.922589e-08, -0.025000002, -0.10741858)
+visible = false
+shape = SubResource("BoxShape3D_g4v7s")
+disabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=653599548]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.7674946e-08, 0, -0.030321166)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1650789075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020588448, 0.022772126, -0.018728934)
+mesh = SubResource("BoxMesh_tpoka")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="MeshInstance3D" unique_id=395967634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.719574e-09, -0.069761746, 0.08633977)
+material_override = ExtResource("3_8d13h")
+mesh = SubResource("BoxMesh_lawca")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2103476626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7591226e-09, -0.038127393, -0.48926058)
+material_override = ExtResource("3_8d13h")
+mesh = SubResource("BoxMesh_1b4q5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="MeshInstance3D" unique_id=700086650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7591368e-09, 0.03827933, -0.43182948)
+material_override = ExtResource("4_666mw")
+mesh = SubResource("BoxMesh_rhq5u")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="MeshInstance3D/MeshInstance3D21" unique_id=558331252]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, -2.881574e-09, -0.00040283427, 0.0818432)
+material_override = ExtResource("4_666mw")
+mesh = SubResource("BoxMesh_l088g")
+skeleton = NodePath("../../..")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1690385953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5725401e-08, -0.09485729, -0.6683011)
+material_override = ExtResource("3_8d13h")
+mesh = SubResource("BoxMesh_na26s")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1005491542]
+transform = Transform3D(1, 8.332597e-08, 6.0974315e-08, -8.3326e-08, 0.3025354, 0.95313805, 6.09743e-08, -0.95313805, 0.3025354, 1.7830901e-08, -0.008215612, -0.24790573)
+material_override = ExtResource("3_8d13h")
+mesh = SubResource("BoxMesh_1aur5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1111585887]
+transform = Transform3D(1, 2.5343684e-08, 1.7109141e-07, -2.5343676e-08, -0.95705754, 0.28989798, 1.7109137e-07, -0.28989798, -0.95705754, 1.6213038e-08, -0.095648035, -0.22887851)
+material_override = ExtResource("3_8d13h")
+mesh = SubResource("BoxMesh_st4lj")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=490952463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.036291506, 0.06240199, -0.23371524)
+mesh = SubResource("BoxMesh_d0u6y")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1380916036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.031796936, 0.054430798, -0.23371524)
+mesh = SubResource("BoxMesh_d0u6y")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="MeshInstance3D" unique_id=948624484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001521702, 0.059730817, 0.37805033)
+mesh = SubResource("BoxMesh_5r5hc")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1449343014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002508937, 0.004012868, 0.44559982)
+mesh = SubResource("BoxMesh_fjhws")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="MeshInstance3D" unique_id=442577719]
+transform = Transform3D(1, -2.593964e-08, 3.9369965e-09, 2.593964e-08, 0.95496607, -0.29671487, 3.9369894e-09, 0.29671487, 0.95496607, 0.0015217316, -0.016875822, -0.28317356)
+mesh = SubResource("BoxMesh_d6lpl")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1922798456]
+transform = Transform3D(1, 0, 0, 0, 0.95214695, -0.3056406, 0, 0.3056406, 0.95214695, 2.0569026e-09, -0.18730655, -0.18201244)
+material_override = ExtResource("3_8d13h")
+mesh = SubResource("BoxMesh_3gngh")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="MeshInstance3D" unique_id=823465299]
+transform = Transform3D(1, 0, 0, 0, 0.95214695, -0.3056406, 0, 0.3056406, 0.95214695, 1.1094863e-09, -0.19486146, -0.17117532)
+material_override = ExtResource("4_666mw")
+mesh = SubResource("BoxMesh_qkkhh")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="MeshInstance3D" unique_id=648935236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001521731, -0.11072247, -0.028928056)
+mesh = SubResource("BoxMesh_u7ou6")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1062351932]
+transform = Transform3D(1, -1.6874829e-08, 1.6440822e-09, 1.6874825e-08, 0.9811938, -0.19302551, 1.6440964e-09, 0.19302551, 0.9811938, 2.0568998e-09, -0.16196921, -0.04083594)
+material_override = ExtResource("4_666mw")
+mesh = SubResource("BoxMesh_fcnqv")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1811639904]
+transform = Transform3D(1, -2.3921274e-09, -5.942498e-09, 6.401599e-09, 0.40716183, 0.913356, 2.3469227e-10, -0.913356, 0.40716183, 1.4999844e-09, -0.12846231, 0.02732997)
+material_override = ExtResource("4_666mw")
+mesh = SubResource("BoxMesh_fcnqv")
+
+[node name="Shoot" type="AudioStreamPlayer3D" parent="." unique_id=287257168]
+stream = ExtResource("5_8d13h")
+
+[node name="Reload" type="AudioStreamPlayer3D" parent="." unique_id=1844451035]
+stream = ExtResource("6_v73o4")
+volume_db = -13.694
+
+[node name="Pump" type="AudioStreamPlayer3D" parent="." unique_id=970943930]
+stream = ExtResource("7_hfq44")
+
+[node name="Empty" type="AudioStreamPlayer3D" parent="." unique_id=1453549187]
+stream = ExtResource("8_pxa1j")
+
+[node name="Ammo" type="Label3D" parent="." unique_id=1912072195]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.0388463e-09, 0.08619122, 0.03476035)
+pixel_size = 0.001
+font_size = 30
+outline_size = 3
+
+[node name="Firerate" type="Label3D" parent="." unique_id=1789814756]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.051814817, 0)
+pixel_size = 0.001
+font_size = 25
+outline_size = 3
+
+[node name="BarrelMarker" type="Marker3D" parent="." unique_id=1407823146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6029206e-09, 0, 0.24121262)
+
+[node name="FireAnimation" type="AnimatedSprite3D" parent="BarrelMarker" unique_id=553643137]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="BarrelMarker/FireAnimation" unique_id=789207740]
+transform = Transform3D(-1.0000001, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1.0000001, 0, 0, 0)
+visible = false
+light_color = Color(0.99999994, 0.8238211, 0.65918124, 1)
+shadow_enabled = true
+spot_range = 2.0
+spot_angle = 14.111939
+
+[node name="AmmoMarker" type="Marker3D" parent="." unique_id=1244133583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.21087e-09, -0.10423093, 0.07104407)
+
+[node name="EjectionMarker" type="Marker3D" parent="." unique_id=1689878862]
+transform = Transform3D(-0.2588191, 1.3372068e-07, 0.96592575, -0.96592575, 5.76387e-08, -0.2588191, -9.0284175e-08, -1, 1.14246234e-07, -0.053758036, 0.03774094, -0.038553555)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=138157842]
+replication_config = SubResource("SceneReplicationConfig_qul2g")
+
+[node name="InteractionComponent" type="Node" parent="." unique_id=317669259]
+script = ExtResource("11_mpitk")
+metadata/_custom_type_script = "uid://es8q2nkmy58y"
+
+[node name="CollectComponent" type="Node" parent="InteractionComponent" unique_id=922461837]
+script = ExtResource("12_vry7v")
+metadata/_custom_type_script = "uid://bxhl70sf7nad0"

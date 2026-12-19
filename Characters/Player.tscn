@@ -984,12 +984,13 @@ offset_top = 68.0
 offset_right = 955.0
 offset_bottom = 723.0
 theme = ExtResource("14_ijtlc")
-item_count = 3
+item_count = 4
 max_columns = 7
 fixed_icon_size = Vector2i(64, 64)
 item_0/text = "H&K USP Match??"
 item_1/text = "Remington M870"
 item_2/text = "OPS M.R.P 1911"
+item_3/text = "M4A1"
 
 [node name="Items" type="ItemList" parent="SpawnMenu" unique_id=1335805676]
 visible = false
@@ -1068,7 +1069,7 @@ item_3/text = "M2_IslandTown"
 item_4/text = "DEBUG_NPC_TESTMAP"
 
 [node name="HoldingSpawner" type="MultiplayerSpawner" parent="." unique_id=2015834067]
-_spawnable_scenes = PackedStringArray("uid://sp40xh3l0xg5", "uid://dsnsb3sojmqq", "uid://c5i0khqufptrs", "uid://bw7ku58lp3dka", "uid://n2uolf8wtyby", "uid://s03xi0ulgd6c", "uid://dqsraaafxxcr2", "uid://ct6h62p7mlm3o")
+_spawnable_scenes = PackedStringArray("uid://sp40xh3l0xg5", "uid://dsnsb3sojmqq", "uid://c5i0khqufptrs", "uid://bw7ku58lp3dka", "uid://n2uolf8wtyby", "uid://s03xi0ulgd6c", "uid://dqsraaafxxcr2", "uid://ct6h62p7mlm3o", "uid://cdmi33rr8ow43")
 spawn_path = NodePath("../CameraOffset/FPCamera/HoldingOffset/Holding")
 
 [node name="UsableSpawner" type="MultiplayerSpawner" parent="." unique_id=314739936]

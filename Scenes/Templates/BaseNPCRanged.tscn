@@ -94,6 +94,7 @@ StateTimer = NodePath("Timer2")
 NavAgent = NodePath("NavigationAgent3D")
 AlertAudioPlayer = NodePath("Alert")
 HoldingNode = NodePath("Head/Holding")
+RespawnTime = 5.0
 RespawnSoundPlayer = NodePath("AudioStreamPlayer3D")
 RespawnAudio = ExtResource("2_m35uq")
 metadata/_custom_type_script = "uid://b2k7wy0jttdue"

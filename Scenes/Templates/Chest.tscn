@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://qp8e5282q73p"]
+
+[ext_resource type="Script" uid="uid://djf6w5qihay58" path="res://Scripts/Chest.gd" id="1_rouvr"]
+[ext_resource type="Material" uid="uid://bl6qyhs53a6ob" path="res://Stuff/Materials/ProtoBlack.tres" id="2_wldb7"]
+[ext_resource type="Script" uid="uid://es8q2nkmy58y" path="res://Scripts/interactioncomponent.gd" id="3_is5xq"]
+[ext_resource type="Script" uid="uid://ch4jsaiqbpwlb" path="res://Scripts/NodeScriptCallComponent.gd" id="4_hln76"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6uwr4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kd2tf"]
+
+[node name="Chest" type="RigidBody3D" unique_id=967612793]
+script = ExtResource("1_rouvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=588998376]
+shape = SubResource("BoxShape3D_6uwr4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=2096014205]
+material_override = ExtResource("2_wldb7")
+mesh = SubResource("BoxMesh_kd2tf")
+
+[node name="InteractionComponent" type="Node" parent="." unique_id=1312644187]
+script = ExtResource("3_is5xq")
+metadata/_custom_type_script = "uid://es8q2nkmy58y"
+
+[node name="NodeScriptCallComponent" type="Node" parent="InteractionComponent" unique_id=1691161417 node_paths=PackedStringArray("DesiredNode")]
+script = ExtResource("4_hln76")
+DesiredNode = NodePath("../..")
+metadata/_custom_type_script = "uid://ch4jsaiqbpwlb"

@@ -17,6 +17,7 @@ func SetParent(NewParent = get_parent()):
 	if NewParent == null:
 		RigidBody.freeze = false
 	else:
+		RigidBody.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 		RigidBody.freeze = true
 
 

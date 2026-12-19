@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c720vwpqy7lv5"]
+
+[ext_resource type="Script" uid="uid://y64pbgungvte" path="res://Scripts/WirelessController.gd" id="1_hn7iu"]
+[ext_resource type="Material" uid="uid://bl6qyhs53a6ob" path="res://Stuff/Materials/ProtoBlack.tres" id="2_bjgjo"]
+[ext_resource type="Material" uid="uid://cavcsowu3ly6o" path="res://Stuff/Materials/ProtoPink.tres" id="3_dr7yy"]
+[ext_resource type="Script" uid="uid://es8q2nkmy58y" path="res://Scripts/interactioncomponent.gd" id="4_y70wo"]
+[ext_resource type="Script" uid="uid://ch4jsaiqbpwlb" path="res://Scripts/NodeScriptCallComponent.gd" id="5_7ub57"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfo6v"]
+size = Vector3(0.75, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bqmj5"]
+material = ExtResource("2_bjgjo")
+size = Vector3(0.75, 1, 0.54296875)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pcfhn"]
+material = ExtResource("3_dr7yy")
+size = Vector3(0.7, 0.3, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnjwm"]
+transparency = 1
+albedo_color = Color(1, 0.71327657, 0.984788, 0.7647059)
+normal_enabled = true
+rim_enabled = true
+uv2_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_uytgt"]
+material = SubResource("StandardMaterial3D_hnjwm")
+size = Vector3(0.7, 0.3, 0.5)
+
+[node name="WirelessController" type="Node3D" unique_id=1232654224 node_paths=PackedStringArray("GlowMesh")]
+script = ExtResource("1_hn7iu")
+GlowMesh = NodePath("Controller/CollisionShape3D/MeshInstance3D3")
+metadata/_custom_type_script = "uid://y64pbgungvte"
+
+[node name="Controller" type="RigidBody3D" parent="." unique_id=596283765]
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Controller" unique_id=333921240]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+shape = SubResource("BoxShape3D_wfo6v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Controller/CollisionShape3D" unique_id=148705010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.021484375)
+mesh = SubResource("BoxMesh_bqmj5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Controller/CollisionShape3D" unique_id=1987992461]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, -0.00026204812, 0.55070376, 0.012940954)
+material_override = ExtResource("3_dr7yy")
+mesh = SubResource("BoxMesh_pcfhn")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Controller/CollisionShape3D" unique_id=2055033673]
+transform = Transform3D(1.05, 0, 0, 0, 1.014222, 0.27176, 0, -0.27176, 1.014222, -0.00026204812, 0.55070376, 0.012940954)
+mesh = SubResource("BoxMesh_uytgt")
+
+[node name="InteractionComponent" type="Node" parent="Controller" unique_id=312531569]
+script = ExtResource("4_y70wo")
+metadata/_custom_type_script = "uid://es8q2nkmy58y"
+
+[node name="NodeScriptCallComponent" type="Node" parent="Controller/InteractionComponent" unique_id=849758833 node_paths=PackedStringArray("DesiredNode")]
+script = ExtResource("5_7ub57")
+DesiredNode = NodePath("../../..")
+metadata/_custom_type_script = "uid://ch4jsaiqbpwlb"

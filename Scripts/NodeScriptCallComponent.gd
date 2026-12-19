@@ -26,6 +26,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 func FireNodeScript(_body: Node3D, _user: Node3D):
 	if DesiredNode.has_method("Interact"):
 		DesiredNode.Interact(_body, _user)
-		print("script fired")
+		#print("script fired")
 	else:
+		print("No Interact() method found in DesiredNode script!")
 		push_error("No Interact() method found in DesiredNode script!")
