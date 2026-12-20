@@ -67,8 +67,8 @@ material = ExtResource("9_4yxf6")
 size = Vector3(5, 0.1, 5)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_kpo4j"]
-vertices = PackedVector3Array(11.75, 6.0045133, -28.157904, 11.75, 5.0045133, -24.157904, 13.5, 5.0045133, -24.157904, 13.5, 6.0045133, -28.157904, -4.5, 0.75451326, 13.092096, 4.5, 0.75451326, 13.092096, 4.5, 0.75451326, -14.657904, -4.5, 0.75451326, -14.657904, 47.5, 2.2545133, 13.092096, 56.5, 2.2545133, 13.092096, 56.5, 16.504513, -10.157904, 47.5, 16.504513, -10.157904, 50.510494, 7.5045133, 4.067568, 6, -1.7454867, 24.092096, 6.25, 0.75451326, 15.342096, 4.5, 0.75451326, 15.092096, -4.5, -1.7454867, 24.092096, -4.5, 0.75451326, 15.842096, 47.5, 1.0045133, 15.092096, 45.75, 0.75451326, 15.342096, 46, -1.7454867, 24.092096, 56.5, -1.7454867, 24.092096, 56.5, 0.25451326, 17.217096, 55.00006, 0.50451326, 16.072031, 24.5, -1.7454867, 24.092096, 24.5, 0.75451326, 15.342096, 27.5, 0.75451326, 15.342096, 27.5, -1.7454867, 24.092096)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(10, 12, 11), PackedInt32Array(11, 12, 8), PackedInt32Array(8, 12, 9), PackedInt32Array(9, 12, 10), PackedInt32Array(15, 14, 13), PackedInt32Array(4, 5, 15), PackedInt32Array(4, 15, 17), PackedInt32Array(17, 15, 16), PackedInt32Array(16, 15, 13), PackedInt32Array(20, 19, 18), PackedInt32Array(18, 8, 9), PackedInt32Array(22, 23, 9), PackedInt32Array(9, 23, 18), PackedInt32Array(18, 23, 20), PackedInt32Array(20, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(25, 24, 14), PackedInt32Array(14, 24, 13), PackedInt32Array(26, 19, 27), PackedInt32Array(27, 19, 20)]
+vertices = PackedVector3Array(6.5, 1.2545133, 13.0103, 15.5, 1.2545133, 13.0103, 15.5, 7.5045133, -36.7397, 6.5, 7.5045133, -36.7397, -4.5, 0.75451326, 13.0103, 4.5, 0.75451326, 13.0103, 4.5, 0.75451326, -14.7397, -4.5, 0.75451326, -14.7397, 47.5, 2.2545133, 13.2603, 56.5, 2.2545133, 13.2603, 56.5, 16.504513, -10.2397, 47.5, 16.504513, -10.2397, 50.510494, 8.004513, 3.2357712, 5.5, -1.7454867, 24.0103, 5.5, 0.75451326, 15.2603, 4.5, 0.75451326, 15.0103, -4.5, -1.7454867, 24.0103, -4.5, 0.75451326, 15.7603, 6.5, 1.0045133, 15.0103, 17, -1.7454867, 24.0103, 17.25, 0.75451326, 15.2603, 15.5, 1.0045133, 15.0103, 47.5, 1.0045133, 15.2603, 46, 0.75451326, 15.2603, 46.25, -1.7454867, 24.0103, 48.785713, 1.2545133, 14.9745865, 56.5, -1.7454867, 24.0103, 56.5, -0.24548674, 18.6353, 54.995026, 0.75451326, 15.257275, 48.980038, 0.25451326, 16.768261, 24.5, -1.7454867, 24.0103, 24.5, 0.75451326, 15.2603, 27.5, 0.75451326, 15.2603, 27.5, -1.7454867, 24.0103)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(10, 12, 11), PackedInt32Array(11, 12, 8), PackedInt32Array(8, 12, 9), PackedInt32Array(9, 12, 10), PackedInt32Array(14, 13, 15), PackedInt32Array(15, 13, 16), PackedInt32Array(15, 16, 17), PackedInt32Array(15, 17, 4), PackedInt32Array(4, 5, 15), PackedInt32Array(14, 18, 13), PackedInt32Array(13, 18, 21), PackedInt32Array(13, 21, 20), PackedInt32Array(13, 20, 19), PackedInt32Array(18, 0, 21), PackedInt32Array(21, 0, 1), PackedInt32Array(24, 23, 22), PackedInt32Array(22, 8, 25), PackedInt32Array(25, 8, 9), PackedInt32Array(27, 28, 9), PackedInt32Array(9, 28, 25), PackedInt32Array(25, 29, 22), PackedInt32Array(22, 29, 24), PackedInt32Array(24, 29, 26), PackedInt32Array(26, 29, 27), PackedInt32Array(27, 29, 28), PackedInt32Array(28, 29, 25), PackedInt32Array(31, 30, 20), PackedInt32Array(20, 30, 19), PackedInt32Array(32, 23, 33), PackedInt32Array(33, 23, 24)]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ns6mf"]
 size = Vector3(10, 1, 30)
@@ -76,6 +76,13 @@ size = Vector3(10, 1, 30)
 [sub_resource type="BoxMesh" id="BoxMesh_ns6mf"]
 material = ExtResource("20_qta6b")
 size = Vector3(10, 1, 30.077)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_is2h6"]
+size = Vector3(10, 1, 53)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bhl4u"]
+material = ExtResource("20_qta6b")
+size = Vector3(10, 1, 53)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4n42c"]
 size = Vector3(2, 1, 5)
@@ -331,6 +338,17 @@ shape = SubResource("BoxShape3D_ns6mf")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="GeometryCourse/Ramp/RAMP/CollisionShape3D" unique_id=833600574]
 mesh = SubResource("BoxMesh_ns6mf")
+
+[node name="RAMP3" type="StaticBody3D" parent="GeometryCourse/Ramp" unique_id=944119429]
+transform = Transform3D(1, 0, 0, 0, 0.99221325, -0.12455079, 0, 0.124550834, 0.99221325, 11, 1.8255477, 0.5266552)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeometryCourse/Ramp/RAMP3" unique_id=1620781023]
+transform = Transform3D(1, 0, 0, 0, 0.9999993, -5.066395e-07, 0, 4.0233135e-07, 0.9999993, 0, 1.66893e-06, -11.500002)
+shape = SubResource("BoxShape3D_is2h6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GeometryCourse/Ramp/RAMP3/CollisionShape3D" unique_id=358138484]
+transform = Transform3D(1, 0, 0, 0, 0.9999993, -5.066395e-07, 0, 4.0233135e-07, 0.9999993, 0, 0, 0)
+mesh = SubResource("BoxMesh_bhl4u")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="GeometryCourse/Ramp" unique_id=1770037887]
 transform = Transform3D(1, 0, 0, 0, 0.9608157, -0.27718732, 0, 0.27718738, 0.9608159, 12.577419, 4.5988765, -26.367271)

@@ -142,6 +142,7 @@ var IsFlying: bool = false
 @export var CanInteract: bool = true
 @export var RespawnTime: float = 5.0
 @export var JumpCharge: float = 0
+@export var MaxSlopeAngle: float = 45.0
 
 
 
@@ -332,6 +333,12 @@ func _process(_delta):
 		#CanMove = false
 	#if is_on_floor() and not CanMove or is_on_wall() and not CanMove:
 		#CanMove = true
+	
+	## "PLEASE REMOVE THIS!!" ##
+	is_on_slope()
+	#print(rad_to_deg(floor_max_angle))
+	
+	
 	
 	if is_on_floor() and not Input.is_action_pressed("Jump") and not Input.is_action_pressed("Crouch"):
 		await get_tree().create_timer(0.5).timeout
@@ -674,8 +681,8 @@ func MovementBasic() -> void:
 			
 		else:
 			if IsSliding:
-				velocity.x = move_toward(velocity.x, 0, CurrentSpeed * 0.01)
-				velocity.z = move_toward(velocity.z, 0, CurrentSpeed * 0.01)
+				velocity.x = move_toward(velocity.x, 0, CurrentSpeed * 0.25)
+				velocity.z = move_toward(velocity.z, 0, CurrentSpeed * 0.25)
 			else:
 				velocity.x = move_toward(velocity.x, 0, CurrentSpeed * 0.85)
 				velocity.z = move_toward(velocity.z, 0, CurrentSpeed * 0.85)
@@ -746,6 +753,7 @@ func UnCrouch():
 		IsQuickFalling = false
 		FPCamera.rotation_degrees.y = 180.0
 		floor_stop_on_slope = true
+		floor_max_angle = deg_to_rad(MaxSlopeAngle)
 		Fov = SetFov
 		IsHiding = false
 		IsSilent = false
@@ -783,8 +791,7 @@ func Slide():
 	Fov = SetFov + SlideFov
 	floor_stop_on_slope = false
 	CurrentNoise = SlideNoise
-	if is_on_wall():
-		DesiredGravity = Vector3(0,1.0,0)
+	floor_max_angle = deg_to_rad(1)
 	Speed = SlideStartSpeed
 	CurrentSpeed = SlideStartSpeed
 	var Stream = preload("res://Stuff/Sounds/freesound_community-magazine-slide-100131.mp3")
@@ -792,14 +799,16 @@ func Slide():
 		MovementAudioPlayer.Play(Stream)
 	await get_tree().create_timer(0.25).timeout
 	if Input.is_action_pressed("Crouch"):
-		if velocity.y < 0.0:
-			#print("WAWOG")
-			CurrentSpeed += 0.25
 		Speed = SlideEndSpeed
+		if is_on_slope():
+			var Vel = transform.basis * velocity
+			Vel.z -= 10
+			CurrentSpeed += 10
+			print("sloped n slanted")
 	else:
 		Speed = BaseSpeed
-	if CurrentSpeed <= (SlideEndSpeed * 2.5):
-		UnCrouch()
+	#if CurrentSpeed <= SlideEndSpeed + 0.1: #(SlideEndSpeed * 2.5):
+	#	UnCrouch()
 
 
 
@@ -1105,6 +1114,17 @@ func ParryAreaEntered(_body):
 	ParryBody = _body
 func ParryAreaExited(_body):
 	ParryBody = null
+
+
+
+func is_on_slope() -> bool: ## This works when the slope angle is more than floor_slope_angle.
+	if is_on_wall_only() && velocity.y < 0:
+		#print("On a slope.. :]")
+		return true
+	else:
+		return false
+
+
 
 ## Multiplayer template stuff ##
 

@@ -8,7 +8,7 @@ class_name InventoryUI
 @onready var tooltip_label: RichTextLabel = $ItemTooltip/Panel/MarginContainer/TooltipText
 @onready var WeightLabel: Label = $Panel/WeightLabel
 
-var current_player: Player
+var current_player: Node3D
 var slot_ui_scene: PackedScene
 var slot_uis: Array[InventorySlotUI] = []
 
@@ -164,6 +164,12 @@ func open_inventory(player: Player = null):
 	if player:
 		current_player = player
 		update_inventory_display()
+	visible = true
+
+func OpenInventory(User: Node3D):
+	if User:
+		if User.has_method("get_inventory"):
+			current_player = User
 	visible = true
 
 func close_inventory():
