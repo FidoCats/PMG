@@ -1,6 +1,6 @@
 extends Node
 
-var items: Dictionary = {}
+@export var items: Dictionary = {}
 
 func _ready():
 	_load_items()

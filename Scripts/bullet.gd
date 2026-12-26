@@ -16,7 +16,7 @@ class_name ProjectileBullet
 #@export_category("Nodes: ")
 #@export var DeleteTimer: Timer
 
-var Force: float = 1
+var ShootForce: float = 1
 
 var travelled_distance = 0.0
 
@@ -42,8 +42,8 @@ func _ready() -> void:
 		RollAmount = -RollAmount
 
 func _physics_process(delta):
-	position += transform.basis.z * SPEED * delta * Force
-	travelled_distance += SPEED * delta * Force
+	position += transform.basis.z * SPEED * delta * ShootForce
+	travelled_distance += SPEED * delta * ShootForce
 	
 	rotation_degrees.z = lerp(rotation_degrees.z, RollAmount, 0.5)
 	

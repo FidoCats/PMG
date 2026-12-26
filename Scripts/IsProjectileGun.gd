@@ -16,6 +16,7 @@ class_name IsProjectileGun
 @export var FullMag: int = 15
 @export var ReloadTime: float = 0.75
 @export var CanSwitchFR: bool = true
+@export var IsBlowback: bool = false
 @export var CanPump: bool = false
 @export var PumpAmount: int = 1
 @export var MaxPump: int = 4
@@ -55,6 +56,8 @@ class_name IsProjectileGun
 @export var Collider: CollisionShape3D
 
 @export var Collect: CollectComponent
+
+@export var AnimPlayer: AnimationPlayer
 
 var Spawner: Node3D = Global.ProjectileSpawner #@export 
 var IsReloading: bool = false
@@ -255,7 +258,7 @@ func ShootBullet(CurrentFirerate: String):
 						Proj.global_position += Vector3(randf_range(-Spread.x,Spread.x) * 0.15, randf_range(-Spread.y,Spread.y) * 0.15, 0)
 						
 						if Proj.has_method("Hit"):
-							Proj.Force = FireForce * PumpAmount
+							Proj.ShootForce = FireForce * PumpAmount
 						
 						#await get_tree().create_timer(0.001).timeout
 						
@@ -294,6 +297,10 @@ func ShootBullet(CurrentFirerate: String):
 						ShootSound.play()
 						MuzzleFlashSprite.play("default")
 						MuzzleFlashLight.visible = true
+						if AnimPlayer:
+							AnimPlayer.play("Fire")
+							if IsBlowback and Ammo > 0:
+								AnimPlayer.play("Rack")
 						if CurrentFirerate == "Auto":
 							await get_tree().create_timer(60/RPM).timeout
 						elif CurrentFirerate == "Semi":

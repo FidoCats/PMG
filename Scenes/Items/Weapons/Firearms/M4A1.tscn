@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cdmi33rr8ow43"]
 
 [ext_resource type="Script" uid="uid://c3ia6opicatv" path="res://Scripts/IsProjectileGun.gd" id="1_veehf"]
-[ext_resource type="PackedScene" uid="uid://77l7tphhtywj" path="res://Scenes/Items/Weapons/Firearms/Ammunition/Clipazines/756Mag.tscn" id="2_8d13h"]
+[ext_resource type="PackedScene" uid="uid://77l7tphhtywj" path="res://Scenes/Items/Weapons/Firearms/Ammunition/Clipazines/556Mag.tscn" id="2_8d13h"]
 [ext_resource type="Material" uid="uid://cps3p5iiiqt1o" path="res://Stuff/Materials/SilverThing.tres" id="2_666mw"]
 [ext_resource type="Material" uid="uid://bnjxyk031cxem" path="res://Stuff/Materials/MatteReallyBlack.tres" id="3_8d13h"]
 [ext_resource type="Material" uid="uid://dq2itjc3qynis" path="res://Stuff/Materials/ProtoBlue.tres" id="4_666mw"]

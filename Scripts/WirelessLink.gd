@@ -65,7 +65,7 @@ func Recieve(Volts: float, RadioFrequency: float):
 	if Recieving:
 		if RadioFrequency == Frequency:
 			if Volts > 0:
-				print("Recieved ", Volts)
+				#print("Recieved ", Volts)
 				Recieved.emit(Volts, RadioFrequency)
 				IsBriged = true
 				ElectricalInput = Volts

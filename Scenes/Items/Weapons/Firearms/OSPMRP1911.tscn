@@ -186,6 +186,65 @@ properties/11/path = NodePath(".:BulletAmount")
 properties/11/spawn = true
 properties/11/replication_mode = 1
 
+[sub_resource type="Animation" id="Animation_ykfe7"]
+resource_name = "Fire"
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2/MeshInstance3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.13333334, 1, -1.7484555e-07, 0, 1, 1, 1, -1.7484555e-07, 0, 1)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D2/MeshInstance3D2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.1, 1, 0, 0.1, 0.266, 0.33333334, 1, 0, 0, 0)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D2/MeshInstance3D2")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.06666667, 1, -0.25881904, 4.5975504e-15, -4.525335e-08, 0.96592575, 0.33333334, 1, 0, 0, 0, 0.99999994)
+
+[sub_resource type="Animation" id="Animation_s23bd"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2/MeshInstance3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D2/MeshInstance3D2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+
+[sub_resource type="Animation" id="Animation_mda2k"]
+resource_name = "Rack"
+length = 0.5
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2/MeshInstance3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -1.7484555e-07, 0, 1, 0.06666667, 1, 0, 0, 1.15, 0.1, 1, -1.7484555e-07, 0, 1, 0.23333335, 1, -1.7484555e-07, 0, 1, 0.3, 1, 0, 0, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v052o"]
+_data = {
+&"Fire": SubResource("Animation_ykfe7"),
+&"RESET": SubResource("Animation_s23bd"),
+&"Rack": SubResource("Animation_mda2k")
+}
+
 [node name="OPSMRP1911" type="RigidBody3D" unique_id=1923918731 node_paths=PackedStringArray("ShootSound", "ReloadSound", "EmptySound", "MuzzleFlashSprite", "MuzzleFlashLight", "AmmoLabel", "FRLabel", "ProjectilePosMarker", "MagPosMarker", "EjectionPortMarker", "Collider", "Collect")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 collision_layer = 3
@@ -237,12 +296,13 @@ transform = Transform3D(9.4372375e-08, 0, -1, 0, 1, 0, 1.25, 0, 7.54979e-08, -0.
 shaded = true
 text = "OPS - M.R.P"
 
-[node name="MeshInstance3D17" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=2101044152]
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="MeshInstance3D2/MeshInstance3D" unique_id=2101044152]
 transform = Transform3D(5, 0, 1.7053026e-13, 0, 5, 0, -1.7053026e-13, 0, 5, 0.07537746, 1.3560008, 0.33113685)
 mesh = SubResource("BoxMesh_oq4js")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=974606458]
+transform = Transform3D(1, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
 mesh = ExtResource("4_0v8ax")
 
 [node name="Shoot" type="AudioStreamPlayer3D" parent="." unique_id=287257168]
@@ -299,3 +359,6 @@ metadata/_custom_type_script = "uid://es8q2nkmy58y"
 [node name="CollectComponent" type="Node" parent="InteractionComponent" unique_id=922461837]
 script = ExtResource("11_je85l")
 metadata/_custom_type_script = "uid://bxhl70sf7nad0"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1932421257]
+libraries/ = SubResource("AnimationLibrary_v052o")

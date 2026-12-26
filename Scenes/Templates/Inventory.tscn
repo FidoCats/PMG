@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://e63yamm01hjl"]
+
+[ext_resource type="Script" uid="uid://cu8hpml08723" path="res://Scripts/InventoryPanel.gd" id="1_700kh"]
+
+[node name="Inventory" type="Panel" unique_id=299992798 node_paths=PackedStringArray("SlotContainer", "NameBox", "NameLabel", "ContextMenu", "DropButton", "EquipButton", "ReAddButton", "MoveButton", "RarityLabel", "TypeLabel")]
+z_index = 1
+offset_right = 360.0
+offset_bottom = 720.0
+script = ExtResource("1_700kh")
+SlotContainer = NodePath("SlotContainer")
+NameBox = NodePath("NameBox")
+NameLabel = NodePath("NameBox/NameLabel")
+ContextMenu = NodePath("ContextMenu")
+DropButton = NodePath("ContextMenu/DropButto")
+EquipButton = NodePath("ContextMenu/EquipButton")
+ReAddButton = NodePath("ContextMenu/ReAddButton")
+MoveButton = NodePath("ContextMenu/MoveButton")
+RarityLabel = NodePath("ContextMenu/RarityLabel")
+TypeLabel = NodePath("ContextMenu/TypeLabel")
+metadata/_custom_type_script = "uid://cu8hpml08723"
+
+[node name="SlotContainer" type="Control" parent="." unique_id=394840592]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameBox" type="Panel" parent="." unique_id=299021541]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 48.0
+
+[node name="NameLabel" type="Label" parent="NameBox" unique_id=699636261]
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 48.0
+resize_font_to_fit = true
+
+[node name="ContextMenu" type="Panel" parent="." unique_id=935038307]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 280.0
+
+[node name="DropButto" type="Button" parent="ContextMenu" unique_id=604887384]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 184.0
+offset_bottom = 56.0
+text = "Drop"
+
+[node name="EquipButton" type="Button" parent="ContextMenu" unique_id=182147984]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 184.0
+offset_bottom = 112.0
+text = "Equip"
+
+[node name="ReAddButton" type="Button" parent="ContextMenu" unique_id=1034552992]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 120.0
+offset_right = 184.0
+offset_bottom = 168.0
+text = "ReAdd"
+
+[node name="MoveButton" type="Button" parent="ContextMenu" unique_id=1155310763]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 176.0
+offset_right = 184.0
+offset_bottom = 224.0
+text = "Move"
+
+[node name="RarityLabel" type="Label" parent="ContextMenu" unique_id=35975788]
+layout_mode = 0
+offset_top = 224.0
+offset_right = 55.0
+offset_bottom = 247.0
+text = "Rarity: "
+
+[node name="TypeLabel" type="Label" parent="ContextMenu" unique_id=1861011916]
+layout_mode = 0
+offset_top = 248.0
+offset_right = 82.0
+offset_bottom = 271.0
+text = "ItemType: "

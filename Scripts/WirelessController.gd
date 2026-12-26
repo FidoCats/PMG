@@ -35,7 +35,7 @@ func Interact(_Body: Node3D, _User: Node3D):
 			if UsedBy is Player:
 				UsedBy.CanMove = false
 				print(_Body, " is now controlled.")
-				print("UsedBy.CanMove = ", UsedBy.CanMove)
+				print(UsedBy.name, ".CanMove = ", UsedBy.CanMove)
 	else:
 		if UsedBy is Player:
 			UsedBy.CanMove = true

@@ -4,13 +4,15 @@
 [ext_resource type="Material" uid="uid://bl6qyhs53a6ob" path="res://Stuff/Materials/ProtoBlack.tres" id="2_wldb7"]
 [ext_resource type="Script" uid="uid://es8q2nkmy58y" path="res://Scripts/interactioncomponent.gd" id="3_is5xq"]
 [ext_resource type="Script" uid="uid://ch4jsaiqbpwlb" path="res://Scripts/NodeScriptCallComponent.gd" id="4_hln76"]
+[ext_resource type="PackedScene" uid="uid://e63yamm01hjl" path="res://Scenes/Templates/Inventory.tscn" id="5_wldb7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6uwr4"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_kd2tf"]
 
-[node name="Chest" type="RigidBody3D" unique_id=967612793]
+[node name="Chest" type="RigidBody3D" unique_id=967612793 node_paths=PackedStringArray("UI")]
 script = ExtResource("1_rouvr")
+UI = NodePath("Inventory")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=588998376]
 shape = SubResource("BoxShape3D_6uwr4")
@@ -27,3 +29,9 @@ metadata/_custom_type_script = "uid://es8q2nkmy58y"
 script = ExtResource("4_hln76")
 DesiredNode = NodePath("../..")
 metadata/_custom_type_script = "uid://ch4jsaiqbpwlb"
+
+[node name="Inventory" parent="." unique_id=299992798 node_paths=PackedStringArray("User") instance=ExtResource("5_wldb7")]
+visible = false
+offset_left = 384.0
+offset_right = 744.0
+User = NodePath("..")

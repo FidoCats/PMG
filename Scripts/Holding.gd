@@ -6,7 +6,7 @@ class_name Holding
 @export var PlayerNode: Player
 @export var UsableMarker: Marker3D
 
-var CurrentPlayerInventory: PlayerInventory
+var CurrentPlayerInventory: Inventory #PlayerInventory
 var CurrentSlot: int = -1
 
 var HandsFull: bool = false
@@ -36,11 +36,11 @@ var Slot1Value: float
 func _process(_delta: float) -> void:
 	if PlayerNode.is_multiplayer_authority() and not PlayerNode.InputBlocked:
 		
-		CurrentPlayerInventory = PlayerNode.player_inventory
-		Slot1 = CurrentPlayerInventory.get_slot(0)
-		Slot2 = CurrentPlayerInventory.get_slot(1)
-		Slot3 = CurrentPlayerInventory.get_slot(2)
-		UsableSlot = CurrentPlayerInventory.get_slot(3)
+		CurrentPlayerInventory = PlayerNode.UserInventory #PlayerNode.player_inventory
+		Slot1 = CurrentPlayerInventory.GetSlot(0)#get_slot(0)
+		Slot2 = CurrentPlayerInventory.GetSlot(1)#get_slot(1)
+		Slot3 = CurrentPlayerInventory.GetSlot(2)#get_slot(2)
+		UsableSlot = CurrentPlayerInventory.GetSlot(3)#get_slot(3)
 		
 		#if not Slot1.changed.is_connected(UpdateSlots):
 			#Slot1.changed.connect(UpdateSlots)
@@ -173,30 +173,32 @@ func _process(_delta: float) -> void:
 
 
 
-func Equip(Slot: int = 1):
-	var UsedSlot = CurrentPlayerInventory.get_slot(Slot - 1)
+func Equip(slot: int = 1):
+	var UsedSlot = CurrentPlayerInventory.GetSlot(slot - 1).DataSlot#.Content  #get_slot(slot - 1)
 
 	if get_child_count() > 0:
 		remove_child(get_child(0))
 	
 	if HandsFull == false:
-		var SlotToId = ItemDatabase.get_item(UsedSlot.item_id)
-		if UsedSlot.item_id != "":
-			var SlotItemScene: PackedScene = SlotToId.scene
-			if UsedSlot != null and SlotItemScene != null and SlotToId != null:
-				var Equipable: Node3D = SlotItemScene.instantiate()
-				add_child(Equipable, true)
-				CurrentSlot = Slot - 1
-				#SlotToId.special_value_1 = UsedSlotValue
-				HandsFull = true
-				if Equipable.has_method("SetUser"):
-					Equipable.SetUser(PlayerNode)
-				if Equipable.has_method("Enable"):
-					Equipable.Enable(true)
-			else:
-				HandsFull = false
-				#UsedSlotValue = SlotToId.special_value_1
-				CurrentSlot = -1
+		if UsedSlot:
+			#var SlotToId = ItemDatabase.get_item(UsedSlot.item_id)
+			if UsedSlot.Content != null: #item_id != "":
+				var UsedItem = ItemDatabase.get_item(UsedSlot.Content.id)
+				var ItemScene: PackedScene = UsedItem.scene
+				if UsedSlot != null and ItemScene != null and UsedItem != null:
+					var Equipable: Node3D = ItemScene.instantiate()
+					add_child(Equipable, true)
+					CurrentSlot = slot - 1
+					#SlotToId.special_value_1 = UsedSlotValue
+					HandsFull = true
+					if Equipable.has_method("SetUser"):
+						Equipable.SetUser(PlayerNode)
+					if Equipable.has_method("Enable"):
+						Equipable.Enable(true)
+				else:
+					HandsFull = false
+					#UsedSlotValue = SlotToId.special_value_1
+					CurrentSlot = -1
 	else:
 		HandsFull = false
 		CurrentSlot = -1
@@ -274,11 +276,14 @@ func UpdateSlots():
 
 
 func Drop():
+	print("Holding.Drop() called.")
 	if HandsFull and CurrentSlot != -1:
-		var SelectedSlot = CurrentPlayerInventory.get_slot(CurrentSlot)
-		if not SelectedSlot.is_empty():
-			var SelectedItem = ItemDatabase.get_item(SelectedSlot.item_id)
+		var SelectedSlot: InventorySlot = CurrentPlayerInventory.GetSlot(CurrentSlot) #get_slot(CurrentSlot)
+		if SelectedSlot.IsEmpty() == false: #DataSlot.Content != null:
+			var SelectedItem = ItemDatabase.get_item(SelectedSlot.DataSlot.Content.id)
+			print(SelectedItem)
 			if SelectedItem.scene != null:
+				print("waaaaa")
 				var DroppedItem: Node3D = SelectedItem.scene.instantiate()
 				Global.ObjectSpawner.add_child(DroppedItem, true)
 				DroppedItem.global_position = global_position
@@ -286,11 +291,12 @@ func Drop():
 					DroppedItem.SetUser(null)
 				if DroppedItem.has_method("Enable"):
 					DroppedItem.Enable(false)
-			SelectedSlot.remove_item(1)
+			SelectedSlot.DataSlot.RemoveItem(1) #remove_item(1)
 			if get_child_count() > 0:
 				remove_child(get_child(0))
 			PlayerNode.UpdateInventory()
 			HandsFull = false
+			print(SelectedSlot, " has been emptied.")
 
 
 

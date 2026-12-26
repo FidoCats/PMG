@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://77l7tphhtywj"]
 
-[ext_resource type="Script" uid="uid://dng3ycih1khsc" path="res://Scripts/DeleteOnTimeout.gd" id="1_t4d5w"]
-[ext_resource type="Script" uid="uid://es8q2nkmy58y" path="res://Scripts/interactioncomponent.gd" id="2_ryokx"]
-[ext_resource type="Material" uid="uid://bnjxyk031cxem" path="res://Stuff/Materials/MatteReallyBlack.tres" id="2_ylvyi"]
-[ext_resource type="Script" uid="uid://ddt8rl37ck60i" path="res://Scripts/pick_up_component.gd" id="3_fws3h"]
-[ext_resource type="Material" uid="uid://cps3p5iiiqt1o" path="res://Stuff/Materials/SilverThing.tres" id="3_qf4c1"]
-[ext_resource type="Material" uid="uid://dq2itjc3qynis" path="res://Stuff/Materials/ProtoBlue.tres" id="4_mablx"]
+[ext_resource type="Script" uid="uid://dng3ycih1khsc" path="res://Scripts/DeleteOnTimeout.gd" id="1_1dxlt"]
+[ext_resource type="Material" uid="uid://bnjxyk031cxem" path="res://Stuff/Materials/MatteReallyBlack.tres" id="2_cvua2"]
+[ext_resource type="Material" uid="uid://cps3p5iiiqt1o" path="res://Stuff/Materials/SilverThing.tres" id="3_5k6de"]
+[ext_resource type="Material" uid="uid://dq2itjc3qynis" path="res://Stuff/Materials/ProtoBlue.tres" id="4_rxff8"]
+[ext_resource type="Script" uid="uid://es8q2nkmy58y" path="res://Scripts/interactioncomponent.gd" id="5_hqjok"]
+[ext_resource type="Script" uid="uid://ddt8rl37ck60i" path="res://Scripts/pick_up_component.gd" id="6_m7oru"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8ecbx"]
 size = Vector3(0.2, 0.7, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u5io4"]
-material = ExtResource("3_qf4c1")
+material = ExtResource("3_5k6de")
 size = Vector3(0.095, 0.3, 0.15)
 
 [sub_resource type="BoxMesh" id="BoxMesh_52yel"]
-material = ExtResource("3_qf4c1")
+material = ExtResource("3_5k6de")
 size = Vector3(0.09809082, 0.1, 0.15444335)
 
-[node name="1911Mag" type="RigidBody3D" unique_id=594087139 node_paths=PackedStringArray("DeleteTimer")]
-script = ExtResource("1_t4d5w")
+[node name="556Mag" type="RigidBody3D" unique_id=594087139 node_paths=PackedStringArray("DeleteTimer")]
+script = ExtResource("1_1dxlt")
 DeleteTimer = NodePath("Timer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=972657908]
@@ -28,13 +28,13 @@ shape = SubResource("BoxShape3D_8ecbx")
 
 [node name="MeshInstance3D19" type="MeshInstance3D" parent="CollisionShape3D" unique_id=2016599428]
 transform = Transform3D(2, 0, 0, 0, 2.0000005, 3.5762787e-07, 0, -3.5762787e-07, 2.0000005, 0, 0.03370373, 0.012043636)
-material_override = ExtResource("2_ylvyi")
+material_override = ExtResource("2_cvua2")
 mesh = SubResource("BoxMesh_u5io4")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="CollisionShape3D" unique_id=708114116]
 transform = Transform3D(2, 0, 0, 0, 1.9709933, -0.33943844, 0, 0.33943844, 1.9709933, 0, -0.33924627, -0.0066913553)
-material_override = ExtResource("4_mablx")
+material_override = ExtResource("4_rxff8")
 mesh = SubResource("BoxMesh_52yel")
 skeleton = NodePath("../..")
 
@@ -43,10 +43,10 @@ wait_time = 10.0
 autostart = true
 
 [node name="InteractionComponent" type="Node" parent="." unique_id=512031451]
-script = ExtResource("2_ryokx")
+script = ExtResource("5_hqjok")
 metadata/_custom_type_script = "uid://es8q2nkmy58y"
 
 [node name="PickUpComponent" type="Node" parent="InteractionComponent" unique_id=145744714]
-script = ExtResource("3_fws3h")
+script = ExtResource("6_m7oru")
 pickup_distance = Vector3(0, 0, 0)
 metadata/_custom_type_script = "uid://ddt8rl37ck60i"

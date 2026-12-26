@@ -134,20 +134,20 @@ func _on_melee_item_clicked(_index: int, _at_position: Vector2, _mouse_button_in
 			CurrentPlayerInventory.add_item(spear)
 
 func _on_guns_item_clicked(_index: int, _at_position: Vector2, _mouse_button_index: int) -> void:
-	var CurrentPlayerInventory: PlayerInventory = PlayerNode.player_inventory
+	var CurrentPlayerInventory: Inventory = PlayerNode.UserInventory #PlayerInventory = PlayerNode.player_inventory
 	match _index:
 		0:
 			var uspm = ItemDatabase.get_item("USPM")
-			CurrentPlayerInventory.add_item(uspm)
+			CurrentPlayerInventory.AddItem(uspm)
 		1:
 			var m870 = ItemDatabase.get_item("M870")
-			CurrentPlayerInventory.add_item(m870)
+			CurrentPlayerInventory.AddItem(m870)
 		2:
 			var opsmrp = ItemDatabase.get_item("OPSMRP")
-			CurrentPlayerInventory.add_item(opsmrp)
+			CurrentPlayerInventory.AddItem(opsmrp)
 		3:
 			var m4a1 = ItemDatabase.get_item("M4A1")
-			CurrentPlayerInventory.add_item(m4a1)
+			CurrentPlayerInventory.AddItem(m4a1)
 
 @onready var WeedFishPreload = preload("res://Scenes/Spawnables/Seaweed.tscn")
 @onready var BaseCarPreload = preload("res://Scenes/Templates/base_vehicle.tscn")

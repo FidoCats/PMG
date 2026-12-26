@@ -16,7 +16,8 @@ func _ready() -> void:
 
 func Collect(_Body: Node3D, _User: Node3D):
 	var item = ItemDatabase.get_item(CollectableItemID)
-	var inventory: PlayerInventory = _User.player_inventory
-	inventory.add_item(item)
+	#var inventory: PlayerInventory = _User.player_inventory
+	var inventory: Inventory = _User.UserInventory
+	inventory.AddItem(item) #add_item(item)
 	await get_tree().create_timer(0.1).timeout
 	get_parent().get_parent().queue_free()

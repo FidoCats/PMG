@@ -39,11 +39,11 @@ func Use(_body: Node3D, _user: Node3D):
 		if _user.has_method("get_inventory") or _user.is_class("Player"):
 			CanDispense = false
 			#var UserInventory: PlayerInventory = _user.get_inventory()
-			var UserInventory: PlayerInventory = _user.player_inventory
+			var UserInventory: Inventory = _user.UserInventory #PlayerInventory = _user.player_inventory
 			print("UserInventory: ", UserInventory)
 			if UserInventory:
 				PrintSprite.visible = true
-				UserInventory.add_item(GivenItem)
+				UserInventory.AddItem(GivenItem, ItemCount) #add_item(GivenItem)
 				await get_tree().create_timer(CoolDownTime).timeout
 				PrintSprite.visible = false
 				CanDispense = true

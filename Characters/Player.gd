@@ -26,6 +26,9 @@ signal Died(_Who: Node3D)
 @export var ParryArea: Area3D# = $FPCamera/ParryArea
 @export var ParryMesh: MeshInstance3D# = $FPCamera/ParryArea/MeshInstance3D
 @export var DeathScreen: Panel# = $UI/DeathScreen
+@export var InventoryNode: InventoryPanel
+
+@export_category("Assets")
 
 ## Audio
 @export var RespawnAudioStream: AudioStreamPlayer3D# = $Respawn
@@ -34,6 +37,7 @@ signal Died(_Who: Node3D)
 @export var MovementAudioPlayer: AdvancedAudioPlayer3D
 @export var FootstepPlayer: AdvancedAudioPlayer3D
 @export var FootstepSound: AudioStream = preload("res://Stuff/Sounds/weapon_footstep1.wav")
+@export var AmbientPlayer: AudioStreamPlayer3D
 
 ## Throwable stuff
 @export var GrenadePreload = preload("res://Scenes/Items/Throwables/grenade.tscn")
@@ -41,7 +45,8 @@ signal Died(_Who: Node3D)
 
 
 
-var player_inventory: PlayerInventory
+#var player_inventory: PlayerInventory
+var UserInventory: Inventory
 
 ## Prefrences (@export)
 #@export_category("Objects: ")
@@ -113,6 +118,7 @@ var IsSilent: bool = false
 
 var CanMove: bool = true
 var IsWalking: bool = true
+var IsJumping: bool = false
 var IsCrouching: bool = false
 var IsSliding: bool = false
 var IsDiving: bool = false
@@ -248,16 +254,19 @@ func _ready():
 		print("Debug: Player ", name, " ready - authority: ", get_multiplayer_authority(), ", local client: ", local_client_id, ", is_local: ", is_local_player)
 
 	if is_local_player:
-		player_inventory = PlayerInventory.new()
-		#_add_starting_items()
-	elif multiplayer.is_server():
-		player_inventory = PlayerInventory.new()
-		#_add_starting_items()
-	else:
-		if get_multiplayer_authority() == local_client_id:
-			request_inventory_sync.rpc_id(1)
-	
-	player_inventory.Changed.connect(UpdateInventory)
+		UserInventory = Inventory.new()
+
+	#if is_local_player: ## THIS IS THE OLD INVENTORY SYSTEM
+	#	player_inventory = PlayerInventory.new()
+	#	#_add_starting_items()
+	#elif multiplayer.is_server():
+	#	player_inventory = PlayerInventory.new()
+	#	#_add_starting_items()
+	#else:
+	#	if get_multiplayer_authority() == local_client_id:
+	#		request_inventory_sync.rpc_id(1)
+	#
+	#player_inventory.Changed.connect(UpdateInventory)
 	
 	ResetValues()
 
@@ -335,7 +344,7 @@ func _process(_delta):
 		#CanMove = true
 	
 	## "PLEASE REMOVE THIS!!" ##
-	is_on_slope()
+	#is_on_slope()
 	#print(rad_to_deg(floor_max_angle))
 	
 	
@@ -344,8 +353,8 @@ func _process(_delta):
 		await get_tree().create_timer(0.5).timeout
 		JumpCharge = 0.0
 	
-	if IsSliding and CurrentSpeed <= 1.0:
-		UnCrouch()
+	#if IsSliding and CurrentSpeed <= 1.0:
+	#	UnCrouch() ## ADD / REMOVE IDK YET..
 	
 	if not IsCrouching and not IsSliding and AboveRay.Above == null and CurrentSpeed <= 0.25:
 		UnCrouch()
@@ -459,6 +468,14 @@ func _process(_delta):
 		if Input.is_action_just_pressed("Fly"):
 			Fly()
 	
+		if Input.is_action_just_pressed("Inventory"):
+			InventoryNode.visible = !InventoryNode.visible
+			if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	
 	
 	if IsDead and Input.is_action_just_pressed("LMB"):
 		#ResetCharacter()
@@ -533,22 +550,23 @@ func _physics_process(delta):
 
 	#print("PVel: ", velocity)
 
-	var current_scene = get_tree().get_current_scene()
-	if current_scene and is_on_floor():
-		var should_freeze = false
-		if current_scene.has_method("is_chat_visible") and current_scene.is_chat_visible():
-			should_freeze = true
-		elif current_scene.has_method("is_inventory_visible") and current_scene.is_inventory_visible():
-			should_freeze = true
+	#var current_scene = get_tree().get_current_scene()
+	#if current_scene and is_on_floor():
+		#var should_freeze = false
+		#if current_scene.has_method("is_chat_visible") and current_scene.is_chat_visible():
+		#	should_freeze = true
+		#elif current_scene.has_method("is_inventory_visible") and current_scene.is_inventory_visible():
+		#	should_freeze = true
 
-		if should_freeze:
-			freeze()
-			return
+		#if should_freeze:
+		#	freeze()
+		#	return
 
 	## Jump Reset
 	if is_on_floor():
 		if Jumps != MaxJumps:
 			Jumps = MaxJumps
+			IsJumping = false
 			CurrentNoise = 1
 			var Stream = preload("res://Stuff/Sounds/universfield-game-character-fall-131797.mp3")
 			if not MovementAudioPlayer.playing and not IsQuickFalling:
@@ -576,12 +594,12 @@ func _physics_process(delta):
 	
 		if IsWalking:
 			MovementBasic()
-			DesiredGravity = Gravity
+			#DesiredGravity = Gravity
 			if CurrentSpeed <= BaseSpeed + 0.1:
-				Fov = SetFov
+				Fov = SetFov # Change dis later...
 	
 	## Input Press
-		if Input.is_action_just_pressed("Jump"): #and not is_on_wall():
+		if Input.is_action_just_pressed("Jump") and not IsQuickFalling: #and not is_on_wall():
 			Jump()
 		if Input.is_action_pressed("Crouch") and not IsSliding and not IsDiving and CurrentSpeed < RunSpeed and not IsQuickFalling:# and not IsCrouching:
 			Crouch()
@@ -711,6 +729,7 @@ func MovementBasic() -> void:
 func Jump():
 	if CanMove == true:
 		if Jumps > 0:
+			IsJumping = true
 			velocity.y = JumpVelocity + JumpCharge
 			Jumps -= 1
 			$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","Jumping")
@@ -751,6 +770,7 @@ func UnCrouch():
 		IsDiving = false
 		IsWalking = true
 		IsQuickFalling = false
+		DesiredGravity = Gravity
 		FPCamera.rotation_degrees.y = 180.0
 		floor_stop_on_slope = true
 		floor_max_angle = deg_to_rad(MaxSlopeAngle)
@@ -791,7 +811,7 @@ func Slide():
 	Fov = SetFov + SlideFov
 	floor_stop_on_slope = false
 	CurrentNoise = SlideNoise
-	floor_max_angle = deg_to_rad(1)
+	floor_max_angle = deg_to_rad(5)
 	Speed = SlideStartSpeed
 	CurrentSpeed = SlideStartSpeed
 	var Stream = preload("res://Stuff/Sounds/freesound_community-magazine-slide-100131.mp3")
@@ -881,11 +901,13 @@ func WallRun():
 
 
 func QuickFall():
-	if not is_on_floor():
+	if UnderRay.Under == null:
 		IsQuickFalling = true
 		DesiredGravity += Vector3(0,25,0)
-		JumpCharge += 0.075
+		if JumpCharge < 5:
+			JumpCharge += 0.5 #0.075
 		FPCamera.position.y = lerp(FPCamera.position.y, -0.5, 0.25)
+		$UI/HUD/SpeedPanel/CurrentAction.text = str("Action:","\n","Falling")
 	else:
 		DesiredGravity = Gravity
 		UnCrouch()
@@ -894,7 +916,6 @@ func QuickFall():
 			JumpCharge = 0.0
 			var Stream: AudioStream = preload("res://Stuff/Sounds/freesound_community-land2-43790.mp3")
 			MovementAudioPlayer.Play(Stream)
-		
 
 
 
@@ -1016,8 +1037,10 @@ func Death():
 	#IsRagdolled = true # Ragdolling does not work yet.
 	DeathScreen.visible = true
 	if not Network.KeepInventory:
-		if player_inventory and HoldingNode:
-			player_inventory.ClearAll()
+		#if player_inventory and HoldingNode:
+		#	player_inventory.ClearAll()
+		if UserInventory and HoldingNode:
+			UserInventory.Clear()
 			HoldingNode.ClearHands()
 	if Global.UseDebug:
 		print(self, " Died!!")
@@ -1191,179 +1214,181 @@ func set_player_skin(SkinColor: Color, Species: SpeciesEnum) -> void:
 ## Inventory Stuffs
 
 func UpdateInventory():
-	Weight = player_inventory.GetWeight()
+	#Weight = player_inventory.GetWeight()
+	Weight = UserInventory.GetWeight()
 	print("Weight: ", Weight)
 
 
 
-# Inventory Network Functions - Server authoritative, client-specific
-@rpc("any_peer", "call_local", "reliable")
-func request_inventory_sync():
-	if Global.UseDebug:
-		print("Debug: request_inventory_sync called on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
+## Inventory Network Functions - Server authoritative, client-specific
+#@rpc("any_peer", "call_local", "reliable")
+#func request_inventory_sync():
+#	if Global.UseDebug:
+#		print("Debug: request_inventory_sync called on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
+#
+#	if not multiplayer.is_server():
+#		return
+#
+#	var requesting_client = multiplayer.get_remote_sender_id()
+#	if requesting_client != get_multiplayer_authority():
+#		push_warning("Client " + str(requesting_client) + " tried to request inventory for player " + str(get_multiplayer_authority()))
+#		return
+#
+#	if player_inventory:
+#		sync_inventory_to_owner.rpc_id(requesting_client, player_inventory.to_dict())
+#
+#@rpc("any_peer", "call_local", "reliable")
+#func sync_inventory_to_owner(inventory_data: Dictionary):
+#	if Global.UseDebug:
+#		print("Debug: sync_inventory_to_owner called on player ", name, " (authority: ", get_multiplayer_authority(), ") - local unique id: ", multiplayer.get_unique_id(), " from: ", multiplayer.get_remote_sender_id())
+#
+#	if multiplayer.get_remote_sender_id() != 1:
+#		return
+#
+#	if not is_multiplayer_authority():
+#		return
+#
+#	if not player_inventory:
+#		player_inventory = PlayerInventory.new()
+#	player_inventory.from_dict(inventory_data)
+#
+#	var level_scene = get_tree().get_current_scene()
+#	if level_scene:
+#		if is_multiplayer_authority() or get_multiplayer_authority() == multiplayer.get_unique_id():
+#			if Global.UseDebug:
+#				print("Debug: This is the local player, updating UI")
+#			if level_scene.has_method("update_local_inventory_display"):
+#				level_scene.update_local_inventory_display()
+#			if level_scene.has_node("InventoryUI"):
+#				var inventory_ui = level_scene.get_node("InventoryUI")
+#				if inventory_ui.visible and inventory_ui.has_method("refresh_display"):
+#					if Global.UseDebug:
+#						print("Debug: Calling refresh_display directly on InventoryUI")
+#					inventory_ui.refresh_display()
+#		else:
+#			if Global.UseDebug:
+#				print("Debug: Not the local player, skipping UI update")
+#
+#@rpc("any_peer", "call_local", "reliable")
+#func request_move_item(from_slot: int, to_slot: int, quantity: int = -1):
+#	if Global.UseDebug:
+#		print("Debug: request_move_item called - from:", from_slot, " to:", to_slot, " on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
+#
+#	if not multiplayer.is_server():
+#		return
+#
+#	var requesting_client = multiplayer.get_remote_sender_id()
+#	if requesting_client != get_multiplayer_authority():
+#		push_warning("Client " + str(requesting_client) + " tried to modify inventory for player " + str(get_multiplayer_authority()))
+#		return
+#
+#	if not player_inventory:
+#		return
+#
+#	if from_slot < 0 or from_slot >= PlayerInventory.INVENTORY_SIZE or to_slot < 0 or to_slot >= PlayerInventory.INVENTORY_SIZE:
+#		push_warning("Invalid slot indices: from=" + str(from_slot) + " to=" + str(to_slot))
+#		return
+#
+#	var success = false
+#	if quantity == -1:
+#		success = player_inventory.move_item(from_slot, to_slot)
+#		if not success:
+#			success = player_inventory.swap_items(from_slot, to_slot)
+#			if Global.UseDebug:
+#				print("Debug: Swapped items between slots ", from_slot, " and ", to_slot)
+#		else:
+#			if Global.UseDebug:
+#				print("Debug: Moved item from slot ", from_slot, " to ", to_slot)
+#	else:
+#		success = player_inventory.move_item(from_slot, to_slot, quantity)
+#		if Global.UseDebug:
+#			print("Debug: Moved ", quantity, " items from slot ", from_slot, " to ", to_slot)
+#
+#	if success:
+#		if Global.UseDebug:
+#			print("Debug: Move successful, syncing inventory to owner ", get_multiplayer_authority())
+#		var owner_id = get_multiplayer_authority()
+#		if owner_id != 1:
+#			sync_inventory_to_owner.rpc_id(owner_id, player_inventory.to_dict())
+#		else:
+#			var level_scene = get_tree().get_current_scene()
+#			if level_scene and level_scene.has_method("update_local_inventory_display"):
+#				level_scene.update_local_inventory_display()
+#	else:
+#		if Global.UseDebug:
+#			print("Debug: Move/swap failed")
+#
+#@rpc("any_peer", "call_local", "reliable")
+#func request_add_item(item_id: String, quantity: int = 1):
+#	if Global.UseDebug:
+#		print("Debug: request_add_item called on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
+#
+#	if not multiplayer.is_server():
+#		return
+#
+#	var requesting_client = multiplayer.get_remote_sender_id()
+#	if requesting_client != get_multiplayer_authority() and requesting_client != 1:
+#		push_warning("Client " + str(requesting_client) + " tried to add items to player " + str(get_multiplayer_authority()))
+#		return
+#
+#	if not player_inventory:
+#		return
+#
+#	if quantity <= 0:
+#		push_warning("Invalid quantity: " + str(quantity))
+#		return
+#
+#	var item = ItemDatabase.get_item(item_id)
+#	if not item:
+#		push_warning("Item not found: " + item_id)
+#		return
+#
+#	var remaining = player_inventory.add_item(item, quantity)
+#	var added = quantity - remaining
+#	if Global.UseDebug:
+#		print("Debug: Added ", added, " ", item_id, " to inventory (", remaining, " remaining)")
+#
+#	if added > 0:
+#		var owner_id = get_multiplayer_authority()
+#		if Global.UseDebug:
+#			print("Debug: Syncing inventory to owner ", owner_id)
+#		if owner_id != 1:
+#			sync_inventory_to_owner.rpc_id(owner_id, player_inventory.to_dict())
+#		else:
+#			var level_scene = get_tree().get_current_scene()
+#			if level_scene and level_scene.has_method("update_local_inventory_display"):
+#				level_scene.update_local_inventory_display()
+#
+#@rpc("any_peer", "call_local", "reliable")
+#func request_remove_item(item_id: String, quantity: int = 1):
+#	if Global.UseDebug:
+#		print("Debug: request_remove_item called on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
+#
+#	if not multiplayer.is_server():
+#		return
+#
+#	var requesting_client = multiplayer.get_remote_sender_id()
+#	if requesting_client != get_multiplayer_authority():
+#		push_warning("Client " + str(requesting_client) + " tried to remove items from player " + str(get_multiplayer_authority()))
+#		return
+#
+#	if not player_inventory:
+#		return
+#
+#	if quantity <= 0:
+#		push_warning("Invalid quantity: " + str(quantity))
+#		return
+#
+#	var removed = player_inventory.remove_item(item_id, quantity)
+#
+#	if removed > 0:
+#		var owner_id = get_multiplayer_authority()
+#		if owner_id != 1:
+#			sync_inventory_to_owner.rpc_id(owner_id, player_inventory.to_dict())
 
-	if not multiplayer.is_server():
-		return
-
-	var requesting_client = multiplayer.get_remote_sender_id()
-	if requesting_client != get_multiplayer_authority():
-		push_warning("Client " + str(requesting_client) + " tried to request inventory for player " + str(get_multiplayer_authority()))
-		return
-
-	if player_inventory:
-		sync_inventory_to_owner.rpc_id(requesting_client, player_inventory.to_dict())
-
-@rpc("any_peer", "call_local", "reliable")
-func sync_inventory_to_owner(inventory_data: Dictionary):
-	if Global.UseDebug:
-		print("Debug: sync_inventory_to_owner called on player ", name, " (authority: ", get_multiplayer_authority(), ") - local unique id: ", multiplayer.get_unique_id(), " from: ", multiplayer.get_remote_sender_id())
-
-	if multiplayer.get_remote_sender_id() != 1:
-		return
-
-	if not is_multiplayer_authority():
-		return
-
-	if not player_inventory:
-		player_inventory = PlayerInventory.new()
-	player_inventory.from_dict(inventory_data)
-
-	var level_scene = get_tree().get_current_scene()
-	if level_scene:
-		if is_multiplayer_authority() or get_multiplayer_authority() == multiplayer.get_unique_id():
-			if Global.UseDebug:
-				print("Debug: This is the local player, updating UI")
-			if level_scene.has_method("update_local_inventory_display"):
-				level_scene.update_local_inventory_display()
-			if level_scene.has_node("InventoryUI"):
-				var inventory_ui = level_scene.get_node("InventoryUI")
-				if inventory_ui.visible and inventory_ui.has_method("refresh_display"):
-					if Global.UseDebug:
-						print("Debug: Calling refresh_display directly on InventoryUI")
-					inventory_ui.refresh_display()
-		else:
-			if Global.UseDebug:
-				print("Debug: Not the local player, skipping UI update")
-
-@rpc("any_peer", "call_local", "reliable")
-func request_move_item(from_slot: int, to_slot: int, quantity: int = -1):
-	if Global.UseDebug:
-		print("Debug: request_move_item called - from:", from_slot, " to:", to_slot, " on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
-
-	if not multiplayer.is_server():
-		return
-
-	var requesting_client = multiplayer.get_remote_sender_id()
-	if requesting_client != get_multiplayer_authority():
-		push_warning("Client " + str(requesting_client) + " tried to modify inventory for player " + str(get_multiplayer_authority()))
-		return
-
-	if not player_inventory:
-		return
-
-	if from_slot < 0 or from_slot >= PlayerInventory.INVENTORY_SIZE or to_slot < 0 or to_slot >= PlayerInventory.INVENTORY_SIZE:
-		push_warning("Invalid slot indices: from=" + str(from_slot) + " to=" + str(to_slot))
-		return
-
-	var success = false
-	if quantity == -1:
-		success = player_inventory.move_item(from_slot, to_slot)
-		if not success:
-			success = player_inventory.swap_items(from_slot, to_slot)
-			if Global.UseDebug:
-				print("Debug: Swapped items between slots ", from_slot, " and ", to_slot)
-		else:
-			if Global.UseDebug:
-				print("Debug: Moved item from slot ", from_slot, " to ", to_slot)
-	else:
-		success = player_inventory.move_item(from_slot, to_slot, quantity)
-		if Global.UseDebug:
-			print("Debug: Moved ", quantity, " items from slot ", from_slot, " to ", to_slot)
-
-	if success:
-		if Global.UseDebug:
-			print("Debug: Move successful, syncing inventory to owner ", get_multiplayer_authority())
-		var owner_id = get_multiplayer_authority()
-		if owner_id != 1:
-			sync_inventory_to_owner.rpc_id(owner_id, player_inventory.to_dict())
-		else:
-			var level_scene = get_tree().get_current_scene()
-			if level_scene and level_scene.has_method("update_local_inventory_display"):
-				level_scene.update_local_inventory_display()
-	else:
-		if Global.UseDebug:
-			print("Debug: Move/swap failed")
-
-@rpc("any_peer", "call_local", "reliable")
-func request_add_item(item_id: String, quantity: int = 1):
-	if Global.UseDebug:
-		print("Debug: request_add_item called on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
-
-	if not multiplayer.is_server():
-		return
-
-	var requesting_client = multiplayer.get_remote_sender_id()
-	if requesting_client != get_multiplayer_authority() and requesting_client != 1:
-		push_warning("Client " + str(requesting_client) + " tried to add items to player " + str(get_multiplayer_authority()))
-		return
-
-	if not player_inventory:
-		return
-
-	if quantity <= 0:
-		push_warning("Invalid quantity: " + str(quantity))
-		return
-
-	var item = ItemDatabase.get_item(item_id)
-	if not item:
-		push_warning("Item not found: " + item_id)
-		return
-
-	var remaining = player_inventory.add_item(item, quantity)
-	var added = quantity - remaining
-	if Global.UseDebug:
-		print("Debug: Added ", added, " ", item_id, " to inventory (", remaining, " remaining)")
-
-	if added > 0:
-		var owner_id = get_multiplayer_authority()
-		if Global.UseDebug:
-			print("Debug: Syncing inventory to owner ", owner_id)
-		if owner_id != 1:
-			sync_inventory_to_owner.rpc_id(owner_id, player_inventory.to_dict())
-		else:
-			var level_scene = get_tree().get_current_scene()
-			if level_scene and level_scene.has_method("update_local_inventory_display"):
-				level_scene.update_local_inventory_display()
-
-@rpc("any_peer", "call_local", "reliable")
-func request_remove_item(item_id: String, quantity: int = 1):
-	if Global.UseDebug:
-		print("Debug: request_remove_item called on player ", name, " (authority: ", get_multiplayer_authority(), ") by client ", multiplayer.get_remote_sender_id())
-
-	if not multiplayer.is_server():
-		return
-
-	var requesting_client = multiplayer.get_remote_sender_id()
-	if requesting_client != get_multiplayer_authority():
-		push_warning("Client " + str(requesting_client) + " tried to remove items from player " + str(get_multiplayer_authority()))
-		return
-
-	if not player_inventory:
-		return
-
-	if quantity <= 0:
-		push_warning("Invalid quantity: " + str(quantity))
-		return
-
-	var removed = player_inventory.remove_item(item_id, quantity)
-
-	if removed > 0:
-		var owner_id = get_multiplayer_authority()
-		if owner_id != 1:
-			sync_inventory_to_owner.rpc_id(owner_id, player_inventory.to_dict())
-
-func get_inventory() -> PlayerInventory:
-	return player_inventory
+func get_inventory() -> Inventory: #PlayerInventory:
+	#return player_inventory
+	return UserInventory
 
 #func _add_starting_items():
 	#if not player_inventory:

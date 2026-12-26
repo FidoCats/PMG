@@ -1,4 +1,4 @@
-class_name InventorySlot
+#class_name InventorySlot
 extends RefCounted
 
 signal changed

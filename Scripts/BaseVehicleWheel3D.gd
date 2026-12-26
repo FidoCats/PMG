@@ -20,6 +20,11 @@ func _ready() -> void:
 	Origin = position
 	if get_parent() is BaseVehicle3D:
 		Parent = get_parent()
+		if Parent != null:
+			freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+			freeze = true
+			rotation = Vector3.ZERO
+			global_rotation = Vector3.ZERO
 		var Shape: Node3D = get_child(0)
 		if Shape is CollisionShape3D:
 			Shape.shape = CylinderShape3D.new()
@@ -32,6 +37,8 @@ func _ready() -> void:
 		Ray.add_exception(self)
 		Ray.position = Origin
 		Ray.target_position = Vector3(0,-Radius,0)
+		rotation = Vector3.ZERO
+		global_rotation = Vector3.ZERO
 
 
 
@@ -41,4 +48,4 @@ func _process(_delta: float) -> void:
 		if Roll != 0:
 			Parent.linear_velocity = lerp(Parent.linear_velocity, Vector3(Parent.linear_velocity.x, Parent.linear_velocity.y, -Roll), 0.25)
 	else:
-		position = lerp(position, Radius, Spring)
+		position.y = lerp(position.y, Radius, Spring)

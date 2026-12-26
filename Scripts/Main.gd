@@ -45,8 +45,8 @@ func _ready():
 	main_menu.quit_pressed.connect(_on_quit_pressed)
 	#player.UI.disconnect_pressed.connect(_on_disconnect_pressed)
 
-	if inventory_ui:
-		inventory_ui.inventory_closed.connect(_on_inventory_closed)
+	#if inventory_ui:
+	#	inventory_ui.inventory_closed.connect(_on_inventory_closed)
 
 	if multiplayer_chat:
 		multiplayer_chat.message_sent.connect(_on_chat_message_sent)
@@ -166,12 +166,12 @@ func _input(event):
 		if event is InputEventKey and event.keycode == KEY_ENTER and event.pressed:
 			multiplayer_chat._on_send_pressed()
 			get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("Inventory"):
-		toggle_inventory()
-	elif event is InputEventKey and event.pressed and event.keycode == KEY_F1:
-		_debug_add_item()
-	elif event is InputEventKey and event.pressed and event.keycode == KEY_F2:
-		_debug_print_inventory()
+	#elif event.is_action_pressed("Inventory"):
+	#	toggle_inventory()
+	#elif event is InputEventKey and event.pressed and event.keycode == KEY_F1:
+	#	_debug_add_item()
+	#elif event is InputEventKey and event.pressed and event.keycode == KEY_F2:
+	#	_debug_print_inventory()
 
 
 
@@ -193,48 +193,48 @@ func msg_rpc(nick, msg, color):
 
 
 ## ---------- INVENTORY SYSTEM ----------
-func toggle_inventory():
-	if main_menu.is_menu_visible():
-		return
-
-	var local_player = _get_local_player()
-	if not local_player:
-		return
-
-	inventory_visible = !inventory_visible
-	if inventory_visible:
-		inventory_ui.open_inventory(local_player)
-	else:
-		inventory_ui.close_inventory()
-
-
-
-func is_inventory_visible() -> bool:
-	return inventory_visible
-
-
-
-# Additional helper for testing
-func _notification(what):
-	if what == NOTIFICATION_READY:
-		#print("Inventory System Controls:")
-		#print("  Tab - Toggle inventory")
-		#print("  F1 - Add random test item (debug)")
-		#print("  F2 - Print inventory contents (debug)")
-		pass
-
-
-
-func _on_inventory_closed():
-	inventory_visible = false
-
-
-
-func update_local_inventory_display():
-	if inventory_ui:
-		# Always refresh if the UI exists, regardless of visibility
-		inventory_ui.refresh_display()
-		#print("Debug: Inventory display updated from server sync")
+#func toggle_inventory():
+#	if main_menu.is_menu_visible():
+#		return
+#
+#	var local_player = _get_local_player()
+#	if not local_player:
+#		return
+#
+#	inventory_visible = !inventory_visible
+#	if inventory_visible:
+#		inventory_ui.open_inventory(local_player)
+#	else:
+#		inventory_ui.close_inventory()
+#
+#
+#
+#func is_inventory_visible() -> bool:
+#	return inventory_visible
+#
+#
+#
+## Additional helper for testing
+#func _notification(what):
+#	if what == NOTIFICATION_READY:
+#		#print("Inventory System Controls:")
+#		#print("  Tab - Toggle inventory")
+#		#print("  F1 - Add random test item (debug)")
+#		#print("  F2 - Print inventory contents (debug)")
+#		pass
+#
+#
+#
+#func _on_inventory_closed():
+#	inventory_visible = false
+#
+#
+#
+#func update_local_inventory_display():
+#	if inventory_ui:
+#		# Always refresh if the UI exists, regardless of visibility
+#		inventory_ui.refresh_display()
+#		#print("Debug: Inventory display updated from server sync")
 
 
 
@@ -246,31 +246,31 @@ func _get_local_player() -> Player:
 
 
 
-## Debug functions for testing inventory system
-func _debug_add_item():
-	var local_player = _get_local_player()
-	if local_player:
-		var test_items = ["iron_sword", "health_potion", "leather_armor", "magic_gem", "iron_pickaxe"]
-		var random_item = test_items[randi() % test_items.size()]
-		#print("Debug: Requesting to add ", random_item, " to player ", local_player.name, " (authority: ", local_player.get_multiplayer_authority(), ")")
-		local_player.request_add_item.rpc_id(1, random_item, 1)
-	else:
-		print("Debug: No local player found!")
+### Debug functions for testing inventory system
+#func _debug_add_item():
+#	var local_player = _get_local_player()
+#	if local_player:
+#		var test_items = ["iron_sword", "health_potion", "leather_armor", "magic_gem", "iron_pickaxe"]
+#		var random_item = test_items[randi() % test_items.size()]
+#		#print("Debug: Requesting to add ", random_item, " to player ", local_player.name, " (authority: ", local_player.get_multiplayer_authority(), ")")
+#		local_player.request_add_item.rpc_id(1, random_item, 1)
+#	else:
+#		print("Debug: No local player found!")
 
 
 
-func _debug_print_inventory():
-	var local_player = _get_local_player()
-	if local_player and local_player.get_inventory():
-		var inventory = local_player.get_inventory()
-		print("=== Inventory Debug ===")
-		for i in range(inventory.slots.size()):
-			var slot = inventory.get_slot(i)
-			if slot and not slot.is_empty():
-				print("Slot ", i, ": ", slot.item_id, " x", slot.quantity)
-		print("=====================")
-	else:
-		print("No inventory found for local player")
+#func _debug_print_inventory():
+#	var local_player = _get_local_player()
+#	if local_player and local_player.get_inventory():
+#		var inventory = local_player.get_inventory()
+#		print("=== Inventory Debug ===")
+#		for i in range(inventory.slots.size()):
+#			var slot = inventory.get_slot(i)
+#			if slot and not slot.is_empty():
+#				print("Slot ", i, ": ", slot.item_id, " x", slot.quantity)
+#		print("=====================")
+#	else:
+#		print("No inventory found for local player")
 
 
 

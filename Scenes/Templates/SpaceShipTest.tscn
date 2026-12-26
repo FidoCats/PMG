@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c720vwpqy7lv5" path="res://Scenes/Templates/WirelessController.tscn" id="10_hnjwm"]
 [ext_resource type="PackedScene" uid="uid://dujneg0dxdvus" path="res://Scenes/Templates/debug_component_connect.tscn" id="10_uytgt"]
 [ext_resource type="PackedScene" uid="uid://b22efdwmbqw7n" path="res://Scenes/Templates/WirelessLink.tscn" id="11_hnjwm"]
+[ext_resource type="PackedScene" uid="uid://c1lqaa3pq0bdn" path="res://Scenes/Templates/BaseSwitch.tscn" id="12_kx6j7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rluq6"]
 size = Vector3(5, 1, 10)
@@ -270,7 +271,17 @@ Recieving = true
 [node name="DEBUG COMPONENT CONNECT2" parent="." unique_id=1342893981 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
 InNode = NodePath("../DebugGenerator")
-OutNode = NodePath("../WirelessLink")
+OutNode = NodePath("../BaseSwitch")
+
+[node name="DEBUG COMPONENT CONNECT7" parent="." unique_id=719744557 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.5, 2)
+InNode = NodePath("../BaseSwitch")
+OutNode = NodePath("../WirelessLink6")
+
+[node name="DEBUG COMPONENT CONNECT8" parent="." unique_id=1664053642 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
+InNode = NodePath("../DebugGenerator")
+OutNode = NodePath("../WirelessLink6")
 
 [node name="DEBUG COMPONENT CONNECT4" parent="." unique_id=208667869 node_paths=PackedStringArray("InNode", "OutNode") instance=ExtResource("10_uytgt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
@@ -291,3 +302,9 @@ OutNode = NodePath("../WirelessLink4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
 InNode = NodePath("../DebugGenerator")
 OutNode = NodePath("../WirelessLink5")
+
+[node name="WirelessLink6" parent="." unique_id=572528809 instance=ExtResource("11_hnjwm")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 1, 4, 2)
+
+[node name="BaseSwitch" parent="." unique_id=1456058050 instance=ExtResource("12_kx6j7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 2)

@@ -32,7 +32,6 @@
 [ext_resource type="AudioStream" uid="uid://bki07vls84hel" path="res://Stuff/Sounds/take-him-down-hl2-metro-cop_raKWooR.mp3" id="22_6heos"]
 [ext_resource type="PackedScene" uid="uid://ccencq0lcd3ph" path="res://Scenes/ui/multiplayer_chat_ui.tscn" id="23_7sj7i"]
 [ext_resource type="PackedScene" uid="uid://bdlqc45sdjyn6" path="res://Scenes/Templates/wire_middle.tscn" id="24_vvnwx"]
-[ext_resource type="PackedScene" uid="uid://bclq8vh1x2goy" path="res://Scenes/ui/inventory_ui.tscn" id="25_ep8v8"]
 [ext_resource type="PackedScene" uid="uid://fls4gx6gggpc" path="res://Scenes/Spawnables/DEV_GOOBOX.tscn" id="25_vs04g"]
 [ext_resource type="PackedScene" uid="uid://d1dl1h478mbrw" path="res://Scenes/Maps/M2_Concrete.tscn" id="26_6ehlx"]
 [ext_resource type="PackedScene" uid="uid://c6c0dt2vhjkpx" path="res://Scenes/Templates/moving_platform.tscn" id="26_utia5"]
@@ -41,8 +40,8 @@
 [ext_resource type="PackedScene" uid="uid://dbhc0xc8qiy7n" path="res://Scenes/Templates/base_npc.tscn" id="29_4n42c"]
 [ext_resource type="PackedScene" uid="uid://bvlc5d51w5ex" path="res://Scenes/Spawnables/vent.tscn" id="29_yisvs"]
 [ext_resource type="PackedScene" uid="uid://nydaysl5cteu" path="res://Scenes/Templates/Fire.tscn" id="33_btbly"]
-[ext_resource type="Script" uid="uid://10i4y5pclkqc" path="res://Scripts/VehicleThruster3D.gd" id="36_f7hdo"]
-[ext_resource type="PackedScene" uid="uid://cpkwsbthq0f5y" path="res://Scenes/Templates/base_vehicle.tscn" id="42_clvyn"]
+[ext_resource type="Script" uid="uid://bcsivji8f5gb2" path="res://Scripts/SoundScape.gd" id="41_clvyn"]
+[ext_resource type="AudioStream" uid="uid://cr84v3lubfkcw" path="res://Stuff/Sounds/WasteLandWindLoop1.tres" id="42_clvyn"]
 [ext_resource type="PackedScene" uid="uid://qp8e5282q73p" path="res://Scenes/Templates/Chest.tscn" id="44_d8m2u"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ibmi3"]
@@ -103,13 +102,7 @@ size = Vector3(30, 1, 10)
 
 [sub_resource type="VoxelGIData" id="VoxelGIData_g4v7s"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_m8gih"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urmab"]
-albedo_color = Color(1, 1, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_71ygh"]
-material = SubResource("StandardMaterial3D_urmab")
+[sub_resource type="BoxShape3D" id="BoxShape3D_5psol"]
 
 [node name="Main" type="Node3D" unique_id=1848406288]
 script = ExtResource("1_4n42c")
@@ -477,18 +470,11 @@ spawn_path = NodePath("../Blocks")
 [node name="MultiplayerChatUI" parent="." unique_id=1254030085 instance=ExtResource("23_7sj7i")]
 visible = false
 
-[node name="InventoryUI" parent="." unique_id=1134889129 instance=ExtResource("25_ep8v8")]
-visible = false
-offset_left = 464.0
-offset_top = -96.0
-offset_right = 464.0
-offset_bottom = -96.0
-
 [node name="MapSpawner" type="MultiplayerSpawner" parent="." unique_id=1348438294]
 spawn_path = NodePath("../Map")
 
 [node name="ObjectSpawner" type="MultiplayerSpawner" parent="." unique_id=1592566850]
-_spawnable_scenes = PackedStringArray("uid://c2da27wehav8v", "uid://bqr134nqkmgdw", "uid://bhuxy2rcgtdhl", "uid://c6qn0qge0kmd1", "uid://b3xcavobasjlm", "uid://du7pc5cdkp0tt", "uid://bduuex11pvb73", "uid://dbhc0xc8qiy7n", "uid://c6qn0qge0kmd1", "uid://b3xcavobasjlm", "uid://du7pc5cdkp0tt", "uid://bduuex11pvb73", "uid://c80ognwlu431w", "uid://big30pbtj55d7", "uid://cpkwsbthq0f5y", "uid://cv3lvugfs7267", "uid://cay44tonbxxhl", "uid://dsnsb3sojmqq", "uid://c5i0khqufptrs", "uid://ct88i71sanstw", "uid://fuq66vyvr4qy", "uid://d05vfi0mspyvr", "uid://77l7tphhtywj")
+_spawnable_scenes = PackedStringArray("uid://c2da27wehav8v", "uid://bqr134nqkmgdw", "uid://bhuxy2rcgtdhl", "uid://c6qn0qge0kmd1", "uid://b3xcavobasjlm", "uid://du7pc5cdkp0tt", "uid://bduuex11pvb73", "uid://dbhc0xc8qiy7n", "uid://c6qn0qge0kmd1", "uid://b3xcavobasjlm", "uid://du7pc5cdkp0tt", "uid://bduuex11pvb73", "uid://c80ognwlu431w", "uid://big30pbtj55d7", "uid://cpkwsbthq0f5y", "uid://cv3lvugfs7267", "uid://cay44tonbxxhl", "uid://dsnsb3sojmqq", "uid://c5i0khqufptrs", "uid://ct88i71sanstw", "uid://fuq66vyvr4qy", "uid://d05vfi0mspyvr")
 spawn_path = NodePath("../Objects")
 
 [node name="ProjectileSpawner" type="MultiplayerSpawner" parent="." unique_id=27700166]
@@ -503,32 +489,22 @@ data = SubResource("VoxelGIData_g4v7s")
 [node name="BaseNPC" parent="." unique_id=1176638673 instance=ExtResource("29_4n42c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 19, 47)
 
-[node name="BaseVehicle" parent="." unique_id=356776445 instance=ExtResource("42_clvyn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 5, -19)
+[node name="SoundScape" type="Area3D" parent="." unique_id=90946964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, -30)
+script = ExtResource("41_clvyn")
+AmbientLoop = ExtResource("42_clvyn")
+metadata/_custom_type_script = "uid://bcsivji8f5gb2"
 
-[node name="VehicleThruster3D" type="Node3D" parent="BaseVehicle" unique_id=1467474740 node_paths=PackedStringArray("RigidBody")]
-transform = Transform3D(1, 1.5187851e-13, 0, 1.5187851e-13, 1, 0, 0, 0, 1, -0.04412079, -1.0999947, -0.00017356873)
-script = ExtResource("36_f7hdo")
-ThrustForce = Vector3(0, 5, 0)
-RigidBody = NodePath("RigidBody3D")
-MaxInput = 400.0
-metadata/_custom_type_script = "uid://10i4y5pclkqc"
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SoundScape" unique_id=755388342]
+shape = SubResource("BoxShape3D_5psol")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="BaseVehicle/VehicleThruster3D" unique_id=414919899]
-freeze = true
-freeze_mode = 1
+[node name="SoundScape2" type="Area3D" parent="." unique_id=1458418553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, -29)
+script = ExtResource("41_clvyn")
+metadata/_custom_type_script = "uid://bcsivji8f5gb2"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseVehicle/VehicleThruster3D/RigidBody3D" unique_id=998504059]
-shape = SubResource("BoxShape3D_m8gih")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="BaseVehicle/VehicleThruster3D/RigidBody3D/CollisionShape3D" unique_id=850425319]
-mesh = SubResource("BoxMesh_71ygh")
-
-[node name="DEBUG COMPONENT CONNECT" parent="BaseVehicle" unique_id=638289356 instance=ExtResource("15_kpo4j")]
-transform = Transform3D(0.999969, 9.536277e-06, -0.007875934, -9.528818e-06, 1, 9.845435e-07, 0.007875934, -9.094647e-07, 0.999969, -0.007884979, -2.637999, 0.9979725)
-
-[node name="DebugGenerator" parent="BaseVehicle" unique_id=2144646309 instance=ExtResource("14_5jffn")]
-transform = Transform3D(0.999969, 9.536277e-06, -0.007875934, -9.528818e-06, 1, 9.845435e-07, 0.007875934, -9.094647e-07, 0.999969, -2.0156994, -2.637979, 1.9821892)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SoundScape2" unique_id=1074276413]
+shape = SubResource("BoxShape3D_5psol")
 
 [node name="Chest" parent="." unique_id=967612793 instance=ExtResource("44_d8m2u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, -31)

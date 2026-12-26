@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dac8m6jmaree6"]
+
+[ext_resource type="Script" uid="uid://crnpx5tro4dqy" path="res://Scripts/InventorySlot.gd" id="1_8gnro"]
+[ext_resource type="Texture2D" uid="uid://dqm4cqyq4qxl5" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_white_512x512.png" id="2_jvwrv"]
+
+[node name="Slot" type="Panel" unique_id=1198592690 node_paths=PackedStringArray("BGSprite", "Sprite", "AmountLabel")]
+physics_interpolation_mode = 0
+script = ExtResource("1_8gnro")
+BGSprite = NodePath("NinePatchRect")
+Sprite = NodePath("NinePatchRect/Sprite")
+AmountLabel = NodePath("NinePatchRect/Label")
+metadata/_custom_type_script = "uid://crnpx5tro4dqy"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1269684636]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_jvwrv")
+
+[node name="Label" type="Label" parent="NinePatchRect" unique_id=538450824]
+z_index = 1
+layout_mode = 0
+offset_left = 25.0
+offset_top = 23.0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = ":3"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Sprite" type="Sprite2D" parent="NinePatchRect" unique_id=1328466814]
+position = Vector2(20, 20)
